@@ -1,0 +1,268 @@
+import { useEffect, useMemo, useState } from "react"
+import { Link, Navigate, useNavigate } from "react-router-dom"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { Bike, Store, Banknote, CreditCard, Lock, MapPin, AlertTriangle } from "lucide-react"
+import { api } from "../lib/api"
+import { useAuth } from "../context/AuthContext"
+import { useCart } from "../context/CartContext"
+import { useToast } from "../context/ToastContext"
+import { useDocumentTitle, useSettings } from "../hooks/queries"
+import { useQuote } from "../hooks/useQuote"
+import { cn, slotDate, slotLabel, som } from "../lib/format"
+import { CouponBox, Totals } from "../components/OrderSummary"
+import { Button, Input, PageLoader, Textarea } from "../components/ui"
+
+const DRAFT_KEY = "fc_checkout_draft"
+const DISTRICTS = ["Bektemir", "Chilonzor", "Mirobod", "Mirzo Ulugbek", "Olmazor", "Sergeli", "Shayxontohur", "Uchtepa", "Yakkasaroy", "Yashnobod", "Yunusobod", "Yangihayot"]
+
+const slotStart = (slot) => {
+  const m = /^(\d{1,2})(AM|PM)/i.exec(slot || "")
+  if (!m) return null
+  return (Number(m[1]) % 12) + (m[2].toUpperCase() === "PM" ? 12 : 0)
+}
+
+function Section({ n, title, children, aside }) {
+  return (
+    <section className="card p-5 sm:p-6">
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <h2 className="flex items-center gap-3 font-display text-xl">
+          <span className="grid size-7 place-items-center rounded-full bg-cocoa text-sm font-sans font-semibold text-white">{n}</span>
+          {title}
+        </h2>
+        {aside}
+      </div>
+      {children}
+    </section>
+  )
+}
+
+function Choice({ active, onClick, icon: Icon, title, sub, disabled }) {
+  return (
+    <button type="button" disabled={disabled} onClick={onClick} aria-pressed={active} className={cn("flex items-center gap-3 rounded-xl border-2 p-4 text-left transition disabled:opacity-40", active ? "border-gold bg-honey/10" : "border-line hover:border-cream-dark")}>
+      <span className={cn("grid size-10 shrink-0 place-items-center rounded-lg", active ? "bg-gold text-white" : "bg-cream")}><Icon className="size-5" /></span>
+      <span><span className="block text-sm font-semibold">{title}</span><span className="block text-xs text-muted">{sub}</span></span>
+    </button>
+  )
+}
+
+export default function Checkout() {
+  useDocumentTitle("Checkout")
+  const { ready } = useAuth()
+  // Wait for the session so the form can be prefilled from the profile
+  return ready ? <CheckoutForm /> : <PageLoader />
+}
+
+function CheckoutForm() {
+  const { user } = useAuth()
+  const cart = useCart()
+  const toast = useToast()
+  const qc = useQueryClient()
+  const navigate = useNavigate()
+  const { data: s, isLoading: settingsLoading } = useSettings()
+
+  const defaultAddr = user?.addresses?.find((a) => a.isDefault) || user?.addresses?.[0]
+  const [form, setForm] = useState(() => {
+    let draft = {}
+    try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "{}") } catch { /* ignore */ }
+    return {
+      firstName: user?.firstName || "",
+      lastName: user?.lastName || "",
+      email: user?.email || "",
+      phone: user?.phone || defaultAddr?.phone || "",
+      address: defaultAddr?.address || "",
+      city: defaultAddr?.city || "Tashkent",
+      district: defaultAddr?.district || "",
+      notes: "",
+      deliveryMethod: "delivery",
+      paymentMethod: "cash",
+      date: "",
+      time: "",
+      ...draft,
+    }
+  })
+  const [errors, setErrors] = useState({})
+  const set = (k) => (e) => {
+    setForm((f) => ({ ...f, [k]: e?.target ? e.target.value : e }))
+    setErrors((er) => ({ ...er, [k]: undefined }))
+  }
+
+  useEffect(() => {
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(form)) } catch { /* ignore */ }
+  }, [form])
+
+  const quote = useQuote({ deliveryMethod: form.deliveryMethod })
+
+  // Effective date/slot: the customer's choice if still valid, else the first bookable one
+  const date = s && (s.availableDates.includes(form.date) ? form.date : s.availableDates[0] || "")
+  const slots = useMemo(() => {
+    if (!s) return []
+    return s.deliverySlots.map((t) => {
+      const start = slotStart(t)
+      const past = date === s.storeToday && start !== null && start <= s.storeHour
+      return { value: t, disabled: past }
+    })
+  }, [s, date])
+  const time = slots.find((x) => x.value === form.time && !x.disabled)?.value || slots.find((x) => !x.disabled)?.value || ""
+
+  const place = useMutation({
+    mutationFn: (body) => api("/orders", { method: "POST", body }),
+    onSuccess: ({ order }) => {
+      try { sessionStorage.removeItem(DRAFT_KEY) } catch { /* ignore */ }
+      cart.clear()
+      qc.invalidateQueries({ queryKey: ["orders"] })
+      qc.invalidateQueries({ queryKey: ["products"] })
+      navigate(`/order/${order.orderNumber}`, { replace: true, state: { order } })
+    },
+    onError: (err) => {
+      toast.error(err.message)
+      if (err.status === 409) qc.invalidateQueries({ queryKey: ["cart-products"] })
+      if (err.details) setErrors(Object.fromEntries(err.details.map((d) => [d.field.split(".").pop(), d.message])))
+    },
+  })
+
+  if (cart.lines.length === 0 && !place.isSuccess) return <Navigate to="/cart" replace />
+  if (settingsLoading || !s) return <PageLoader />
+
+  const pickup = form.deliveryMethod === "pickup"
+  const tomorrow = new Date(Date.parse(`${s.storeToday}T00:00:00Z`) + 864e5).toISOString().slice(0, 10)
+  const validate = () => {
+    const e = {}
+    if (!form.firstName.trim()) e.firstName = "Required"
+    if (!form.lastName.trim()) e.lastName = "Required"
+    if (!/^\S+@\S+\.\S+$/.test(form.email)) e.email = "Enter a valid email"
+    if (!/^\+?[0-9\s\-()]{7,20}$/.test(form.phone.trim())) e.phone = "Enter a valid phone number"
+    if (!pickup && form.address.trim().length < 3) e.address = "Enter your street address"
+    if (!pickup && !form.city.trim()) e.city = "Required"
+    if (!date) e.date = "Choose a date"
+    if (!time) e.time = "Choose a time"
+    setErrors(e)
+    return Object.keys(e).length === 0
+  }
+
+  const submit = (e) => {
+    e.preventDefault()
+    if (cart.hasProblems) return toast.error("Some items in your cart changed. Please review your cart.")
+    if (!validate()) return toast.error("Please check the highlighted fields")
+    place.mutate({
+      items: cart.orderItems,
+      couponCode: quote.data?.couponError ? undefined : cart.couponCode || undefined,
+      deliveryMethod: form.deliveryMethod,
+      contact: { firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: form.email.trim(), phone: form.phone.trim() },
+      address: pickup ? undefined : { address: form.address.trim(), city: form.city.trim(), district: form.district || undefined },
+      deliverySlot: { date, time },
+      paymentMethod: form.paymentMethod,
+      notes: form.notes.trim() || undefined,
+    })
+  }
+
+  const belowMin = s.minOrderAmount > 0 && (quote.data?.subtotal ?? 0) < s.minOrderAmount
+  const blocked = !s.acceptingOrders || cart.hasProblems || belowMin || quote.isError
+
+  return (
+    <div className="container-page py-10">
+      <h1 className="h-display text-4xl">Checkout</h1>
+      {!user && (
+        <p className="mt-2 text-sm text-muted">
+          Have an account? <Link to="/login?next=/checkout" className="link">Log in</Link> for faster checkout and order history — or continue as a guest.
+        </p>
+      )}
+
+      {!s.acceptingOrders && (
+        <div className="mt-6 flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"><AlertTriangle className="size-4" />We're not accepting orders right now. Please check back soon.</div>
+      )}
+
+      <form onSubmit={submit} noValidate className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
+        <div className="min-w-0 space-y-6">
+          <Section n={1} title="Contact details">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input label="First name" required autoComplete="given-name" value={form.firstName} onChange={set("firstName")} error={errors.firstName} />
+              <Input label="Last name" required autoComplete="family-name" value={form.lastName} onChange={set("lastName")} error={errors.lastName} />
+              <Input label="Email" type="email" required autoComplete="email" value={form.email} onChange={set("email")} error={errors.email} hint="We'll send your receipt here" />
+              <Input label="Phone" type="tel" required autoComplete="tel" placeholder="+998 90 123 45 67" value={form.phone} onChange={set("phone")} error={errors.phone} hint="Our courier will call on arrival" />
+            </div>
+          </Section>
+
+          <Section n={2} title="Delivery">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Choice active={!pickup} onClick={() => set("deliveryMethod")("delivery")} icon={Bike} title="Home delivery" sub={quote.data?.subtotal >= s.freeDeliveryThreshold ? "Free for this order" : `${som(s.deliveryFee)} · free over ${som(s.freeDeliveryThreshold)}`} />
+              <Choice active={pickup} disabled={!s.pickupEnabled} onClick={() => set("deliveryMethod")("pickup")} icon={Store} title="Pick up in store" sub={s.pickupEnabled ? `Free · ${s.address}` : "Currently unavailable"} />
+            </div>
+
+            {!pickup && (
+              <div className="mt-6 space-y-4">
+                {user?.addresses?.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {user.addresses.map((a) => (
+                      <button type="button" key={a._id} onClick={() => setForm((f) => ({ ...f, address: a.address, city: a.city, district: a.district || "", phone: f.phone || a.phone || "" }))} className={cn("flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium", form.address === a.address ? "border-gold bg-honey/10" : "border-line hover:bg-cream")}>
+                        <MapPin className="size-3.5" />{a.label || "Saved"}: {a.address}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <Input label="Street address" required autoComplete="street-address" placeholder="House, street, apartment" value={form.address} onChange={set("address")} error={errors.address} />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Input label="City" required autoComplete="address-level2" value={form.city} onChange={set("city")} error={errors.city} />
+                  <div>
+                    <label className="label" htmlFor="district">District</label>
+                    <input id="district" list="districts" className="input" placeholder="e.g. Yunusobod" value={form.district} onChange={set("district")} />
+                    <datalist id="districts">{DISTRICTS.map((d) => <option key={d} value={d} />)}</datalist>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-6">
+              <p className="label">{pickup ? "Pickup" : "Delivery"} date</p>
+              <div className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+                {s.availableDates.map((d) => (
+                  <button type="button" key={d} onClick={() => set("date")(d)} aria-pressed={date === d} className={cn("flex w-20 shrink-0 flex-col items-center rounded-xl border-2 py-2.5 text-sm transition", date === d ? "border-gold bg-honey/10" : "border-line hover:border-cream-dark")}>
+                    <span className="text-xs text-muted">{d === s.storeToday ? "Today" : d === tomorrow ? "Tomorrow" : slotDate(d).split(",")[0]}</span>
+                    <span className="font-semibold">{slotDate(d).split(", ")[1]}</span>
+                  </button>
+                ))}
+              </div>
+              {errors.date && <p className="mt-1 text-xs text-red-600">{errors.date}</p>}
+            </div>
+            <div className="mt-5">
+              <p className="label">Time window</p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {slots.map((t) => (
+                  <button type="button" key={t.value} disabled={t.disabled} onClick={() => set("time")(t.value)} aria-pressed={time === t.value} className={cn("rounded-xl border-2 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-35 disabled:line-through", time === t.value ? "border-gold bg-honey/10" : "border-line hover:border-cream-dark")}>
+                    {slotLabel(t.value)}
+                  </button>
+                ))}
+              </div>
+              {slots.length > 0 && slots.every((x) => x.disabled) && <p className="mt-2 text-xs text-amber-700">No slots left for today — please pick another date.</p>}
+              {errors.time && <p className="mt-1 text-xs text-red-600">{errors.time}</p>}
+            </div>
+            <Textarea className="mt-5" label="Notes for the baker or courier" rows={2} maxLength={500} placeholder="Door code, allergy notes, cake message…" value={form.notes} onChange={set("notes")} />
+          </Section>
+
+          <Section n={3} title="Payment">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Choice active={form.paymentMethod === "cash"} onClick={() => set("paymentMethod")("cash")} icon={Banknote} title="Cash" sub={`Pay when you ${pickup ? "collect" : "receive"} your order`} />
+              <Choice active={form.paymentMethod === "card_on_delivery"} onClick={() => set("paymentMethod")("card_on_delivery")} icon={CreditCard} title="Card / Payme / Click" sub="Pay by card or QR on arrival" />
+            </div>
+          </Section>
+        </div>
+
+        <aside className="h-fit lg:sticky lg:top-24">
+          <div className="card p-6">
+            <h2 className="h-display mb-5 text-xl">Your order</h2>
+            {quote.isError ? (
+              <div className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{quote.error.message} <Link to="/cart" className="font-semibold underline">Review cart</Link></div>
+            ) : (
+              <Totals quote={quote.data} loading={quote.isLoading} showLines />
+            )}
+            <div className="mt-5"><CouponBox quoteError={quote.data?.couponError} /></div>
+            {belowMin && <p className="mt-3 text-sm text-red-600">Minimum order is {som(s.minOrderAmount)}</p>}
+            <Button type="submit" size="lg" className="mt-6 w-full" loading={place.isPending} disabled={blocked || quote.isLoading}>
+              Place order {quote.data && `· ${som(quote.data.totalPrice)}`}
+            </Button>
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-muted"><Lock className="size-3" />By placing your order you agree to our <Link to="/terms" className="underline">terms</Link>.</p>
+          </div>
+        </aside>
+      </form>
+    </div>
+  )
+}

@@ -1,1 +1,69 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+
+  --color-cocoa: #3b2314;
+  --color-cocoa-700: #5a3720;
+  --color-cocoa-500: #995f2f;
+  --color-gold: #c8973a;
+  --color-honey: #e8b85a;
+  --color-cream: #f2ede3;
+  --color-cream-dark: #e7dfd0;
+  --color-paper: #fffdf9;
+  --color-blush: #fff6f6;
+  --color-muted: #7a6855;
+  --color-line: #ebe3d6;
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-in: slide-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-pop: pop 0.3s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: none; }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-paper text-cocoa font-sans antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+  ::selection { @apply bg-honey/40; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em] text-gold; }
+  .h-display { @apply font-display text-cocoa; }
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-cocoa placeholder:text-muted/60
+      transition focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15 disabled:bg-cream/50;
+  }
+  .label { @apply mb-1.5 block text-sm font-medium text-cocoa; }
+  .link { @apply font-medium text-gold underline-offset-4 hover:underline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }

@@ -1,0 +1,170 @@
+import { useRef, useState } from "react"
+import { Search, Upload, X, Loader2, TrendingUp, TrendingDown, ImagePlus } from "lucide-react"
+import { api, imageUrl } from "../../lib/api"
+import { useToast } from "../../context/ToastContext"
+import { cn } from "../../lib/format"
+
+export function PageHeader({ title, subtitle, actions }) {
+  return (
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 className="font-display text-2xl text-cocoa sm:text-3xl">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+      </div>
+      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+    </div>
+  )
+}
+
+export function SearchInput({ value, onChange, placeholder = "Search…", className }) {
+  return (
+    <div className={cn("relative", className)}>
+      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} className="input h-10 pl-9" />
+      {value && <button onClick={() => onChange("")} aria-label="Clear" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted"><X className="size-4" /></button>}
+    </div>
+  )
+}
+
+export function Tabs({ value, onChange, options }) {
+  return (
+    <div className="scrollbar-none flex gap-1 overflow-x-auto rounded-xl bg-cream/70 p-1">
+      {options.map((o) => (
+        <button key={o.value} onClick={() => onChange(o.value)} className={cn("flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition", value === o.value ? "bg-white text-cocoa shadow-sm" : "text-muted hover:text-cocoa")}>
+          {o.label}
+          {o.count > 0 && <span className="rounded-full bg-gold px-1.5 text-[11px] font-bold text-white">{o.count}</span>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+export function StatCard({ label, value, change, icon: Icon, hint }) {
+  const up = change > 0
+  return (
+    <div className="card p-5">
+      <div className="flex items-center justify-between">
+        <p className="text-sm text-muted">{label}</p>
+        {Icon && <span className="grid size-9 place-items-center rounded-lg bg-honey/20"><Icon className="size-4.5 text-cocoa" /></span>}
+      </div>
+      <p className="mt-3 font-display text-2xl tabular-nums sm:text-3xl">{value}</p>
+      {change != null ? (
+        <p className={cn("mt-1 flex items-center gap-1 text-xs font-medium", change === 0 ? "text-muted" : up ? "text-emerald-700" : "text-red-600")}>
+          {change !== 0 && (up ? <TrendingUp className="size-3.5" /> : <TrendingDown className="size-3.5" />)}
+          {change > 0 && "+"}{change}% <span className="font-normal text-muted">vs previous period</span>
+        </p>
+      ) : hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
+    </div>
+  )
+}
+
+export function Table({ children, className }) {
+  return (
+    <div className={cn("card overflow-hidden", className)}>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-sm">{children}</table>
+      </div>
+    </div>
+  )
+}
+export const Th = ({ children, className }) => <th className={cn("whitespace-nowrap border-b border-line bg-cream/40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted", className)}>{children}</th>
+export const Td = ({ children, className, ...p }) => <td className={cn("border-b border-line px-4 py-3 align-middle", className)} {...p}>{children}</td>
+
+export function TableSkeleton({ rows = 6, cols = 5 }) {
+  return (
+    <tbody>
+      {Array.from({ length: rows }).map((_, r) => (
+        <tr key={r}>{Array.from({ length: cols }).map((_, c) => <Td key={c}><div className="h-4 animate-pulse rounded bg-cream" /></Td>)}</tr>
+      ))}
+    </tbody>
+  )
+}
+
+/** Upload an image to the API (Cloudinary or local) and return its URL */
+export function ImageUploader({ value, onChange, label = "Image", compact }) {
+  const toast = useToast()
+  const input = useRef(null)
+  const [busy, setBusy] = useState(false)
+  const [drag, setDrag] = useState(false)
+
+  const upload = async (file) => {
+    if (!file) return
+    if (!/^image\/(jpeg|png|webp|avif)$/.test(file.type)) return toast.error("Please choose a JPG, PNG, WEBP or AVIF image")
+    if (file.size > 5 * 1024 * 1024) return toast.error("Image must be 5 MB or smaller")
+    const fd = new FormData()
+    fd.append("image", file)
+    setBusy(true)
+    try {
+      const res = await api("/admin/upload", { method: "POST", body: fd, timeout: 60000 })
+      onChange(res.url)
+    } catch (e) {
+      toast.error(e.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div>
+      {label && <p className="label">{label}</p>}
+      <div
+        onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
+        onDragLeave={() => setDrag(false)}
+        onDrop={(e) => { e.preventDefault(); setDrag(false); upload(e.dataTransfer.files[0]) }}
+        className={cn("relative overflow-hidden rounded-2xl border-2 border-dashed transition", drag ? "border-gold bg-honey/10" : "border-line", compact ? "size-24" : "aspect-[4/3]")}
+      >
+        {value ? (
+          <>
+            <img src={imageUrl(value)} alt="" className="size-full object-cover" />
+            <div className="absolute inset-x-2 bottom-2 flex gap-2">
+              <button type="button" onClick={() => input.current?.click()} className="flex-1 rounded-lg bg-white/90 px-2 py-1.5 text-xs font-semibold shadow backdrop-blur hover:bg-white">{compact ? <Upload className="mx-auto size-3.5" /> : "Replace"}</button>
+              <button type="button" onClick={() => onChange("")} aria-label="Remove image" className="rounded-lg bg-white/90 px-2 py-1.5 text-red-600 shadow hover:bg-white"><X className="size-3.5" /></button>
+            </div>
+          </>
+        ) : (
+          <button type="button" onClick={() => input.current?.click()} className="flex size-full flex-col items-center justify-center gap-2 text-sm text-muted hover:bg-cream/40">
+            <ImagePlus className="size-6" />
+            {!compact && <span><span className="font-semibold text-cocoa">Click to upload</span> or drag & drop</span>}
+            {!compact && <span className="text-xs">JPG, PNG, WEBP · max 5 MB</span>}
+          </button>
+        )}
+        {busy && <div className="absolute inset-0 grid place-items-center bg-white/70"><Loader2 className="size-6 animate-spin text-gold" /></div>}
+      </div>
+      <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden" onChange={(e) => { upload(e.target.files[0]); e.target.value = "" }} />
+    </div>
+  )
+}
+
+export function TagInput({ label, value = [], onChange, placeholder }) {
+  const [text, setText] = useState("")
+  const add = () => {
+    const parts = text.split(",").map((s) => s.trim()).filter(Boolean)
+    if (parts.length) onChange([...new Set([...value, ...parts])])
+    setText("")
+  }
+  return (
+    <div>
+      {label && <p className="label">{label}</p>}
+      <div className="input flex min-h-11 flex-wrap items-center gap-1.5 py-1.5">
+        {value.map((t) => (
+          <span key={t} className="inline-flex items-center gap-1 rounded-lg bg-cream px-2 py-0.5 text-xs font-medium">
+            {t}
+            <button type="button" onClick={() => onChange(value.filter((x) => x !== t))} aria-label={`Remove ${t}`}><X className="size-3" /></button>
+          </span>
+        ))}
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === ",") { e.preventDefault(); add() }
+            if (e.key === "Backspace" && !text && value.length) onChange(value.slice(0, -1))
+          }}
+          onBlur={add}
+          placeholder={value.length ? "" : placeholder}
+          className="min-w-24 flex-1 bg-transparent py-1 text-sm outline-none"
+        />
+      </div>
+      <p className="mt-1 text-xs text-muted">Press Enter or comma to add</p>
+    </div>
+  )
+}
