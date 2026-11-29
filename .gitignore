@@ -26,3 +26,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# The API lives in its own repo (github.com/feruz1202/Bakery-Backend), deployed to Render
+bakery-backend/
