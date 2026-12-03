@@ -186,6 +186,27 @@ function Announcement() {
   return <div className="bg-cocoa px-4 py-2 text-center text-xs font-medium text-honey sm:text-sm">{data.announcement.text}</div>
 }
 
+const SOCIALS = [
+  ["instagram", "Instagram", "M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.2 1.2 0 1 0 0 2.3 1.2 1.2 0 0 0 0-2.3z"],
+  ["telegram", "Telegram", "M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5l18.5-7.1c.9-.3 1.6.2 1.4 1.2z"],
+  ["facebook", "Facebook", "M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"],
+  ["tiktok", "TikTok", "M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.3 7.3 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"],
+]
+
+function SocialLinks({ socials }) {
+  const links = SOCIALS.filter(([k]) => /^https?:\/\//.test(socials?.[k] || ""))
+  if (!links.length) return null
+  return (
+    <div className="mt-5 flex gap-2">
+      {links.map(([k, label, d]) => (
+        <a key={k} href={socials[k]} target="_blank" rel="noreferrer noopener" aria-label={label} className="grid size-9 place-items-center rounded-full bg-white/10 text-white/70 transition hover:bg-honey hover:text-cocoa">
+          <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true"><path d={d} /></svg>
+        </a>
+      ))}
+    </div>
+  )
+}
+
 function Footer() {
   const { data: s } = useSettings()
   const col = "flex flex-col gap-2.5 text-sm"
@@ -195,9 +216,8 @@ function Footer() {
       <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <Logo light />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
-            Stone-hearth bread, laminated pastries and celebration cakes, baked fresh every morning since 1987.
-          </p>
+          {s?.content?.footer?.tagline && <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">{s.content.footer.tagline}</p>}
+          <SocialLinks socials={s?.content?.socials} />
           <div className="mt-6 max-w-sm"><NewsletterForm dark /></div>
         </div>
         <div className={col}>
@@ -223,7 +243,7 @@ function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="container-page py-5 text-center text-xs text-white/50">© {new Date().getFullYear()} Farine & Co. Bakery. All rights reserved.</p>
+        <p className="container-page py-5 text-center text-xs text-white/50">© {new Date().getFullYear()} {s?.content?.footer?.copyright ?? "Farine & Co. Bakery. All rights reserved."}</p>
       </div>
     </footer>
   )

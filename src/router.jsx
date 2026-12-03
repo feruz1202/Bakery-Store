@@ -58,7 +58,11 @@ export const router = createBrowserRouter([
         children: [
           { index: true, lazy: page(() => import("./admin/pages/Dashboard")) },
           { path: "orders", lazy: page(() => import("./admin/pages/Orders")) },
+          { path: "orders/new", lazy: page(() => import("./admin/pages/OrderForm")) },
           { path: "orders/:id", lazy: page(() => import("./admin/pages/OrderDetail")) },
+          { path: "orders/:id/edit", lazy: page(() => import("./admin/pages/OrderForm")) },
+          { path: "reports", lazy: page(() => import("./admin/pages/Reports")) },
+          { path: "content", lazy: page(() => import("./admin/pages/Content")) },
           { path: "products", lazy: page(() => import("./admin/pages/Products")) },
           { path: "products/new", lazy: page(() => import("./admin/pages/ProductForm")) },
           { path: "products/:id", lazy: page(() => import("./admin/pages/ProductForm")) },

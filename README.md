@@ -29,7 +29,7 @@ To run against your real MongoDB: copy `bakery-backend/.env.example` to `.env`, 
 | `npm run demo` | In-memory DB with 11 products, 60 historic orders, reviews, coupons |
 | `npm run seed` | Add demo products/categories/coupons that are missing (keeps existing data). `-- --reset` wipes first |
 | `npm run create-admin -- you@mail.com "Passw0rd!" [admin\|staff]` | Create or promote a dashboard account |
-| `npm test` | 18 integration tests (auth, pricing, stock, coupons, permissions) |
+| `npm test` | 25 integration tests (auth, pricing, stock, coupons, permissions, admin order editing, bulk actions, content, reports) |
 
 ## Features
 
@@ -37,7 +37,14 @@ To run against your real MongoDB: copy `bakery-backend/.env.example` to `.env`, 
 
 **Accounts** — register/login, forgot/reset password (email link), profile, change password, sign out all devices, saved addresses, order history with live status timeline, cancel and re-order.
 
-**Admin (`/admin`)** — dashboard (revenue/orders/AOV/new customers vs previous period, revenue chart, status breakdown, best sellers, low stock, recent orders), live new-order alerts, orders (filter, search, delivery-day view, one-click next step, status flow, payment status, internal notes, printable packing slip, CSV export), products (create/edit, image upload, gallery, quick stock +/−, feature/hide), categories, coupons (percent/fixed, minimum, cap, total and per-customer limits, schedule), customers (stats, history, roles, disable), reviews moderation, staff roster, contact inbox, store settings (delivery fee, free threshold, slots, cutoff, pause orders, announcement bar), newsletter export.
+**Admin (`/admin`)** — everything is managed from the browser, no code needed:
+
+- **Orders** — filter, search, delivery-day view, one-click next step, live new-order alerts. **Create orders** for phone / Telegram / walk-in customers (search products, custom items like a special cake, custom prices, any date & slot, manual delivery fee and discount, link to a customer account). **Edit any order** (items, quantities, prices, customer, address, slot, fees) — stock is adjusted automatically. Admins can **set any status** (even re-open a cancelled order), **delete orders** (optionally returning items to stock), and use **bulk actions** (change status, mark paid/unpaid, delete). Internal notes, payment status, printable packing slip.
+- **Products** — create/edit with image upload and gallery, quick stock +/−, feature/hide, **duplicate**, and **bulk actions**: show/hide, feature, mark (un)available, change prices by %, set stock for the morning bake, move category, delete.
+- **Reports** — Sales, Products & inventory, and Customers reports for any period (today, last 7/30 days, this/last month, this year, custom) with a live preview, downloadable as a **print-ready PDF**, a formatted **Excel workbook (.xlsx)** or **CSV**. The Orders and Products pages have the same Export menu.
+- **Website** — edit the homepage (hero text & photo, highlights, "why choose us" cards, reviews, newsletter box), About page (story, photo, values, team), FAQ, footer text and social links. Press *Publish* and the store updates immediately.
+- **Staff & logins** — staff roster, plus **dashboard logins**: create staff/admin accounts, change roles, reset passwords, disable access.
+- **Customers** (stats, history, roles, disable, delete account), categories, coupons (percent/fixed, minimum, cap, limits, schedule), review moderation, contact inbox, store **settings** (delivery fee, free threshold, slots, cutoff, pause orders, announcement bar, store details), newsletter export.
 
 Roles: **admin** (everything) and **staff** (orders, products, reviews, messages — no settings, coupons, deletes or role changes).
 

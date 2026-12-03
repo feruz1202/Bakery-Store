@@ -1,20 +1,15 @@
 import { Link } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
-import { ArrowRight, Flame, Wheat, Truck, Clock, Star } from "lucide-react"
+import { ArrowRight, Truck, Star } from "lucide-react"
+import { contentIcon, fillText } from "../lib/contentIcons"
 import { api, imageUrl } from "../lib/api"
 import { useCategories, useDocumentTitle, useSettings } from "../hooks/queries"
 import { som } from "../lib/format"
 import ProductCard, { ProductCardSkeleton } from "../components/ProductCard"
 import NewsletterForm from "../components/NewsletterForm"
-import { Button, ErrorState } from "../components/ui"
+import { Button, ErrorState, Skeleton } from "../components/ui"
 
 const CATEGORY_IMAGES = { bread: "/sourdough.jpg", pastry: "/crossaint.jpg", cake: "/berry-cake.jpg", cookie: "/pie.jpg", drink: "/lime-mojito.jpg" }
-
-const TESTIMONIALS = [
-  { name: "Madina R.", text: "The sourdough is absolutely life-changing. I've ordered every week for the past two years!", where: "Yunusobod" },
-  { name: "Jasur T.", text: "Ordered a berry cake for my daughter's birthday — it arrived perfect and tasted even better than it looked.", where: "Mirzo Ulugbek" },
-  { name: "Elena K.", text: "Their croissants are the closest thing to Paris I've found in Tashkent. Delivery is always on time.", where: "Chilonzor" },
-]
 
 function SectionHeading({ eyebrow, title, sub, action }) {
   return (
@@ -41,6 +36,8 @@ export default function Home() {
     queryKey: ["products", "popular"],
     queryFn: () => api("/products", { params: { sort: "popular", limit: 4, inStock: true } }),
   })
+  const hero = s?.content?.hero
+  const home = s?.content?.home || {}
   const featuredItems = featured.data?.items?.length ? featured.data.items : popular.data?.items || []
 
   return (
@@ -48,26 +45,32 @@ export default function Home() {
       {/* HERO */}
       <section className="relative overflow-hidden bg-cream">
         <div className="container-page grid items-center gap-10 py-14 md:grid-cols-2 md:py-20 lg:py-24">
-          <div className="animate-fade-in">
-            <span className="inline-block rounded-full bg-honey px-3 py-1.5 text-xs font-semibold tracking-wider">BAKED FRESH DAILY</span>
-            <h1 className="h-display mt-5 text-5xl leading-[1.08] sm:text-6xl">
-              Artisan Bread <em className="font-semibold not-italic text-gold">& Pastries</em> Crafted with Love
-            </h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">
-              From our stone-hearth ovens to your table — every loaf, croissant and cake is made with heritage grains and time-honoured techniques since 1987.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button size="lg" to="/shop">Shop now <ArrowRight className="size-4" /></Button>
-              <Button size="lg" variant="outline" to="/about">Our story</Button>
+          {!hero ? (
+            <div className="space-y-5"><Skeleton className="h-7 w-40" /><Skeleton className="h-36 w-full" /><Skeleton className="h-20 w-4/5" /><Skeleton className="h-12 w-60" /></div>
+          ) : (
+            <div className="animate-fade-in">
+              {hero.badge && <span className="inline-block rounded-full bg-honey px-3 py-1.5 text-xs font-semibold tracking-wider">{hero.badge}</span>}
+              <h1 className="h-display mt-5 text-5xl leading-[1.08] sm:text-6xl">
+                {hero.title} {hero.highlight && <em className="font-semibold not-italic text-gold">{hero.highlight}</em>} {hero.titleEnd}
+              </h1>
+              {hero.subtitle && <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">{hero.subtitle}</p>}
+              <div className="mt-8 flex flex-wrap gap-3">
+                {hero.primaryCta && <Button size="lg" to="/shop">{hero.primaryCta} <ArrowRight className="size-4" /></Button>}
+                {hero.secondaryCta && <Button size="lg" variant="outline" to="/about">{hero.secondaryCta}</Button>}
+              </div>
+              {hero.stats?.length > 0 && (
+                <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-cream-dark pt-6" style={{ gridTemplateColumns: `repeat(${hero.stats.length}, minmax(0, 1fr))` }}>
+                  {hero.stats.map((st, i) => (
+                    <div key={i}><dt className="text-xs text-muted">{st.label}</dt><dd className="flex items-center gap-1 font-display text-2xl">{st.value.replace("★", "")}{st.value.includes("★") && <Star className="size-4 fill-gold text-gold" />}</dd></div>
+                  ))}
+                </dl>
+              )}
             </div>
-            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-cream-dark pt-6">
-              <div><dt className="text-xs text-muted">Since</dt><dd className="font-display text-2xl">1987</dd></div>
-              <div><dt className="text-xs text-muted">Daily bakes</dt><dd className="font-display text-2xl">40+</dd></div>
-              <div><dt className="text-xs text-muted">Rating</dt><dd className="flex items-center gap-1 font-display text-2xl">4.9 <Star className="size-4 fill-gold text-gold" /></dd></div>
-            </dl>
-          </div>
+          )}
           <div className="relative">
-            <img src="/yeh-xintong-go3DT3PpIw4-unsplash.jpg" alt="Freshly baked bread on a wooden table" fetchPriority="high" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl md:aspect-[4/5] lg:aspect-[4/3]" />
+            {hero ? (
+              <img src={imageUrl(hero.image)} alt="" fetchPriority="high" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-2xl md:aspect-[4/5] lg:aspect-[4/3]" />
+            ) : <Skeleton className="aspect-[4/3] w-full rounded-3xl" />}
             {s?.freeDeliveryThreshold > 0 && (
               <div className="absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl sm:left-8">
                 <span className="grid size-10 place-items-center rounded-full bg-honey/30"><Truck className="size-5" /></span>
@@ -80,7 +83,7 @@ export default function Home() {
 
       {/* CATEGORIES */}
       <section className="container-page py-16">
-        <SectionHeading eyebrow="Browse" title="Shop by category" />
+        <SectionHeading eyebrow="Browse" title={home.categoriesTitle || "Shop by category"} />
         <div className="scrollbar-none -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-5">
           {(cats.data || Array.from({ length: 5 })).map((c, i) =>
             c ? (
@@ -103,9 +106,9 @@ export default function Home() {
       <section className="bg-blush py-16">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Our favourites"
-            title="Fresh from the oven"
-            sub="Tried, loved and ordered again — every week."
+            eyebrow={home.featuredEyebrow}
+            title={home.featuredTitle}
+            sub={home.featuredSubtitle}
             action={<Link to="/shop" className="link inline-flex items-center gap-1">View all <ArrowRight className="size-4" /></Link>}
           />
           {featured.isError ? (
@@ -119,45 +122,47 @@ export default function Home() {
       </section>
 
       {/* PROMISE */}
-      <section className="container-page py-16">
-        <SectionHeading eyebrow="Why choose us" title="The Farine promise" sub="Quality you can taste in every single bite." />
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {[
-            { icon: Flame, title: "Stone-hearth baked", text: "Our stone ovens create a crust no modern oven can replicate." },
-            { icon: Wheat, title: "Heritage grains", text: "Organic, stone-milled flour from local farms for deeper flavour." },
-            { icon: Truck, title: "Same-day delivery", text: `Order before ${s?.sameDayCutoffHour ?? 18}:00 and get it today, warm from the oven.` },
-            { icon: Clock, title: "Pick your slot", text: "Choose the exact delivery window that works for you, up to two weeks ahead." },
-          ].map(({ icon: Icon, title, text }) => (
-            <div key={title} className="card p-6 transition hover:shadow-md">
-              <span className="grid size-12 place-items-center rounded-xl bg-honey/25"><Icon className="size-6" /></span>
-              <h3 className="mt-4 font-display text-lg">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {home.promises?.length > 0 && (
+        <section className="container-page py-16">
+          <SectionHeading eyebrow="Why choose us" title={home.promiseTitle} sub={home.promiseSubtitle} />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {home.promises.map((p, i) => {
+              const Icon = contentIcon(p.icon)
+              return (
+                <div key={i} className="card p-6 transition hover:shadow-md">
+                  <span className="grid size-12 place-items-center rounded-xl bg-honey/25"><Icon className="size-6" /></span>
+                  <h3 className="mt-4 font-display text-lg">{p.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{fillText(p.text, s)}</p>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      )}
 
       {/* TESTIMONIALS */}
-      <section className="bg-cocoa py-16 text-white">
-        <div className="container-page">
-          <h2 className="text-center font-display text-3xl text-honey sm:text-4xl">What our customers say</h2>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {TESTIMONIALS.map((t) => (
-              <figure key={t.name} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <div className="flex gap-0.5">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="size-4 fill-gold text-gold" />)}</div>
-                <blockquote className="mt-4 italic leading-relaxed text-white/85">“{t.text}”</blockquote>
-                <figcaption className="mt-4 text-sm font-semibold text-gold">{t.name} <span className="font-normal text-white/50">· {t.where}</span></figcaption>
-              </figure>
-            ))}
+      {home.showTestimonials && home.testimonials?.length > 0 && (
+        <section className="bg-cocoa py-16 text-white">
+          <div className="container-page">
+            <h2 className="text-center font-display text-3xl text-honey sm:text-4xl">{home.testimonialsTitle}</h2>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {home.testimonials.map((t, i) => (
+                <figure key={i} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                  <div className="flex gap-0.5">{Array.from({ length: 5 }).map((_, j) => <Star key={j} className="size-4 fill-gold text-gold" />)}</div>
+                  <blockquote className="mt-4 italic leading-relaxed text-white/85">“{t.text}”</blockquote>
+                  <figcaption className="mt-4 text-sm font-semibold text-gold">{t.name} {t.where && <span className="font-normal text-white/50">· {t.where}</span>}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* NEWSLETTER */}
       <section className="bg-cream py-16">
         <div className="container-page max-w-xl text-center">
-          <h2 className="h-display text-3xl">Get fresh deals weekly</h2>
-          <p className="mt-3 text-muted">Subscribe for early access to seasonal specials, new bakes and subscriber-only discounts.</p>
+          <h2 className="h-display text-3xl">{home.newsletterTitle || "Get fresh deals weekly"}</h2>
+          {home.newsletterText && <p className="mt-3 text-muted">{home.newsletterText}</p>}
           <div className="mt-6"><NewsletterForm /></div>
         </div>
       </section>

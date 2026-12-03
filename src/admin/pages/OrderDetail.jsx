@@ -1,14 +1,15 @@
 import { useState } from "react"
-import { Link, useParams } from "react-router-dom"
+import { Link, useNavigate, useParams } from "react-router-dom"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ArrowLeft, Printer, Phone, Mail, MapPin, User } from "lucide-react"
+import { ArrowLeft, Printer, Phone, Mail, MapPin, User, Pencil, Trash2, Wand2 } from "lucide-react"
+import { useAuth } from "../../context/AuthContext"
 import { api, imageUrl } from "../../lib/api"
 import { useToast } from "../../context/ToastContext"
 import { useDocumentTitle } from "../../hooks/queries"
 import { dateTime, PAYMENT_METHODS, slotDate, slotLabel, som, STATUS_META } from "../../lib/format"
 import { FLOW, nextStep } from "../../lib/orderFlow"
 import OrderTimeline from "../../components/OrderTimeline"
-import { Button, ConfirmDialog, ErrorState, PageLoader, PaymentBadge, Select, StatusBadge, Textarea } from "../../components/ui"
+import { Button, ConfirmDialog, ErrorState, PageLoader, PaymentBadge, Select, StatusBadge, Textarea, Toggle } from "../../components/ui"
 
 function NotesBox({ initial, onSave, saving }) {
   const [value, setValue] = useState(initial)
@@ -26,20 +27,32 @@ export default function OrderDetail() {
   const toast = useToast()
   const [note, setNote] = useState("")
   const [confirmCancel, setConfirmCancel] = useState(false)
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [restock, setRestock] = useState(true)
+  const [override, setOverride] = useState("")
+  const { isAdmin } = useAuth()
+  const navigate = useNavigate()
 
-  const { data, isLoading, isError, error, refetch } = useQuery({ queryKey: ["admin", "order", id], queryFn: () => api(`/admin/orders/${id}`) })
+  const [deleted, setDeleted] = useState(false)
+  const { data, isLoading, isError, error, refetch } = useQuery({ queryKey: ["admin", "order", id], queryFn: () => api(`/admin/orders/${id}`), enabled: !deleted })
   const o = data?.order
   useDocumentTitle(o ? `Order ${o.orderNumber}` : "Order")
 
   const onDone = (msg) => () => { toast.success(msg); qc.invalidateQueries({ queryKey: ["admin"] }) }
   const status = useMutation({
-    mutationFn: (s) => api(`/admin/orders/${id}/status`, { method: "PATCH", body: { status: s, note: note || undefined } }),
-    onSuccess: (d) => { setNote(""); setConfirmCancel(false); onDone(`Status updated to ${STATUS_META[d.order.status].label}`)() },
+    mutationFn: (s) => api(`/admin/orders/${id}/status`, { method: "PATCH", body: { status: s, note: note || undefined, force: s === override || undefined } }),
+    onSuccess: (d) => { setNote(""); setOverride(""); setConfirmCancel(false); onDone(`Status updated to ${STATUS_META[d.order.status].label}`)() },
     onError: (e) => toast.error(e.message),
   })
   const patch = useMutation({
     mutationFn: (body) => api(`/admin/orders/${id}`, { method: "PATCH", body }),
     onSuccess: onDone("Order updated"),
+    onError: (e) => toast.error(e.message),
+  })
+
+  const remove = useMutation({
+    mutationFn: () => api(`/admin/orders/${id}`, { method: "DELETE", params: { restock } }),
+    onSuccess: (d) => { setDeleted(true); toast.success(d.message); navigate("/admin/orders", { replace: true }); qc.invalidateQueries({ queryKey: ["admin", "orders"] }); qc.invalidateQueries({ queryKey: ["admin", "counts"] }) },
     onError: (e) => toast.error(e.message),
   })
 
@@ -54,7 +67,11 @@ export default function OrderDetail() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <Link to="/admin/orders" className="inline-flex items-center gap-1 text-sm text-muted hover:text-cocoa"><ArrowLeft className="size-4" />Orders</Link>
-        <Button variant="ghost" size="sm" onClick={() => window.print()}><Printer className="size-4" />Print packing slip</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="ghost" size="sm" onClick={() => window.print()}><Printer className="size-4" />Print packing slip</Button>
+          <Button variant="soft" size="sm" to={`/admin/orders/${id}/edit`}><Pencil className="size-4" />Edit order</Button>
+          {isAdmin && <Button variant="danger-soft" size="sm" onClick={() => setConfirmDelete(true)}><Trash2 className="size-4" />Delete</Button>}
+        </div>
       </div>
 
       <div className="card p-6">
@@ -75,6 +92,17 @@ export default function OrderDetail() {
               <Button key={s} variant="soft" loading={status.isPending && status.variables === s} onClick={() => status.mutate(s)}>{STATUS_META[s].label}</Button>
             ))}
             <Button variant="danger-soft" onClick={() => setConfirmCancel(true)}>Cancel order</Button>
+          </div>
+        )}
+        {isAdmin && (
+          <div className="mt-6 flex flex-wrap items-end gap-3 rounded-xl bg-cream/50 p-4 print:hidden">
+            <Wand2 className="mb-2.5 size-4 text-muted" />
+            <Select className="w-56" label="Set any status (admin override)" value={override} onChange={(e) => setOverride(e.target.value)}>
+              <option value="">Choose…</option>
+              {Object.entries(STATUS_META).filter(([k]) => k !== o.status).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
+            </Select>
+            <Button variant="outline" size="md" disabled={!override} loading={status.isPending && status.variables === override} onClick={() => status.mutate(override)}>Apply</Button>
+            <p className="basis-full text-xs text-muted">Skips the normal step-by-step flow. Re-opening a cancelled order takes its items out of stock again.</p>
           </div>
         )}
       </div>
@@ -147,6 +175,11 @@ export default function OrderDetail() {
           </ol>
         </div>
       )}
+
+      <ConfirmDialog open={confirmDelete} onClose={() => setConfirmDelete(false)} onConfirm={() => remove.mutate()} loading={remove.isPending} title={`Delete order ${o.orderNumber || ""}?`} confirmLabel="Delete permanently" danger>
+        <p className="mb-4">The order disappears from the dashboard, reports and the customer's history. This can't be undone — cancelling keeps a record instead.</p>
+        {o.status !== "cancelled" && o.status !== "delivered" && <Toggle checked={restock} onChange={setRestock} label="Return items to stock" />}
+      </ConfirmDialog>
 
       <ConfirmDialog open={confirmCancel} onClose={() => setConfirmCancel(false)} onConfirm={() => status.mutate("cancelled")} loading={status.isPending} title="Cancel this order?" confirmLabel="Cancel order" danger>
         Stock will be returned to inventory and any coupon use released. The customer will be emailed. {note ? `Reason: “${note}”` : "Add a note above to record the reason."}

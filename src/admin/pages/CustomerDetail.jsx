@@ -1,13 +1,14 @@
-import { Link, useParams } from "react-router-dom"
+import { useState } from "react"
+import { Link, useNavigate, useParams } from "react-router-dom"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ArrowLeft, Mail, Phone, MapPin } from "lucide-react"
+import { ArrowLeft, Mail, Phone, MapPin, Trash2 } from "lucide-react"
 import { api } from "../../lib/api"
 import { useAuth } from "../../context/AuthContext"
 import { useToast } from "../../context/ToastContext"
 import { useDocumentTitle } from "../../hooks/queries"
 import { date, dateTime, som } from "../../lib/format"
 import { StatCard, Table, Td, Th } from "../components/shared"
-import { Badge, ErrorState, PageLoader, Select, StatusBadge, Toggle } from "../../components/ui"
+import { Badge, Button, ConfirmDialog, ErrorState, PageLoader, Select, StatusBadge, Toggle } from "../../components/ui"
 
 export default function CustomerDetail() {
   const { id } = useParams()
@@ -21,6 +22,14 @@ export default function CustomerDetail() {
   const update = useMutation({
     mutationFn: (body) => api(`/admin/customers/${id}`, { method: "PATCH", body }),
     onSuccess: () => { toast.success("Account updated"); qc.invalidateQueries({ queryKey: ["admin"] }) },
+    onError: (e) => toast.error(e.message),
+  })
+
+  const navigate = useNavigate()
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const remove = useMutation({
+    mutationFn: () => api(`/admin/customers/${id}`, { method: "DELETE" }),
+    onSuccess: (d) => { toast.success(d.message); qc.invalidateQueries({ queryKey: ["admin"] }); navigate("/admin/customers", { replace: true }) },
     onError: (e) => toast.error(e.message),
   })
 
@@ -87,10 +96,14 @@ export default function CustomerDetail() {
                 <option value="customer">Customer</option><option value="staff">Staff</option><option value="admin">Admin</option>
               </Select>
               <Toggle checked={data.isActive} onChange={(v) => update.mutate({ isActive: v })} label="Account enabled" description="Disabling signs the user out everywhere" />
+              <Button variant="danger-soft" size="sm" className="w-full" onClick={() => setConfirmDelete(true)}><Trash2 className="size-4" />Delete account</Button>
             </div>
           )}
         </div>
       </div>
+      <ConfirmDialog open={confirmDelete} onClose={() => setConfirmDelete(false)} onConfirm={() => remove.mutate()} loading={remove.isPending} title={`Delete ${c.firstName}'s account?`} confirmLabel="Delete account" danger>
+        Their login, saved addresses, wishlist and reviews are removed permanently. Past orders are kept (as guest orders) so your sales history stays correct.
+      </ConfirmDialog>
     </div>
   )
 }

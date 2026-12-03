@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, NavLink, Outlet, ScrollRestoration, useNavigate } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
-import { LayoutDashboard, ShoppingCart, Package, Tags, TicketPercent, Users, Star, Mail, UserCog, Settings, Menu, X, LogOut, Store, Wheat } from "lucide-react"
+import { LayoutDashboard, ShoppingCart, Package, Tags, TicketPercent, Users, Star, Mail, UserCog, Settings, Menu, X, LogOut, Store, Wheat, FileBarChart, PanelsTopLeft } from "lucide-react"
 import { api } from "../lib/api"
 import { useAuth } from "../context/AuthContext"
 import { useToast } from "../context/ToastContext"
@@ -12,12 +12,14 @@ const NAV = [
   { to: "/admin", end: true, label: "Dashboard", icon: LayoutDashboard },
   { to: "/admin/orders", label: "Orders", icon: ShoppingCart, badge: "pendingOrders" },
   { to: "/admin/products", label: "Products", icon: Package },
+  { to: "/admin/reports", label: "Reports", icon: FileBarChart },
   { to: "/admin/categories", label: "Categories", icon: Tags },
   { to: "/admin/coupons", label: "Coupons", icon: TicketPercent },
   { to: "/admin/customers", label: "Customers", icon: Users },
   { to: "/admin/reviews", label: "Reviews", icon: Star },
   { to: "/admin/messages", label: "Messages", icon: Mail, badge: "newMessages" },
-  { to: "/admin/staff", label: "Staff", icon: UserCog },
+  { to: "/admin/staff", label: "Staff & logins", icon: UserCog },
+  { to: "/admin/content", label: "Website", icon: PanelsTopLeft },
   { to: "/admin/settings", label: "Settings", icon: Settings },
 ]
 

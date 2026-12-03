@@ -1,14 +1,15 @@
 import { useState } from "react"
-import { Link, useSearchParams } from "react-router-dom"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { Plus, Pencil, Trash2, Star, Eye, EyeOff, Minus, Package, ExternalLink } from "lucide-react"
+import { Plus, Pencil, Trash2, Star, Eye, EyeOff, Minus, Package, ExternalLink, Copy } from "lucide-react"
 import { api, imageUrl } from "../../lib/api"
 import { useAuth } from "../../context/AuthContext"
 import { useToast } from "../../context/ToastContext"
 import { useAdminCategories as useCategories, useDebounced, useDocumentTitle } from "../../hooks/queries"
 import { cn, som } from "../../lib/format"
-import { PageHeader, SearchInput, Table, TableSkeleton, Tabs, Td, Th } from "../components/shared"
-import { Badge, Button, ConfirmDialog, EmptyState, ErrorState, Pagination } from "../../components/ui"
+import { BulkBar, Check, ExportMenu, PageHeader, SearchInput, Table, TableSkeleton, Tabs, Td, Th } from "../components/shared"
+import { useSelection } from "../../hooks/useSelection"
+import { Badge, Button, ConfirmDialog, EmptyState, ErrorState, Input, Modal, Pagination, Select } from "../../components/ui"
 
 function StockCell({ p }) {
   const qc = useQueryClient()
@@ -55,6 +56,26 @@ export default function Products() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "products"] }),
     onError: (e) => toast.error(e.message),
   })
+  const navigate = useNavigate()
+  const sel = useSelection(data?.items)
+  const [bulkDialog, setBulkDialog] = useState(null) // "price" | "stock" | "category" | "delete"
+  const [bulkValue, setBulkValue] = useState("")
+  const bulk = useMutation({
+    mutationFn: (body) => api("/admin/products/bulk", { method: "POST", body: { ids: sel.ids, ...body } }),
+    onSuccess: (d) => { toast.success(d.message); sel.clear(); setBulkDialog(null); setBulkValue(""); qc.invalidateQueries({ queryKey: ["admin", "products"] }) },
+    onError: (e) => toast.error(e.message),
+  })
+  const runBulkDialog = () => {
+    if (bulkDialog === "price") return bulk.mutate({ action: "price", percent: Number(bulkValue) })
+    if (bulkDialog === "stock") return bulk.mutate({ action: "stock", stock: Number(bulkValue) })
+    if (bulkDialog === "category") return bulk.mutate({ action: "category", category: bulkValue })
+    if (bulkDialog === "delete") return bulk.mutate({ action: "delete" })
+  }
+  const duplicate = useMutation({
+    mutationFn: (id) => api(`/admin/products/${id}/duplicate`, { method: "POST" }),
+    onSuccess: (d) => { toast.success("Copy created (hidden until you publish it)"); qc.invalidateQueries({ queryKey: ["admin", "products"] }); navigate(`/admin/products/${d.product._id}`) },
+    onError: (e) => toast.error(e.message),
+  })
   const remove = useMutation({
     mutationFn: (id) => api(`/admin/products/${id}`, { method: "DELETE" }),
     onSuccess: (d) => { toast.success(d.message); setDeleting(null); qc.invalidateQueries({ queryKey: ["admin", "products"] }) },
@@ -63,7 +84,7 @@ export default function Products() {
 
   return (
     <>
-      <PageHeader title="Products" subtitle={data ? `${data.meta.total} products` : " "} actions={<Button to="/admin/products/new"><Plus className="size-4" />Add product</Button>} />
+      <PageHeader title="Products" subtitle={data ? `${data.meta.total} products` : " "} actions={<><ExportMenu path="/admin/reports/products" name="products" /><Button to="/admin/products/new"><Plus className="size-4" />Add product</Button></>} />
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <SearchInput value={q} onChange={(v) => { setQ(v); setPage(1) }} placeholder="Search products" className="min-w-56 flex-1" />
         <select value={category} onChange={(e) => { setCategory(e.target.value); setPage(1) }} className="input h-10 w-auto" aria-label="Filter by category">
@@ -73,14 +94,25 @@ export default function Products() {
         <Tabs value={stock} onChange={(v) => { setParams(v === "all" ? {} : { stock: v }); setPage(1) }} options={[{ value: "all", label: "All" }, { value: "low", label: "Low stock" }, { value: "out", label: "Out of stock" }]} />
       </div>
 
+      <BulkBar count={sel.count} onClear={sel.clear}>
+        {[["show", "Show"], ["hide", "Hide"], ["feature", "Feature"], ["unfeature", "Unfeature"], ["unavailable", "Mark unavailable"], ["available", "Mark available"]].map(([action, label]) => (
+          <Button key={action} size="sm" variant="soft" loading={bulk.isPending && bulk.variables?.action === action} onClick={() => bulk.mutate({ action })}>{label}</Button>
+        ))}
+        <Button size="sm" variant="soft" onClick={() => { setBulkDialog("price"); setBulkValue("10") }}>Change price</Button>
+        <Button size="sm" variant="soft" onClick={() => { setBulkDialog("stock"); setBulkValue("") }}>Set stock</Button>
+        <Button size="sm" variant="soft" onClick={() => { setBulkDialog("category"); setBulkValue(cats.data?.[0]?.slug || "") }}>Move to category</Button>
+        {isAdmin && <Button size="sm" variant="danger" onClick={() => setBulkDialog("delete")}><Trash2 className="size-4" />Delete</Button>}
+      </BulkBar>
+
       {isError ? <ErrorState error={error} onRetry={refetch} /> : (
         <>
           <Table>
-            <thead><tr><Th>Product</Th><Th>Category</Th><Th>Price</Th><Th>Stock</Th><Th>Sold</Th><Th>Status</Th><Th className="text-right">Actions</Th></tr></thead>
-            {isLoading ? <TableSkeleton cols={7} /> : (
+            <thead><tr><Th className="w-10"><Check label="Select all on this page" checked={sel.all} indeterminate={sel.some} onChange={sel.toggleAll} /></Th><Th>Product</Th><Th>Category</Th><Th>Price</Th><Th>Stock</Th><Th>Sold</Th><Th>Status</Th><Th className="text-right">Actions</Th></tr></thead>
+            {isLoading ? <TableSkeleton cols={8} /> : (
               <tbody>
                 {data.items.map((p) => (
-                  <tr key={p._id} className={cn("hover:bg-cream/30", p.isActive === false && "opacity-60")}>
+                  <tr key={p._id} className={cn("hover:bg-cream/30", p.isActive === false && "opacity-60", sel.has(p._id) && "bg-honey/10")}>
+                    <Td><Check label={`Select ${p.name}`} checked={sel.has(p._id)} onChange={(on) => sel.toggle(p._id, on)} /></Td>
                     <Td>
                       <Link to={`/admin/products/${p._id}`} className="flex items-center gap-3">
                         <img src={imageUrl(p.image)} alt="" className="size-11 shrink-0 rounded-lg object-cover" />
@@ -102,6 +134,7 @@ export default function Products() {
                         <button title={p.isFeatured ? "Unfeature" : "Feature on homepage"} onClick={() => patch.mutate({ id: p._id, body: { isFeatured: !p.isFeatured } })} className="grid size-8 place-items-center rounded-lg hover:bg-cream"><Star className={cn("size-4", p.isFeatured ? "fill-gold text-gold" : "text-muted")} /></button>
                         <button title={p.isActive === false ? "Show in shop" : "Hide from shop"} onClick={() => patch.mutate({ id: p._id, body: { isActive: p.isActive === false } })} className="grid size-8 place-items-center rounded-lg text-muted hover:bg-cream">{p.isActive === false ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</button>
                         <a title="View in store" href={`/product/${p.slug || p._id}`} target="_blank" rel="noreferrer" className="grid size-8 place-items-center rounded-lg text-muted hover:bg-cream"><ExternalLink className="size-4" /></a>
+                        <button title="Duplicate" onClick={() => duplicate.mutate(p._id)} disabled={duplicate.isPending} className="grid size-8 place-items-center rounded-lg text-muted hover:bg-cream"><Copy className="size-4" /></button>
                         <Link title="Edit" to={`/admin/products/${p._id}`} className="grid size-8 place-items-center rounded-lg text-muted hover:bg-cream"><Pencil className="size-4" /></Link>
                         {isAdmin && <button title="Delete" onClick={() => setDeleting(p)} className="grid size-8 place-items-center rounded-lg text-muted hover:bg-red-50 hover:text-red-600"><Trash2 className="size-4" /></button>}
                       </div>
@@ -115,6 +148,19 @@ export default function Products() {
           <div className="mt-6"><Pagination page={page} pages={data?.meta.pages} onChange={setPage} /></div>
         </>
       )}
+
+      <Modal
+        open={Boolean(bulkDialog)}
+        onClose={() => setBulkDialog(null)}
+        size="sm"
+        title={{ price: "Change prices", stock: "Set stock", category: "Move to category", delete: `Delete ${sel.count} products?` }[bulkDialog]}
+        footer={<><Button variant="ghost" onClick={() => setBulkDialog(null)}>Cancel</Button><Button variant={bulkDialog === "delete" ? "danger" : "primary"} loading={bulk.isPending} onClick={runBulkDialog}>{bulkDialog === "delete" ? "Delete" : "Apply"} to {sel.count}</Button></>}
+      >
+        {bulkDialog === "price" && <Input label="Change by (%)" type="number" min="-90" max="500" value={bulkValue} onChange={(e) => setBulkValue(e.target.value)} hint="10 = raise by 10%, -15 = lower by 15%. New prices are rounded to the nearest 500 so'm." />}
+        {bulkDialog === "stock" && <Input label="Stock for each product" type="number" min="0" value={bulkValue} onChange={(e) => setBulkValue(e.target.value)} hint="Handy for the morning bake: set today's quantities in one go." />}
+        {bulkDialog === "category" && <Select label="Category" value={bulkValue} onChange={(e) => setBulkValue(e.target.value)}>{cats.data?.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}</Select>}
+        {bulkDialog === "delete" && <p className="text-sm text-muted">Products that appear in past orders are hidden instead of deleted, so your order history stays intact.</p>}
+      </Modal>
 
       <ConfirmDialog open={Boolean(deleting)} onClose={() => setDeleting(null)} onConfirm={() => remove.mutate(deleting._id)} loading={remove.isPending} title={`Delete ${deleting?.name}?`} confirmLabel="Delete" danger>
         If this product appears in past orders it will be hidden from the shop instead, so order history stays intact.

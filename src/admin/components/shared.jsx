@@ -1,6 +1,6 @@
 import { useRef, useState } from "react"
-import { Search, Upload, X, Loader2, TrendingUp, TrendingDown, ImagePlus } from "lucide-react"
-import { api, imageUrl } from "../../lib/api"
+import { Search, Upload, X, Loader2, TrendingUp, TrendingDown, ImagePlus, FileSpreadsheet, FileText, FileDown, ChevronDown } from "lucide-react"
+import { api, download, imageUrl } from "../../lib/api"
 import { useToast } from "../../context/ToastContext"
 import { cn } from "../../lib/format"
 
@@ -168,3 +168,72 @@ export function TagInput({ label, value = [], onChange, placeholder }) {
     </div>
   )
 }
+
+/** Excel / CSV / PDF download buttons for a report endpoint */
+export function ExportMenu({ path, params = {}, name = "report", label = "Export", align = "right" }) {
+  const toast = useToast()
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(null)
+  const today = new Date().toLocaleDateString("en-CA")
+  const get = async (format) => {
+    setBusy(format)
+    try {
+      await download(path, { ...params, format }, `${name}-${today}.${format}`)
+      setOpen(false)
+    } catch (e) {
+      toast.error(e.message)
+    } finally {
+      setBusy(null)
+    }
+  }
+  const items = [
+    { format: "xlsx", label: "Excel (.xlsx)", hint: "Formatted workbook, one sheet per table", icon: FileSpreadsheet, color: "text-emerald-700" },
+    { format: "csv", label: "CSV", hint: "Plain table for any spreadsheet app", icon: FileDown, color: "text-sky-700" },
+    { format: "pdf", label: "PDF", hint: "Print-ready report with summary", icon: FileText, color: "text-red-700" },
+  ]
+  return (
+    <div className="relative">
+      <button type="button" onClick={() => setOpen((o) => !o)} className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-cream px-3 text-sm font-semibold text-cocoa hover:bg-cream-dark" aria-expanded={open}>
+        <FileDown className="size-4" />{label}<ChevronDown className="size-3.5" />
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-30" onClick={() => setOpen(false)} />
+          <div className={cn("absolute z-40 mt-2 w-72 rounded-2xl border border-line bg-white p-1.5 shadow-xl", align === "right" ? "right-0" : "left-0")}>
+            {items.map(({ format, label, hint, icon: Icon, color }) => (
+              <button key={format} type="button" disabled={Boolean(busy)} onClick={() => get(format)} className="flex w-full items-center gap-3 rounded-xl p-2.5 text-left hover:bg-cream disabled:opacity-60">
+                <span className="grid size-9 place-items-center rounded-lg bg-cream">{busy === format ? <Loader2 className="size-4 animate-spin" /> : <Icon className={cn("size-4.5", color)} />}</span>
+                <span><span className="block text-sm font-semibold">{label}</span><span className="block text-xs text-muted">{hint}</span></span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+/** Sticky bar shown while rows are selected */
+export function BulkBar({ count, onClear, children }) {
+  if (!count) return null
+  return (
+    <div className="sticky top-16 z-30 mb-3 flex flex-wrap items-center gap-2 rounded-2xl bg-cocoa px-4 py-2.5 text-sm text-white shadow-lg animate-fade-in">
+      <span className="font-semibold">{count} selected</span>
+      <button type="button" onClick={onClear} className="text-white/60 underline hover:text-white">Clear</button>
+      <div className="ml-auto flex flex-wrap items-center gap-2">{children}</div>
+    </div>
+  )
+}
+
+/** Checkbox styled for tables */
+export const Check = ({ checked, onChange, label, indeterminate }) => (
+  <input
+    type="checkbox"
+    aria-label={label}
+    checked={checked}
+    ref={(el) => el && (el.indeterminate = Boolean(indeterminate))}
+    onChange={(e) => onChange(e.target.checked)}
+    onClick={(e) => e.stopPropagation()}
+    className="size-4 cursor-pointer accent-[#c8913a]"
+  />
+)

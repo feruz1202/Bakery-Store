@@ -210,10 +210,16 @@ export function QtyStepper({ value, onChange, min = 1, max = 50, size = "md" }) 
 // ── Modal ─────────────────────────────────────────────────
 export function Modal({ open, onClose, title, children, footer, size = "md" }) {
   const ref = useRef(null)
+  // Keep the latest onClose without re-running the open/focus effect on every render
+  // (otherwise typing in a field inside the modal loses focus after each keystroke)
+  const closeRef = useRef(onClose)
+  useEffect(() => {
+    closeRef.current = onClose
+  })
   useEffect(() => {
     if (!open) return
     const prev = document.activeElement
-    const onKey = (e) => e.key === "Escape" && onClose()
+    const onKey = (e) => e.key === "Escape" && closeRef.current?.()
     document.addEventListener("keydown", onKey)
     document.body.style.overflow = "hidden"
     ref.current?.focus()
@@ -222,7 +228,7 @@ export function Modal({ open, onClose, title, children, footer, size = "md" }) {
       document.body.style.overflow = ""
       prev?.focus?.()
     }
-  }, [open, onClose])
+  }, [open])
   if (!open) return null
   const width = { sm: "max-w-md", md: "max-w-lg", lg: "max-w-2xl", xl: "max-w-4xl" }[size]
   return (
