@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link, Navigate, useNavigate } from "react-router-dom"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Bike, Store, Banknote, CreditCard, Lock, MapPin, AlertTriangle } from "lucide-react"
+import { Bike, Store, Banknote, CreditCard, Lock, MapPin, AlertTriangle, QrCode, Smartphone, Wallet } from "lucide-react"
 import { api } from "../lib/api"
 import { useAuth } from "../context/AuthContext"
 import { useCart } from "../context/CartContext"
 import { useToast } from "../context/ToastContext"
 import { useDocumentTitle, useSettings } from "../hooks/queries"
 import { useQuote } from "../hooks/useQuote"
-import { cn, slotDate, slotLabel, som } from "../lib/format"
+import { cn, ONLINE_METHODS, slotDate, slotLabel, som } from "../lib/format"
+import { CardPicker } from "../components/payments/CardPicker"
 import { CouponBox, Totals } from "../components/OrderSummary"
 import { Button, Input, PageLoader, Textarea } from "../components/ui"
 
@@ -64,6 +65,8 @@ function CheckoutForm() {
   const [form, setForm] = useState(() => {
     let draft = {}
     try { draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "{}") } catch { /* ignore */ }
+    // Blank fields from a guest visit must not hide the profile after signing in
+    draft = Object.fromEntries(Object.entries(draft).filter(([, v]) => v !== "" && v != null))
     return {
       firstName: user?.firstName || "",
       lastName: user?.lastName || "",
@@ -106,12 +109,17 @@ function CheckoutForm() {
 
   const place = useMutation({
     mutationFn: (body) => api("/orders", { method: "POST", body }),
-    onSuccess: ({ order }) => {
+    onSuccess: ({ order, paymentError }) => {
       try { sessionStorage.removeItem(DRAFT_KEY) } catch { /* ignore */ }
       cart.clear()
       qc.invalidateQueries({ queryKey: ["orders"] })
       qc.invalidateQueries({ queryKey: ["products"] })
-      navigate(`/order/${order.orderNumber}`, { replace: true, state: { order } })
+      if (ONLINE_METHODS.includes(order.paymentMethod) && order.paymentStatus !== "paid") {
+        // Payme / Click / QR are paid on the next screen; a declined card can be retried there
+        navigate(`/pay/${order.orderNumber}`, { replace: true, state: { order, error: paymentError, start: order.paymentMethod !== "card" } })
+      } else {
+        navigate(`/order/${order.orderNumber}`, { replace: true, state: { order } })
+      }
     },
     onError: (err) => {
       toast.error(err.message)
@@ -124,6 +132,13 @@ function CheckoutForm() {
   if (settingsLoading || !s) return <PageLoader />
 
   const pickup = form.deliveryMethod === "pickup"
+  const pay = s.payments || {}
+  const online = { payme: pay.payme, click: pay.click, qr: pay.qr, card: pay.cards }
+  const anyOnline = Object.values(online).some(Boolean)
+  // A draft may hold a method that's no longer offered
+  const method = form.paymentMethod === "cash" || online[form.paymentMethod] || (!anyOnline && form.paymentMethod === "card_on_delivery") ? form.paymentMethod : "cash"
+  const needsLogin = ONLINE_METHODS.includes(method) && !user
+  const needsCard = method === "card" && user && !form.cardId
   const tomorrow = new Date(Date.parse(`${s.storeToday}T00:00:00Z`) + 864e5).toISOString().slice(0, 10)
   const validate = () => {
     const e = {}
@@ -135,6 +150,7 @@ function CheckoutForm() {
     if (!pickup && !form.city.trim()) e.city = "Required"
     if (!date) e.date = "Choose a date"
     if (!time) e.time = "Choose a time"
+    if (needsCard) e.cardId = "Choose a card or add a new one"
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -150,20 +166,21 @@ function CheckoutForm() {
       contact: { firstName: form.firstName.trim(), lastName: form.lastName.trim(), email: form.email.trim(), phone: form.phone.trim() },
       address: pickup ? undefined : { address: form.address.trim(), city: form.city.trim(), district: form.district || undefined },
       deliverySlot: { date, time },
-      paymentMethod: form.paymentMethod,
+      paymentMethod: method,
+      cardId: method === "card" ? form.cardId : undefined,
       notes: form.notes.trim() || undefined,
     })
   }
 
   const belowMin = s.minOrderAmount > 0 && (quote.data?.subtotal ?? 0) < s.minOrderAmount
-  const blocked = !s.acceptingOrders || cart.hasProblems || belowMin || quote.isError
+  const blocked = !s.acceptingOrders || cart.hasProblems || belowMin || quote.isError || needsLogin
 
   return (
     <div className="container-page py-10">
       <h1 className="h-display text-4xl">Checkout</h1>
       {!user && (
         <p className="mt-2 text-sm text-muted">
-          Have an account? <Link to="/login?next=/checkout" className="link">Log in</Link> for faster checkout and order history — or continue as a guest.
+          Have an account? <Link to="/login?next=/checkout" className="link">Log in</Link> for faster checkout and order history, or continue as a guest.
         </p>
       )}
 
@@ -232,7 +249,7 @@ function CheckoutForm() {
                   </button>
                 ))}
               </div>
-              {slots.length > 0 && slots.every((x) => x.disabled) && <p className="mt-2 text-xs text-amber-700">No slots left for today — please pick another date.</p>}
+              {slots.length > 0 && slots.every((x) => x.disabled) && <p className="mt-2 text-xs text-amber-700">No slots left for today. Please pick another date.</p>}
               {errors.time && <p className="mt-1 text-xs text-red-600">{errors.time}</p>}
             </div>
             <Textarea className="mt-5" label="Notes for the baker or courier" rows={2} maxLength={500} placeholder="Door code, allergy notes, cake message…" value={form.notes} onChange={set("notes")} />
@@ -240,9 +257,43 @@ function CheckoutForm() {
 
           <Section n={3} title="Payment">
             <div className="grid gap-3 sm:grid-cols-2">
-              <Choice active={form.paymentMethod === "cash"} onClick={() => set("paymentMethod")("cash")} icon={Banknote} title="Cash" sub={`Pay when you ${pickup ? "collect" : "receive"} your order`} />
-              <Choice active={form.paymentMethod === "card_on_delivery"} onClick={() => set("paymentMethod")("card_on_delivery")} icon={CreditCard} title="Card / Payme / Click" sub="Pay by card or QR on arrival" />
+              <Choice active={method === "cash"} onClick={() => set("paymentMethod")("cash")} icon={Banknote} title="Cash" sub={`Pay when you ${pickup ? "collect" : "receive"} your order`} />
+              {anyOnline ? (
+                <>
+                  {online.card && <Choice active={method === "card"} onClick={() => set("paymentMethod")("card")} icon={CreditCard} title="Card" sub="Uzcard, Humo, Visa or Mastercard, saved to your account" />}
+                  {online.payme && <Choice active={method === "payme"} onClick={() => set("paymentMethod")("payme")} icon={Wallet} title="Payme" sub="Pay in the Payme app or on its page" />}
+                  {online.click && <Choice active={method === "click"} onClick={() => set("paymentMethod")("click")} icon={Smartphone} title="Click" sub="Pay in the Click app or on its page" />}
+                  {online.qr && <Choice active={method === "qr"} onClick={() => set("paymentMethod")("qr")} icon={QrCode} title="QR code" sub="Scan with your phone's banking app" />}
+                </>
+              ) : (
+                <Choice active={method === "card_on_delivery"} onClick={() => set("paymentMethod")("card_on_delivery")} icon={CreditCard} title="Card on delivery" sub="Pay by card or QR on arrival" />
+              )}
             </div>
+
+            {needsLogin && (
+              <div className="mt-5 rounded-2xl border border-line bg-cream/50 p-5">
+                <p className="font-medium">Sign in to pay online</p>
+                <p className="mt-1 text-sm text-muted">Online payments and saved cards need an account, so your receipts and cards stay with you. Your checkout details are kept.</p>
+                <div className="mt-4 flex flex-wrap items-center gap-4">
+                  <Button to="/login?next=/checkout" size="sm">Log in</Button>
+                  <Link to="/register?next=/checkout" className="link text-sm">Create an account</Link>
+                </div>
+              </div>
+            )}
+
+            {method === "card" && user && (
+              <div className="mt-5">
+                <CardPicker cfg={pay} value={form.cardId} onChange={set("cardId")} />
+                {errors.cardId && <p className="mt-2 text-sm text-red-700">{errors.cardId}</p>}
+              </div>
+            )}
+
+            {user && ["payme", "click", "qr"].includes(method) && (
+              <p className="mt-4 text-sm text-muted">
+                {method === "qr" ? "After you place the order we'll show a QR code to scan with your phone." : `After you place the order you'll go to ${method === "payme" ? "Payme" : "Click"} to pay, then come back here.`}
+                {" "}Unpaid orders are released after 30 minutes.
+              </p>
+            )}
           </Section>
         </div>
 
@@ -257,7 +308,7 @@ function CheckoutForm() {
             <div className="mt-5"><CouponBox quoteError={quote.data?.couponError} /></div>
             {belowMin && <p className="mt-3 text-sm text-red-600">Minimum order is {som(s.minOrderAmount)}</p>}
             <Button type="submit" size="lg" className="mt-6 w-full" loading={place.isPending} disabled={blocked || quote.isLoading}>
-              Place order {quote.data && `· ${som(quote.data.totalPrice)}`}
+              {ONLINE_METHODS.includes(method) && user ? (method === "card" ? "Pay" : "Place order and pay") : "Place order"} {quote.data && `· ${som(quote.data.totalPrice)}`}
             </Button>
             <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-xs text-muted"><Lock className="size-3" />By placing your order you agree to our <Link to="/terms" className="underline">terms</Link>.</p>
           </div>

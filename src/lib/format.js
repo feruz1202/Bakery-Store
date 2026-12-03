@@ -41,6 +41,7 @@ export const PAYMENT_META = {
   refunded: { label: "Refunded", tone: "gray" },
 }
 
-export const PAYMENT_METHODS = { cash: "Cash on delivery", card_on_delivery: "Card on delivery" }
+export const PAYMENT_METHODS = { cash: "Cash on delivery", card_on_delivery: "Card on delivery", payme: "Payme", click: "Click", qr: "QR code", card: "Card" }
+export const ONLINE_METHODS = ["payme", "click", "qr", "card"]
 
 export const cn = (...c) => c.filter(Boolean).join(" ")

@@ -6,7 +6,7 @@ import { api, imageUrl } from "../../lib/api"
 import { useCart } from "../../context/CartContext"
 import { useToast } from "../../context/ToastContext"
 import { useDocumentTitle, useSettings } from "../../hooks/queries"
-import { dateTime, PAYMENT_METHODS, slotDate, slotLabel, som } from "../../lib/format"
+import { dateTime, ONLINE_METHODS, PAYMENT_METHODS, slotDate, slotLabel, som } from "../../lib/format"
 import OrderTimeline from "../../components/OrderTimeline"
 import { Button, ConfirmDialog, ErrorState, PageLoader, PaymentBadge, StatusBadge, Textarea } from "../../components/ui"
 
@@ -48,6 +48,7 @@ export default function OrderDetail() {
     navigate("/cart")
   }
   const canCancel = ["pending", "confirmed"].includes(o.status)
+  const needsPay = ONLINE_METHODS.includes(o.paymentMethod) && o.paymentStatus === "pending" && o.status !== "cancelled"
   const a = o.deliveryAddress || {}
 
   return (
@@ -76,7 +77,7 @@ export default function OrderDetail() {
         </div>
         <div className="card p-6 text-sm">
           <h2 className="mb-3 font-semibold">Payment</h2>
-          <p>{PAYMENT_METHODS[o.paymentMethod] || "Cash on delivery"}</p>
+          <p>{PAYMENT_METHODS[o.paymentMethod] || "Cash on delivery"}{o.payment?.cardMask && <span className="text-muted"> · •••• {o.payment.cardMask.slice(-4)}</span>}</p>
           <div className="mt-4 space-y-1.5">
             <div className="flex justify-between"><span className="text-muted">Subtotal</span><span>{som(o.subtotal || o.totalPrice)}</span></div>
             {o.discount > 0 && <div className="flex justify-between text-emerald-700"><span>Discount {o.couponCode && `(${o.couponCode})`}</span><span>−{som(o.discount)}</span></div>}
@@ -100,6 +101,7 @@ export default function OrderDetail() {
       </div>
 
       <div className="flex flex-wrap gap-3">
+        {needsPay && <Button to={`/pay/${o.orderNumber}`}>Pay {som(o.totalPrice)}</Button>}
         <Button variant="soft" onClick={reorder}><RotateCcw className="size-4" />Order again</Button>
         {canCancel && <Button variant="danger-soft" onClick={() => setCancelOpen(true)}>Cancel order</Button>}
         {!canCancel && !["delivered", "cancelled"].includes(o.status) && s?.phone && (

@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom"
-import { User, Package, Heart, MapPin } from "lucide-react"
+import { User, Package, Heart, MapPin, CreditCard } from "lucide-react"
 import { useAuth } from "../../context/AuthContext"
 import { cn } from "../../lib/format"
 
@@ -8,14 +8,14 @@ const TABS = [
   { to: "/account/orders", label: "Orders", icon: Package },
   { to: "/account/wishlist", label: "Wishlist", icon: Heart },
   { to: "/account/addresses", label: "Addresses", icon: MapPin },
+  { to: "/account/cards", label: "Cards", icon: CreditCard },
 ]
 
 export default function AccountLayout() {
   const { user } = useAuth()
   return (
     <div className="container-page py-10">
-      <p className="eyebrow">My account</p>
-      <h1 className="h-display mt-2 text-4xl">Hello, {user?.firstName}</h1>
+        <h1 className="h-display text-display-s">Hello, {user?.firstName}</h1>
       <div className="mt-8 grid gap-8 lg:grid-cols-[220px_1fr]">
         <nav className="scrollbar-none -mx-4 flex gap-1 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:px-0" aria-label="Account">
           {TABS.map(({ to, end, label, icon: Icon }) => (

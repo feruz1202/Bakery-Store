@@ -10,19 +10,19 @@ import NewsletterForm from "../NewsletterForm"
 
 const NAV = [
   { to: "/shop", label: "Shop" },
-  { to: "/about", label: "Our Story" },
+  { to: "/about", label: "Our story" },
   { to: "/contact", label: "Contact" },
-  { to: "/track", label: "Track Order" },
+  { to: "/track", label: "Track order" },
 ]
 
 export function Logo({ light }) {
   return (
     <Link to="/" className="flex items-center gap-2" aria-label="Farine & Co. home">
-      <span className={cn("grid size-9 place-items-center rounded-xl", light ? "bg-honey/15" : "bg-cocoa")}>
-        <Wheat className="size-5 text-honey" />
+      <span className="grid size-9 place-items-center rounded-full bg-honey text-cocoa">
+        <Wheat className="size-[18px]" strokeWidth={1.75} />
       </span>
-      <span className={cn("font-display text-xl font-semibold tracking-tight", light ? "text-honey" : "text-cocoa")}>
-        Farine <span className="text-gold">&</span> Co.
+      <span className={cn("whitespace-nowrap font-display text-[1.35rem] font-medium tracking-tight", light ? "text-white" : "text-cocoa")}>
+        Farine &amp; Co.
       </span>
     </Link>
   )
@@ -49,7 +49,7 @@ function SearchBox({ onDone, autoFocus }) {
         onChange={(e) => setQ(e.target.value)}
         placeholder="Search sourdough, croissants…"
         aria-label="Search products"
-        className="h-10 w-full rounded-xl border border-line bg-cream/50 pl-9 pr-3 text-sm placeholder:text-muted/70 focus:border-gold focus:bg-white focus:outline-none focus:ring-4 focus:ring-gold/15"
+        className="h-10 w-full rounded-full border border-field bg-cream pl-9 pr-4 text-sm placeholder:text-muted transition-[border-color,background-color] focus:border-gold focus:bg-white focus:outline-none focus:ring-4 focus:ring-gold/15"
       />
     </form>
   )
@@ -68,7 +68,7 @@ function UserMenu() {
 
   if (!user) {
     return (
-      <Link to="/login" className="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-cream sm:flex">
+      <Link to="/login" className="hidden items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-colors hover:bg-cream sm:flex">
         <User className="size-5" /> Sign in
       </Link>
     )
@@ -111,10 +111,10 @@ function Navbar() {
     prev.current = count
   }, [count])
 
-  const link = ({ isActive }) => cn("rounded-lg px-3 py-2 text-sm font-medium transition", isActive ? "text-gold" : "text-cocoa hover:text-gold")
+  const link = ({ isActive }) => cn("whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors", isActive ? "bg-cream text-cocoa" : "text-cocoa-700 hover:bg-cream hover:text-cocoa")
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-paper">
       <div className="container-page flex h-16 items-center gap-4">
         <button className="-ml-2 grid size-10 place-items-center rounded-lg hover:bg-cream md:hidden" onClick={() => setMobile(true)} aria-label="Open menu">
           <Menu className="size-5" />
@@ -134,7 +134,7 @@ function Navbar() {
           <button onClick={openDrawer} className="relative grid size-10 place-items-center rounded-xl hover:bg-cream" aria-label={`Cart, ${count} items`}>
             <ShoppingBag className="size-5" />
             {count > 0 && (
-              <span className={cn("absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-gold px-1 text-[11px] font-bold text-white", bump && "animate-pop")}>
+              <span className={cn("absolute -right-0.5 -top-0.5 grid min-w-5 place-items-center rounded-full bg-honey px-1 text-[11px] font-bold text-cocoa", bump && "animate-pop")}>
                 {count > 99 ? "99+" : count}
               </span>
             )}
@@ -180,10 +180,10 @@ function Announcement() {
   const { data } = useSettings()
   if (!data) return null
   if (!data.acceptingOrders) {
-    return <div className="bg-red-700 px-4 py-2 text-center text-xs font-medium text-white sm:text-sm">We're not taking online orders right now — please check back soon.</div>
+    return <div className="bg-red-700 px-4 py-2 text-center text-xs font-medium text-white sm:text-sm">We’re not taking online orders right now. Please check back soon.</div>
   }
   if (!data.announcement?.enabled || !data.announcement.text) return null
-  return <div className="bg-cocoa px-4 py-2 text-center text-xs font-medium text-honey sm:text-sm">{data.announcement.text}</div>
+  return <div className="bg-honey px-4 py-2 text-center text-sm font-medium text-cocoa">{data.announcement.text}</div>
 }
 
 const SOCIALS = [
@@ -199,7 +199,7 @@ function SocialLinks({ socials }) {
   return (
     <div className="mt-5 flex gap-2">
       {links.map(([k, label, d]) => (
-        <a key={k} href={socials[k]} target="_blank" rel="noreferrer noopener" aria-label={label} className="grid size-9 place-items-center rounded-full bg-white/10 text-white/70 transition hover:bg-honey hover:text-cocoa">
+        <a key={k} href={socials[k]} target="_blank" rel="noreferrer noopener" aria-label={label} className="grid size-10 place-items-center rounded-full bg-cream-dark text-cocoa transition-colors hover:bg-honey">
           <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true"><path d={d} /></svg>
         </a>
       ))}
@@ -209,41 +209,49 @@ function SocialLinks({ socials }) {
 
 function Footer() {
   const { data: s } = useSettings()
-  const col = "flex flex-col gap-2.5 text-sm"
-  const a = "text-white/60 transition hover:text-honey"
+  const home = s?.content?.home || {}
+  const col = "flex flex-col gap-3 text-[15px]"
+  const a = "text-cocoa-700 transition-colors hover:text-gold"
+  const head = "mb-1 text-sm text-muted"
   return (
-    <footer className="mt-auto bg-cocoa text-white">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
-        <div className="lg:col-span-2">
-          <Logo light />
-          {s?.content?.footer?.tagline && <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">{s.content.footer.tagline}</p>}
-          <SocialLinks socials={s?.content?.socials} />
-          <div className="mt-6 max-w-sm"><NewsletterForm dark /></div>
+    <footer className="mt-auto bg-cream">
+      <div className="container-page py-16 sm:py-20">
+        {s?.content?.footer?.tagline && (
+          <p className="h-display max-w-[28ch] text-[clamp(1.75rem,2vw+1rem,2.75rem)] leading-tight">{s.content.footer.tagline}</p>
+        )}
+        <div className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-2 lg:grid-cols-12">
+          <div className={cn(col, "lg:col-span-2")}>
+            <h3 className={head}>Shop</h3>
+            <Link className={a} to="/shop">All products</Link>
+            <Link className={a} to="/shop?category=bread">Bread</Link>
+            <Link className={a} to="/shop?category=pastry">Pastries</Link>
+            <Link className={a} to="/shop?category=cake">Cakes</Link>
+          </div>
+          <div className={cn(col, "lg:col-span-2")}>
+            <h3 className={head}>Help</h3>
+            <Link className={a} to="/track">Track your order</Link>
+            <Link className={a} to="/faq">FAQ and delivery</Link>
+            <Link className={a} to="/contact">Contact us</Link>
+            <Link className={a} to="/privacy">Privacy policy</Link>
+            <Link className={a} to="/terms">Terms of service</Link>
+          </div>
+          <div className={cn(col, "lg:col-span-3")}>
+            <h3 className={head}>Visit us</h3>
+            <span className="flex gap-2.5 text-cocoa-700"><MapPin className="mt-0.5 size-4 shrink-0 text-muted" strokeWidth={1.5} />{s?.address || "Tashkent"}</span>
+            <span className="flex gap-2.5 text-cocoa-700"><Clock className="mt-0.5 size-4 shrink-0 text-muted" strokeWidth={1.5} />{s?.openingHours}</span>
+            {s?.phone && <a className={cn(a, "flex gap-2.5")} href={`tel:${s.phone.replace(/\s/g, "")}`}><Phone className="mt-0.5 size-4 shrink-0 text-muted" strokeWidth={1.5} />{s.phone}</a>}
+            <SocialLinks socials={s?.content?.socials} />
+          </div>
+          <div className="lg:col-span-5">
+            <h3 className="font-display text-xl font-medium">{home.newsletterTitle || "Get fresh deals weekly"}</h3>
+            {home.newsletterText && <p className="mt-2 max-w-md text-[15px] text-muted">{home.newsletterText}</p>}
+            <div className="mt-4 max-w-md"><NewsletterForm /></div>
+          </div>
         </div>
-        <div className={col}>
-          <h3 className="mb-1 font-display text-honey">Shop</h3>
-          <Link className={a} to="/shop">All products</Link>
-          <Link className={a} to="/shop?category=bread">Bread</Link>
-          <Link className={a} to="/shop?category=pastry">Pastries</Link>
-          <Link className={a} to="/shop?category=cake">Cakes</Link>
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+          <Logo />
+          <p className="text-sm text-muted">© {new Date().getFullYear()} {s?.content?.footer?.copyright ?? "Farine & Co. Bakery. All rights reserved."}</p>
         </div>
-        <div className={col}>
-          <h3 className="mb-1 font-display text-honey">Help</h3>
-          <Link className={a} to="/track">Track your order</Link>
-          <Link className={a} to="/faq">FAQ & delivery</Link>
-          <Link className={a} to="/contact">Contact us</Link>
-          <Link className={a} to="/privacy">Privacy policy</Link>
-          <Link className={a} to="/terms">Terms of service</Link>
-        </div>
-        <div className={col}>
-          <h3 className="mb-1 font-display text-honey">Visit us</h3>
-          <span className="flex gap-2 text-white/60"><MapPin className="mt-0.5 size-4 shrink-0" />{s?.address || "Tashkent"}</span>
-          <span className="flex gap-2 text-white/60"><Clock className="mt-0.5 size-4 shrink-0" />{s?.openingHours}</span>
-          {s?.phone && <a className={cn(a, "flex gap-2")} href={`tel:${s.phone.replace(/\s/g, "")}`}><Phone className="mt-0.5 size-4 shrink-0" />{s.phone}</a>}
-        </div>
-      </div>
-      <div className="border-t border-white/10">
-        <p className="container-page py-5 text-center text-xs text-white/50">© {new Date().getFullYear()} {s?.content?.footer?.copyright ?? "Farine & Co. Bakery. All rights reserved."}</p>
       </div>
     </footer>
   )

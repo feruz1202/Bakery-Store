@@ -93,7 +93,7 @@ function CustomerPicker({ onPick }) {
       />
       {open && q.trim() && (
         <div className="absolute inset-x-0 top-11 z-20 max-h-72 overflow-y-auto rounded-xl border border-line bg-white p-1 shadow-xl">
-          {res.data?.items.length === 0 && <p className="p-3 text-sm text-muted">No customer found — just fill in the details below.</p>}
+          {res.data?.items.length === 0 && <p className="p-3 text-sm text-muted">No customer found. Fill in the details below.</p>}
           {res.data?.items.map((c) => (
             <button type="button" key={c._id} onMouseDown={(e) => e.preventDefault()} onClick={() => { onPick(c); setQ(""); setOpen(false) }} className="block w-full rounded-lg p-2 text-left text-sm hover:bg-cream">
               <span className="font-medium">{c.firstName} {c.lastName}</span>
@@ -244,7 +244,7 @@ function OrderEditor({ order, settings }) {
             <h2 className="font-semibold">Customer</h2>
             {linked ? (
               <div className="flex items-center justify-between gap-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
-                <span>Linked to account <strong>{linked.label}</strong> — it will show in their order history.</span>
+                <span>Linked to account <strong>{linked.label}</strong>. It will show in their order history.</span>
                 <button type="button" onClick={() => setLinked(null)} className="text-xs font-semibold underline">Unlink</button>
               </div>
             ) : (
@@ -295,7 +295,7 @@ function OrderEditor({ order, settings }) {
               </Select>
             )}
             <Select label="Payment method" value={payment.method} onChange={(e) => setPayment({ ...payment, method: e.target.value })}>
-              <option value="cash">Cash</option><option value="card_on_delivery">Card</option>
+              <option value="cash">Cash</option><option value="card_on_delivery">Card on delivery</option><option value="payme">Payme</option><option value="click">Click</option><option value="qr">QR code</option><option value="card">Card (online)</option>
             </Select>
             <Select label="Payment status" value={payment.status} onChange={(e) => setPayment({ ...payment, status: e.target.value })}>
               <option value="pending">Unpaid</option><option value="paid">Paid</option><option value="failed">Failed</option><option value="refunded">Refunded</option>

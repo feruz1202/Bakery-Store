@@ -1,24 +1,34 @@
+/* Hallmark · shape: Photographic (/), kept (other routes, app screens) · genre: playful · theme: brand · redesign: full
+ * paper: oklch(98.2% 0.011 85) · accent: oklch(85% 0.115 86) · display: Gambetta · body: Figtree · hero: Ledge (/) · nav: edge-aligned · footer: statement · signature: the order ticket, a paper bakery ticket carrying the real cut-off and delivery terms
+ * job: buy · axes: light/roman-serif/warm · posture: soft · contrast: pass · fold: pass · draw: efedbb · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, the stats and quotes are the owner's demo copy, kept as found and listed for the owner to verify */
+/* Hallmark · dropped /product/berry-celebration-cake from the home offer, the home newsletter band · the offer shows full rows only (F20), and the sign-up moved to the footer where a buy page keeps it (85) */
+/* Hallmark · reworded "View all" to "See the whole shop" · same link to /shop */
+/* Hallmark · waive 80 · the user asked for a Hairline figure; it is an isometric drawing of the bakery's own loaves on a cooling rack, not decoration */
 @import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/base.css" layer(base);
 
+/* The brand's names (cocoa, gold, honey, cream) now point at the soft palette, so every
+   screen, the admin included, takes the new system without renaming a class. */
 @theme {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-body);
 
-  --color-cocoa: #3b2314;
-  --color-cocoa-700: #5a3720;
-  --color-cocoa-500: #995f2f;
-  --color-gold: #c8973a;
-  --color-honey: #e8b85a;
-  --color-cream: #f2ede3;
-  --color-cream-dark: #e7dfd0;
-  --color-paper: #fffdf9;
-  --color-blush: #fff6f6;
-  --color-muted: #7a6855;
-  --color-line: #ebe3d6;
+  --color-white: oklch(99.4% 0.005 85);
+  --color-cocoa: var(--color-ink);
+  --color-cocoa-700: var(--color-ink-2);
+  --color-cocoa-500: oklch(47% 0.07 55);
+  --color-gold: var(--color-crust);
+  --color-honey: var(--color-accent);
+  --color-cream: var(--color-paper-2);
+  --color-cream-dark: var(--color-paper-3);
+  --color-blush: var(--color-paper-2);
+  --color-line: var(--color-rule);
+  --color-desk: oklch(96.4% 0.016 84);
 
-  --animate-fade-in: fade-in 0.25s ease-out;
-  --animate-slide-in: slide-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  --animate-pop: pop 0.3s ease-out;
+  --animate-fade-in: fade-in 0.25s var(--ease-out);
+  --animate-slide-in: slide-in 0.3s var(--ease-out);
+  --animate-pop: pop 0.3s var(--ease-out);
 
   @keyframes fade-in {
     from { opacity: 0; transform: translateY(4px); }
@@ -30,40 +40,55 @@
   }
   @keyframes pop {
     0% { transform: scale(1); }
-    50% { transform: scale(1.25); }
+    50% { transform: scale(1.2); }
     100% { transform: scale(1); }
   }
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body {
-    @apply bg-paper text-cocoa font-sans antialiased;
-  }
-  :focus-visible {
-    @apply outline-2 outline-offset-2 outline-gold;
-  }
-  ::selection { @apply bg-honey/40; }
+  body { @apply bg-paper text-cocoa font-sans antialiased; }
+  ::selection { background: color-mix(in oklab, var(--color-accent) 45%, transparent); }
   button { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--color-ink); }
 }
 
 @layer components {
   .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em] text-gold; }
-  .h-display { @apply font-display text-cocoa; }
-  .card { @apply rounded-2xl border border-line bg-white; }
+  /* a quiet label: the body face, a step smaller, sentence case, untracked */
+  .eyebrow { @apply text-sm font-medium text-muted; }
+  .h-display { @apply font-display font-medium text-cocoa; letter-spacing: var(--tracking-display); line-height: 1.06; }
+  .card { @apply rounded-2xl border border-line bg-white; box-shadow: var(--shadow-card); }
   .input {
-    @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-cocoa placeholder:text-muted/60
-      transition focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15 disabled:bg-cream/50;
+    @apply w-full rounded-xl border border-field bg-white px-3.5 py-2.5 text-sm text-cocoa placeholder:text-muted/70
+      transition-[border-color,box-shadow] focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15 disabled:bg-cream/50;
   }
   .label { @apply mb-1.5 block text-sm font-medium text-cocoa; }
-  .link { @apply font-medium text-gold underline-offset-4 hover:underline; }
+  .link { @apply font-medium text-gold underline decoration-gold/30 underline-offset-4 transition-colors hover:decoration-gold; }
+
+  /* Paper objects (the order ticket, quote cards): cotton stock, lit from the left, its cast falling right */
+  .stock {
+    background-color: var(--color-cotton);
+    background-image: linear-gradient(100deg, var(--color-cotton), transparent 55%);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-stock);
+  }
+  .perforation { background-image: radial-gradient(circle at 4px 50%, var(--color-ink) 1.1px, transparent 1.6px); background-size: 9px 4px; background-repeat: repeat-x; opacity: 0.25; height: 4px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }
 
-.scrollbar-none { scrollbar-width: none; }
-.scrollbar-none::-webkit-scrollbar { display: none; }
+/* The Hairline figure takes the bakery's ink and paper instead of its own greys */
+.hairline-rack {
+  --hairline-plate: var(--color-paper-2);
+  --hairline-hi: var(--color-ink);
+  --hairline-edge: var(--color-hl-edge);
+  --hairline-mid: var(--color-hl-mid);
+  --hairline-lo: var(--color-hl-lo);
+  --hairline-stroke: 1.1;
+}

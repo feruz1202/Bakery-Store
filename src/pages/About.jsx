@@ -15,8 +15,7 @@ export default function About() {
     <>
       <section className="bg-cream py-20 text-center">
         <div className="container-page max-w-3xl">
-          <p className="eyebrow">Our story</p>
-          <h1 className="h-display mt-3 text-5xl">{a.title}</h1>
+        <h1 className="h-display text-display-s">{a.title}</h1>
           {a.subtitle && <p className="mt-5 text-lg text-muted">{a.subtitle}</p>}
         </div>
       </section>
@@ -25,10 +24,10 @@ export default function About() {
         <section className="container-page grid items-center gap-12 py-20 md:grid-cols-2">
           {a.image && <img src={imageUrl(a.image)} alt="" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl" />}
           <div className={a.image ? "" : "md:col-span-2 mx-auto max-w-2xl"}>
-            {a.storyTitle && <h2 className="h-display text-3xl">{a.storyTitle}</h2>}
+            {a.storyTitle && <h2 className="h-display text-section">{a.storyTitle}</h2>}
             <div className="mt-5 space-y-4 leading-relaxed text-cocoa/85">
               {paragraphs.map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
-              {a.quote && <p className="font-display text-lg italic text-gold">{a.quote}</p>}
+              {a.quote && <p className="font-display text-xl leading-snug text-cocoa-700">“{a.quote}”</p>}
             </div>
           </div>
         </section>
@@ -37,18 +36,21 @@ export default function About() {
       {a.values?.length > 0 && (
         <section className="bg-blush py-20">
           <div className="container-page">
-            <h2 className="h-display text-center text-3xl">{a.valuesTitle}</h2>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {a.values.map((v, i) => {
-                const Icon = contentIcon(v.icon)
-                return (
-                  <div key={i} className="card p-6 text-center">
-                    <span className="mx-auto grid size-12 place-items-center rounded-full bg-honey/25"><Icon className="size-6" /></span>
-                    <h3 className="mt-4 font-display text-lg">{v.title}</h3>
-                    <p className="mt-2 text-sm text-muted">{v.text}</p>
-                  </div>
-                )
-              })}
+            <div className="grid gap-12 lg:grid-cols-12">
+              <h2 className="h-display max-w-[12ch] text-section lg:col-span-4">{a.valuesTitle}</h2>
+              <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+                {a.values.map((v, i) => {
+                  const Icon = contentIcon(v.icon)
+                  return (
+                    <div key={i} className="border-t border-cream-dark pt-5">
+                      <dt className="flex items-center gap-2.5 font-display text-title">
+                        <Icon className="size-[18px] shrink-0 text-gold" strokeWidth={1.5} aria-hidden="true" />{v.title}
+                      </dt>
+                      <dd className="mt-2 leading-relaxed text-muted">{v.text}</dd>
+                    </div>
+                  )
+                })}
+              </dl>
             </div>
           </div>
         </section>
@@ -57,7 +59,7 @@ export default function About() {
       <section className="container-page py-20">
         {a.team?.length > 0 && (
           <>
-            <h2 className="h-display text-center text-3xl">{a.teamTitle}</h2>
+            <h2 className="h-display mx-auto text-center text-section">{a.teamTitle}</h2>
             <div className="mt-10 grid gap-6 sm:grid-cols-3">
               {a.team.map((t, i) => (
                 <div key={i} className="text-center">

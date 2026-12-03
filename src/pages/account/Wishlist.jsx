@@ -14,11 +14,11 @@ export default function Wishlist() {
     queryFn: () => api("/auth/me/wishlist"),
   })
   if (isError) return <ErrorState error={error} onRetry={refetch} />
-  if (isLoading) return <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{[1, 2, 3].map((i) => <ProductCardSkeleton key={i} />)}</div>
+  if (isLoading) return <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">{[1, 2, 3].map((i) => <ProductCardSkeleton key={i} />)}</div>
   // Hide items the user just un-hearted without waiting for a refetch
   const items = data.items.filter((p) => user.wishlist?.map(String).includes(p._id))
   if (!items.length) {
     return <EmptyState icon={Heart} title="Your wishlist is empty" action={<Button to="/shop">Discover our bakes</Button>}>Tap the heart on any product to save it here.</EmptyState>
   }
-  return <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{items.map((p) => <ProductCard key={p._id} product={p} />)}</div>
+  return <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">{items.map((p) => <ProductCard key={p._id} product={p} />)}</div>
 }

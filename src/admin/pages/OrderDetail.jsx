@@ -137,20 +137,21 @@ export default function OrderDetail() {
             <p className="flex items-center gap-2"><User className="size-4 text-muted" />{a.firstName} {a.lastName}{!o.user && <span className="text-xs text-muted">(guest)</span>}</p>
             {a.phone && <a href={`tel:${a.phone}`} className="flex items-center gap-2 hover:text-gold"><Phone className="size-4 text-muted" />{a.phone}</a>}
             {a.email && <a href={`mailto:${a.email}`} className="flex items-center gap-2 break-all hover:text-gold"><Mail className="size-4 text-muted" />{a.email}</a>}
-            {o.user && <Link to={`/admin/customers/${o.user._id}`} className="link block text-xs print:hidden">View customer profile →</Link>}
+            {o.user && <Link to={`/admin/customers/${o.user._id}`} className="link block text-xs print:hidden">View customer profile</Link>}
           </div>
           <div className="card space-y-2 p-6 text-sm">
             <h2 className="font-semibold">{o.deliveryMethod === "pickup" ? "Pickup" : "Delivery"}</h2>
             <p className="font-medium">{slotDate(o.deliverySlot?.date)} · {slotLabel(o.deliverySlot?.time)}</p>
             <p className="flex gap-2"><MapPin className="mt-0.5 size-4 shrink-0 text-muted" />{[a.address, a.district, a.city].filter(Boolean).join(", ")}</p>
-            {a.notes && <p className="rounded-lg bg-amber-50 p-3 text-amber-900">📝 {a.notes}</p>}
+            {a.notes && <p className="rounded-lg bg-honey/25 p-3 text-cocoa">{a.notes}</p>}
             {o.deliveryMethod !== "pickup" && a.address && (
-              <a className="link block text-xs print:hidden" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([a.address, a.district, a.city].filter(Boolean).join(", "))}`}>Open in Maps →</a>
+              <a className="link block text-xs print:hidden" target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([a.address, a.district, a.city].filter(Boolean).join(", "))}`}>Open in Maps</a>
             )}
           </div>
           <div className="card space-y-4 p-6 text-sm print:hidden">
             <h2 className="font-semibold">Payment</h2>
-            <p>{PAYMENT_METHODS[o.paymentMethod]}</p>
+            <p>{PAYMENT_METHODS[o.paymentMethod]}{o.payment?.cardMask && <span className="text-muted"> · •••• {o.payment.cardMask.slice(-4)}</span>}</p>
+            {o.payment?.paidAt && <p className="text-muted">Paid online {dateTime(o.payment.paidAt)}{o.payment.transactionId && <>, ref <span className="font-mono">{o.payment.transactionId}</span></>}</p>}
             <Select label="Payment status" value={o.paymentStatus} onChange={(e) => patch.mutate({ paymentStatus: e.target.value })}>
               <option value="pending">Unpaid</option><option value="paid">Paid</option><option value="failed">Failed</option><option value="refunded">Refunded</option>
             </Select>
@@ -177,7 +178,7 @@ export default function OrderDetail() {
       )}
 
       <ConfirmDialog open={confirmDelete} onClose={() => setConfirmDelete(false)} onConfirm={() => remove.mutate()} loading={remove.isPending} title={`Delete order ${o.orderNumber || ""}?`} confirmLabel="Delete permanently" danger>
-        <p className="mb-4">The order disappears from the dashboard, reports and the customer's history. This can't be undone — cancelling keeps a record instead.</p>
+        <p className="mb-4">The order disappears from the dashboard, reports and the customer's history. This can’t be undone. Cancelling keeps a record instead.</p>
         {o.status !== "cancelled" && o.status !== "delivered" && <Toggle checked={restock} onChange={setRestock} label="Return items to stock" />}
       </ConfirmDialog>
 

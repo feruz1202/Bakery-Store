@@ -98,7 +98,7 @@ export default function Shop() {
         <h3 className="mb-3 text-sm font-semibold">Price (so'm)</h3>
         <div className="flex items-center gap-2">
           <input key={`min-${minPrice}`} type="number" min="0" inputMode="numeric" placeholder={String(data?.meta?.priceRange?.min ?? "Min")} defaultValue={minPrice} onBlur={(e) => update({ minPrice: e.target.value })} className="input" aria-label="Minimum price" />
-          <span className="text-muted">–</span>
+          <span className="text-muted">to</span>
           <input key={`max-${maxPrice}`} type="number" min="0" inputMode="numeric" placeholder={String(data?.meta?.priceRange?.max ?? "Max")} defaultValue={maxPrice} onBlur={(e) => update({ maxPrice: e.target.value })} className="input" aria-label="Maximum price" />
         </div>
       </div>
@@ -107,12 +107,12 @@ export default function Shop() {
         <div className="space-y-2">
           {DIETARY.map((d) => (
             <label key={d.value} className="flex cursor-pointer items-center gap-2.5 text-sm">
-              <input type="checkbox" className="size-4 accent-[#3b2314]" checked={dietary.includes(d.value)} onChange={(e) => update({ dietary: e.target.checked ? [...dietary, d.value] : dietary.filter((x) => x !== d.value) })} />
+              <input type="checkbox" className="size-4" checked={dietary.includes(d.value)} onChange={(e) => update({ dietary: e.target.checked ? [...dietary, d.value] : dietary.filter((x) => x !== d.value) })} />
               {d.label}
             </label>
           ))}
           <label className="flex cursor-pointer items-center gap-2.5 pt-2 text-sm">
-            <input type="checkbox" className="size-4 accent-[#3b2314]" checked={inStock} onChange={(e) => update({ inStock: e.target.checked })} />
+            <input type="checkbox" className="size-4" checked={inStock} onChange={(e) => update({ inStock: e.target.checked })} />
             In stock only
           </label>
         </div>
@@ -124,8 +124,7 @@ export default function Shop() {
   return (
     <div className="container-page py-10">
       <div className="mb-8">
-        <p className="eyebrow">The bakery</p>
-        <h1 className="h-display mt-2 text-4xl">{activeCat?.name || "All products"}</h1>
+        <h1 className="h-display text-display-s">{activeCat?.name || "All products"}</h1>
         {activeCat?.description && <p className="mt-2 text-muted">{activeCat.description}</p>}
       </div>
 
@@ -161,14 +160,14 @@ export default function Shop() {
           {isError ? (
             <ErrorState error={error} onRetry={refetch} />
           ) : isLoading ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <ProductCardSkeleton key={i} />)}</div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">{Array.from({ length: 6 }).map((_, i) => <ProductCardSkeleton key={i} />)}</div>
           ) : data.items.length === 0 ? (
             <EmptyState icon={PackageSearch} title="No products found" action={<Button variant="soft" onClick={clearAll}>Clear filters</Button>}>
               Try a different search or remove some filters.
             </EmptyState>
           ) : (
             <>
-              <div className={cn("grid grid-cols-1 gap-5 transition-opacity sm:grid-cols-2 xl:grid-cols-3", isPlaceholderData && "opacity-60")}>
+              <div className={cn("grid grid-cols-2 gap-3 transition-opacity sm:gap-5 md:grid-cols-3", isPlaceholderData && "opacity-60")}>
                 {data.items.map((p) => <ProductCard key={p._id} product={p} />)}
               </div>
               <div className="mt-10">

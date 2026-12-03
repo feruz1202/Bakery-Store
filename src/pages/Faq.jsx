@@ -10,8 +10,7 @@ export default function Faq() {
   const faqs = s?.content?.faq
   return (
     <div className="container-page max-w-3xl py-14">
-      <p className="eyebrow">Help centre</p>
-      <h1 className="h-display mt-2 text-4xl">Frequently asked questions</h1>
+        <h1 className="h-display text-display-s">Frequently asked questions</h1>
       <div className="mt-10 divide-y divide-line border-y border-line">
         {!faqs
           ? Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="my-5 h-6" />)

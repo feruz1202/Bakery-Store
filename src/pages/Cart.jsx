@@ -47,7 +47,7 @@ export default function Cart() {
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs uppercase tracking-wider text-muted">{l.product.category}</p>
+                    <p className="text-sm capitalize text-muted">{l.product.category}</p>
                     <Link to={`/product/${l.product.slug || l.productId}`} className="font-display text-lg hover:text-gold">{l.product.name}</Link>
                     <p className="text-sm text-muted">{som(l.product.price)} each</p>
                   </div>

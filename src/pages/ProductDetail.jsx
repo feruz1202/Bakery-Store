@@ -32,7 +32,7 @@ function Reviews({ product }) {
   const submit = useMutation({
     mutationFn: () => api(`/products/${product._id}/reviews`, { method: "POST", body: { rating, comment } }),
     onSuccess: () => {
-      toast.success("Thanks for your review!")
+      toast.success("Thanks for your review")
       setEditing(false)
       qc.invalidateQueries({ queryKey: ["reviews", product._id] })
       qc.invalidateQueries({ queryKey: ["product"] })
@@ -190,7 +190,7 @@ export default function ProductDetail() {
         </div>
 
         <div>
-          <p className="eyebrow">{p.category}</p>
+          <p className="text-sm capitalize text-muted">{p.category}</p>
           <h1 className="h-display mt-2 text-4xl leading-tight">{p.name}</h1>
           {p.ratingCount > 0 && (
             <a href="#reviews" className="mt-3 flex items-center gap-2 text-sm text-muted hover:text-cocoa"><Stars value={p.ratingAvg} />{p.ratingAvg.toFixed(1)} · {p.ratingCount} reviews</a>
@@ -220,7 +220,7 @@ export default function ProductDetail() {
               <Heart className={cn("size-5", wish.has(p._id) && "fill-red-500 text-red-500")} />
             </Button>
           </div>
-          {!soldOut && p.stock <= (p.lowStockThreshold ?? 5) && <p className="mt-3 text-sm font-medium text-amber-700">Hurry — only {p.stock} left today</p>}
+          {!soldOut && p.stock <= (p.lowStockThreshold ?? 5) && <p className="mt-3 text-sm font-medium text-amber-700">Only {p.stock} left today</p>}
           {inCart > 0 && <p className="mt-3 text-sm text-muted">{inCart} already in your cart</p>}
 
           <div className="mt-8 flex items-start gap-3 rounded-2xl bg-cream/60 p-4 text-sm">
@@ -256,7 +256,7 @@ export default function ProductDetail() {
       {data.related?.length > 0 && (
         <section className="mt-16 border-t border-line pt-12">
           <h2 className="h-display mb-6 text-2xl">You might also like</h2>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">{data.related.map((r) => <ProductCard key={r._id} product={r} />)}</div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">{data.related.map((r) => <ProductCard key={r._id} product={r} />)}</div>
         </section>
       )}
     </div>

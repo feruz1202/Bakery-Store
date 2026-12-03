@@ -20,7 +20,7 @@ export function AuthShell({ title, subtitle, children, footer }) {
         <div className="absolute inset-0 bg-gradient-to-t from-cocoa/90 via-cocoa/30 to-transparent" />
         <div className="absolute inset-x-10 bottom-10 text-white">
           <p className="font-display text-3xl leading-snug">“Good bread is the most fundamentally satisfying of all foods.”</p>
-          <p className="mt-3 text-sm text-white/70">— James Beard</p>
+          <p className="mt-3 text-sm text-white/70">James Beard</p>
         </div>
       </div>
       <div className="flex items-center justify-center px-4 py-12">
@@ -110,7 +110,7 @@ export function RegisterPage() {
   const m = useMutation({
     mutationFn: () => register(form),
     onSuccess: (u) => {
-      toast.success(`Welcome to Farine & Co., ${u.firstName}!`)
+      toast.success(`Welcome to Farine & Co., ${u.firstName}`)
       navigate(next, { replace: true })
     },
   })
@@ -147,7 +147,7 @@ export function ForgotPasswordPage() {
       {m.isSuccess ? (
         <div className="rounded-2xl bg-emerald-50 p-5 text-sm text-emerald-900">
           <MailCheck className="mb-2 size-6" />
-          {m.data.message} The link expires in 30 minutes.
+          {m.data.message} The link expires in 30 minutes. If it hasn’t arrived in a few minutes, check your spam folder.
         </div>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); m.mutate() }} className="space-y-4">

@@ -98,7 +98,7 @@ export default function Orders() {
           <option value="">Set status…</option>
           {Object.entries(STATUS_META).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
         </select>
-        {isAdmin && <label className="flex items-center gap-1.5 text-xs text-white/80"><input type="checkbox" checked={force} onChange={(e) => setForce(e.target.checked)} className="accent-[#c8913a]" />skip flow rules</label>}
+        {isAdmin && <label className="flex items-center gap-1.5 text-xs text-white/80"><input type="checkbox" checked={force} onChange={(e) => setForce(e.target.checked)} className="accent-honey" />skip flow rules</label>}
         <Button size="sm" variant="gold" disabled={!bulkStatus} loading={bulk.isPending && bulk.variables?.action === "status"} onClick={() => bulk.mutate({ action: "status", status: bulkStatus, force: isAdmin && force })}>Apply</Button>
         <span className="mx-1 h-5 w-px bg-white/20" />
         <Button size="sm" variant="soft" loading={bulk.isPending && bulk.variables?.paymentStatus === "paid"} onClick={() => bulk.mutate({ action: "payment", paymentStatus: "paid" })}>Mark paid</Button>

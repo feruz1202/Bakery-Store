@@ -47,8 +47,8 @@ export default function CartDrawer() {
           <>
             {threshold > 0 && (
               <div className="border-b border-line bg-cream/50 px-5 py-3 text-sm">
-                {remaining > 0 ? <p>Add <strong>{som(remaining)}</strong> more for free delivery</p> : <p className="font-medium text-emerald-700">🎉 You've unlocked free delivery!</p>}
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream-dark"><div className="h-full rounded-full bg-gold transition-all" style={{ width: `${pct}%` }} /></div>
+                {remaining > 0 ? <p>Add <strong>{som(remaining)}</strong> more for free delivery</p> : <p className="font-medium text-emerald-700">Free delivery unlocked</p>}
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-cream-dark"><div className="h-full origin-left rounded-full bg-gold transition-transform duration-500" style={{ transform: `scaleX(${pct / 100})` }} /></div>
               </div>
             )}
             <ul className="flex-1 divide-y divide-line overflow-y-auto px-5">
@@ -71,7 +71,7 @@ export default function CartDrawer() {
                         <span className="text-sm font-semibold">{som(l.product.price * l.quantity)}</span>
                       </div>
                     )}
-                    {l.overStock && <p className="mt-1 text-xs text-amber-700">Only {l.maxQty} left — quantity will be adjusted</p>}
+                    {l.overStock && <p className="mt-1 text-xs text-amber-700">Only {l.maxQty} left, so the quantity will be adjusted</p>}
                   </div>
                 </li>
               ))}

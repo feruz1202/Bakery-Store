@@ -11,7 +11,7 @@ import { ErrorState, Select, Skeleton } from "../../components/ui"
 const TYPES = [
   { id: "sales", label: "Sales", icon: BarChart3, text: "Revenue, orders, daily breakdown, payments, best sellers and every order." },
   { id: "products", label: "Products & inventory", icon: Boxes, text: "Stock levels, stock value, low / sold-out items and sales per product." },
-  { id: "customers", label: "Customers", icon: Users, text: "Who ordered, how often and how much they spent — accounts and guests." },
+  { id: "customers", label: "Customers", icon: Users, text: "Who ordered, how often and how much they spent, accounts and guests." },
 ]
 
 const addDays = (iso, n) => {
@@ -37,9 +37,9 @@ const presets = (today) => {
 }
 
 const FORMATS = [
-  { format: "pdf", label: "PDF report", hint: "Neat, print-ready summary + tables", icon: FileText, tone: "bg-red-50 text-red-700" },
-  { format: "xlsx", label: "Excel workbook", hint: "Formatted .xlsx, one sheet per table", icon: FileSpreadsheet, tone: "bg-emerald-50 text-emerald-700" },
-  { format: "csv", label: "CSV file", hint: "Detailed rows for any spreadsheet", icon: FileDown, tone: "bg-sky-50 text-sky-700" },
+  { format: "pdf", label: "PDF report", hint: "Neat, print-ready summary + tables", icon: FileText, tone: "bg-cream text-cocoa" },
+  { format: "xlsx", label: "Excel workbook", hint: "Formatted .xlsx, one sheet per table", icon: FileSpreadsheet, tone: "bg-cream text-cocoa" },
+  { format: "csv", label: "CSV file", hint: "Detailed rows for any spreadsheet", icon: FileDown, tone: "bg-cream text-cocoa" },
 ]
 
 const cell = (c, r) => {
@@ -77,7 +77,7 @@ function SectionTable({ sec, limit }) {
           </tbody>
         </Table>
       )}
-      {limit && sec.rows.length > limit && <p className="mt-2 text-xs text-muted">Showing {limit} of {sec.rows.length} rows — download for the full list.</p>}
+      {limit && sec.rows.length > limit && <p className="mt-2 text-xs text-muted">Showing {limit} of {sec.rows.length} rows. Download for the full list.</p>}
     </div>
   )
 }
@@ -122,7 +122,7 @@ export default function Reports() {
 
       <div className="grid gap-3 md:grid-cols-3">
         {TYPES.map(({ id, label, icon: Icon, text }) => (
-          <button key={id} onClick={() => setType(id)} className={cn("card flex gap-4 p-5 text-left transition", type === id ? "ring-2 ring-gold" : "hover:shadow-md")}>
+          <button key={id} onClick={() => setType(id)} className={cn("card flex gap-4 p-5 text-left transition-shadow", type === id ? "ring-2 ring-gold" : "hover:shadow-md")}>
             <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl", type === id ? "bg-gold text-white" : "bg-honey/20")}><Icon className="size-5" /></span>
             <span><span className="block font-semibold">{label}</span><span className="mt-0.5 block text-xs leading-relaxed text-muted">{text}</span></span>
           </button>
@@ -161,7 +161,7 @@ export default function Reports() {
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         {FORMATS.map(({ format, label, hint, icon: Icon, tone }) => (
-          <button key={format} onClick={() => get(format)} disabled={Boolean(busy)} className="card flex items-center gap-4 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md disabled:opacity-60">
+          <button key={format} onClick={() => get(format)} disabled={Boolean(busy)} className="card flex items-center gap-4 p-4 text-left transition-[box-shadow,border-color] hover:border-cream-dark hover:shadow-md disabled:opacity-60">
             <span className={cn("grid size-12 place-items-center rounded-xl", tone)}>{busy === format ? <Loader2 className="size-5 animate-spin" /> : <Icon className="size-5" />}</span>
             <span><span className="block font-semibold">Download {label}</span><span className="block text-xs text-muted">{hint}</span></span>
           </button>
@@ -175,14 +175,13 @@ export default function Reports() {
           ) : (
             <>
               <div>
-                <p className="eyebrow">Preview</p>
-                <h2 className="h-display mt-1 text-2xl">{report.title}</h2>
+                                <h2 className="h-display mt-1 text-2xl">{report.title}</h2>
                 <p className="text-sm text-muted">{report.period}{report.filters.length > 0 && ` · ${report.filters.join(" · ")}`}</p>
               </div>
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {report.summary.map((m) => (
                   <div key={m.label} className="card border-l-4 border-l-gold p-4">
-                    <p className="text-xs uppercase tracking-wide text-muted">{m.label}</p>
+                    <p className="text-sm text-muted">{m.label}</p>
                     <p className="mt-1 font-display text-xl tabular-nums sm:text-2xl">{m.value}</p>
                     {m.note && <p className="text-xs text-muted">{m.note}</p>}
                   </div>

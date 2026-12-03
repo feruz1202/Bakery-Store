@@ -70,7 +70,7 @@ export default function AdminLayout() {
   )
 
   return (
-    <div className="min-h-dvh bg-[#f7f4ee]">
+    <div className="min-h-dvh bg-desk">
       <aside className="fixed inset-y-0 left-0 hidden w-64 bg-cocoa lg:block print:hidden">{sidebar}</aside>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
@@ -82,7 +82,7 @@ export default function AdminLayout() {
         </div>
       )}
       <div className="lg:pl-64 print:pl-0">
-        <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-line bg-white/90 px-4 backdrop-blur sm:px-6 print:hidden">
+        <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-line bg-paper px-4 sm:px-6 print:hidden">
           <button className="grid size-10 place-items-center rounded-lg hover:bg-cream lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="size-5" /></button>
           <div className="ml-auto flex items-center gap-3">
             <Badge tone={user.role === "admin" ? "gold" : "blue"} className="capitalize">{user.role}</Badge>

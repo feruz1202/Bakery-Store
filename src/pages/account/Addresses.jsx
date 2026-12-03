@@ -76,7 +76,7 @@ export default function Addresses() {
           <Input className="sm:col-span-2" label="Street address" required value={form.address} onChange={set("address")} />
           <Input label="City" required value={form.city} onChange={set("city")} />
           <Input label="District" value={form.district} onChange={set("district")} />
-          <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" className="size-4 accent-[#3b2314]" checked={form.isDefault} onChange={(e) => setForm({ ...form, isDefault: e.target.checked })} />Use as default address</label>
+          <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" className="size-4" checked={form.isDefault} onChange={(e) => setForm({ ...form, isDefault: e.target.checked })} />Use as default address</label>
         </form>
       </Modal>
     </div>

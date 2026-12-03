@@ -9,11 +9,12 @@ import { useAuth } from "../../context/AuthContext"
 import { useDocumentTitle } from "../../hooks/queries"
 import { relTime, som, STATUS_META } from "../../lib/format"
 import { PageHeader, StatCard, Tabs } from "../components/shared"
+import { token, tokenAlpha } from "../../lib/tokens"
 import { ErrorState, Skeleton, StatusBadge } from "../../components/ui"
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, ArcElement, BarElement, Filler, Tooltip, Legend)
 
-const STATUS_COLORS = { pending: "#f59e0b", confirmed: "#0ea5e9", preparing: "#8b5cf6", ready: "#14b8a6", out_for_delivery: "#6366f1", delivered: "#10b981", cancelled: "#ef4444" }
+const STATUS_COLORS = new Proxy({}, { get: (_, k) => token(`status-${String(k)}`) })
 const compact = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n))
 
 export default function Dashboard() {
@@ -32,8 +33,8 @@ export default function Dashboard() {
   return (
     <>
       <PageHeader
-        title={`${greet}, ${user.firstName}`}
-        subtitle="Here's what's happening at the bakery."
+        title="Dashboard"
+        subtitle={`${greet}, ${user.firstName}. Here’s how the bakery is doing.`}
         actions={<Tabs value={range} onChange={setRange} options={[{ value: "7", label: "7 days" }, { value: "30", label: "30 days" }, { value: "90", label: "90 days" }, { value: "365", label: "1 year" }]} />}
       />
       {isError ? (
@@ -67,8 +68,8 @@ export default function Dashboard() {
                   data={{
                     labels: data.series.map((d) => new Date(d.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" })),
                     datasets: [
-                      { label: "Revenue", data: data.series.map((d) => d.revenue), borderColor: "#c8973a", backgroundColor: "rgba(200,151,58,0.12)", fill: true, tension: 0.35, pointRadius: data.series.length > 40 ? 0 : 2.5, borderWidth: 2, yAxisID: "y" },
-                      { label: "Orders", data: data.series.map((d) => d.orders), borderColor: "#3b2314", borderDash: [4, 4], tension: 0.35, pointRadius: 0, borderWidth: 1.5, yAxisID: "y1" },
+                      { label: "Revenue", data: data.series.map((d) => d.revenue), borderColor: token("crust"), backgroundColor: tokenAlpha("accent", 0.22), fill: true, tension: 0.35, pointRadius: data.series.length > 40 ? 0 : 2.5, borderWidth: 2, yAxisID: "y" },
+                      { label: "Orders", data: data.series.map((d) => d.orders), borderColor: token("ink"), borderDash: [4, 4], tension: 0.35, pointRadius: 0, borderWidth: 1.5, yAxisID: "y1" },
                     ],
                   }}
                   options={{
@@ -76,9 +77,9 @@ export default function Dashboard() {
                     interaction: { mode: "index", intersect: false },
                     plugins: { legend: { position: "bottom", labels: { boxWidth: 10, usePointStyle: true } }, tooltip: { callbacks: { label: (c) => (c.datasetIndex === 0 ? ` ${som(c.raw)}` : ` ${c.raw} orders`) } } },
                     scales: {
-                      x: { grid: { display: false }, ticks: { maxTicksLimit: 8, color: "#7a6855" } },
-                      y: { beginAtZero: true, ticks: { callback: compact, color: "#7a6855" }, grid: { color: "#f0ebe2" } },
-                      y1: { beginAtZero: true, position: "right", grid: { display: false }, ticks: { precision: 0, color: "#7a6855" } },
+                      x: { grid: { display: false }, ticks: { maxTicksLimit: 8, color: token("muted") } },
+                      y: { beginAtZero: true, ticks: { callback: compact, color: token("muted") }, grid: { color: token("rule") } },
+                      y1: { beginAtZero: true, position: "right", grid: { display: false }, ticks: { precision: 0, color: token("muted") } },
                     },
                   }}
                 />
@@ -92,7 +93,7 @@ export default function Dashboard() {
                   <Doughnut
                     data={{
                       labels: data.byStatus.filter((s) => s.count).map((s) => STATUS_META[s.status].label),
-                      datasets: [{ data: data.byStatus.filter((s) => s.count).map((s) => s.count), backgroundColor: data.byStatus.filter((s) => s.count).map((s) => STATUS_COLORS[s.status]), borderWidth: 2, borderColor: "#fff" }],
+                      datasets: [{ data: data.byStatus.filter((s) => s.count).map((s) => s.count), backgroundColor: data.byStatus.filter((s) => s.count).map((s) => STATUS_COLORS[s.status]), borderWidth: 2, borderColor: token("white") }],
                     }}
                     options={{ maintainAspectRatio: false, cutout: "68%", plugins: { legend: { position: "bottom", labels: { boxWidth: 8, usePointStyle: true, font: { size: 11 } } } } }}
                   />
@@ -125,7 +126,7 @@ export default function Dashboard() {
                 <h2 className="flex items-center gap-2 font-semibold"><AlertTriangle className="size-4 text-amber-500" />Low stock</h2>
                 <Link to="/admin/products?stock=low" className="link text-xs">View all</Link>
               </div>
-              {data.lowStock.length === 0 ? <p className="py-8 text-center text-sm text-muted">Everything's well stocked 🎉</p> : (
+              {data.lowStock.length === 0 ? <p className="py-8 text-center text-sm text-muted">Everything’s well stocked</p> : (
                 <ul className="space-y-3">
                   {data.lowStock.map((p) => (
                     <li key={p._id}>

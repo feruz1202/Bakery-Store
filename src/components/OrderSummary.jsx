@@ -41,7 +41,7 @@ export function CouponBox({ quoteError }) {
           <span className="flex items-center gap-2 font-semibold"><Tag className="size-4" />{cart.couponCode}</span>
           <button onClick={() => cart.setCouponCode("")} className="hover:text-red-600" aria-label="Remove coupon"><X className="size-4" /></button>
         </div>
-        {quoteError && <p className="mt-1.5 text-xs text-amber-800">{quoteError} — not applied.</p>}
+        {quoteError && <p className="mt-1.5 text-xs text-amber-800">{quoteError}. Not applied.</p>}
       </div>
     )
   }

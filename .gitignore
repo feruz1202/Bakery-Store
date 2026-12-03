@@ -29,3 +29,8 @@ dist-ssr
 
 # The API lives in its own repo (github.com/feruz1202/Bakery-Backend), deployed to Render
 bakery-backend/
+
+# Hairline look-check images
+hairline/*-look.png
+hairline/*-blind.png
+hairline/*-motion.png

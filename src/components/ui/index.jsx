@@ -5,8 +5,8 @@ import { cn, STATUS_META, PAYMENT_META } from "../../lib/format"
 
 // ── Button ────────────────────────────────────────────────
 const VARIANTS = {
-  primary: "bg-cocoa text-white hover:bg-cocoa-500 shadow-sm",
-  gold: "bg-gold text-white hover:bg-[#b5862f] shadow-sm",
+  primary: "bg-cocoa text-white hover:bg-cocoa-700 shadow-sm",
+  gold: "bg-honey text-cocoa hover:bg-crumb shadow-sm",
   outline: "border border-cocoa text-cocoa hover:bg-cocoa hover:text-white",
   ghost: "text-cocoa hover:bg-cream",
   soft: "bg-cream text-cocoa hover:bg-cream-dark",
@@ -20,7 +20,7 @@ export const Button = forwardRef(function Button(
   ref
 ) {
   const cls = cn(
-    "inline-flex items-center justify-center rounded-xl font-semibold transition-all active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100 whitespace-nowrap",
+    "inline-flex items-center justify-center rounded-xl font-semibold transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100 whitespace-nowrap",
     VARIANTS[variant],
     SIZES[size],
     className
@@ -93,7 +93,7 @@ export function Toggle({ checked, onChange, label, description, disabled }) {
         onClick={() => onChange(!checked)}
         className={cn("relative mt-0.5 inline-flex h-6 w-11 shrink-0 rounded-full transition", checked ? "bg-gold" : "bg-cream-dark")}
       >
-        <span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition", checked ? "left-[22px]" : "left-0.5")} />
+        <span className={cn("absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow transition-transform", checked ? "translate-x-5" : "translate-x-0")} />
       </button>
       {(label || description) && (
         <span>
@@ -180,7 +180,7 @@ export function Stars({ value = 0, size = "size-4", onChange, className }) {
         const filled = value >= n - 0.25
         const star = <Star className={cn(size, filled ? "fill-gold text-gold" : "fill-transparent text-cream-dark")} />
         return onChange ? (
-          <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => onChange(n)} className="transition hover:scale-110">
+          <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => onChange(n)} className="transition-colors">
             {star}
           </button>
         ) : (

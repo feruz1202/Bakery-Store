@@ -25,9 +25,8 @@ export default function Contact() {
   return (
     <div className="container-page py-14">
       <div className="max-w-2xl">
-        <p className="eyebrow">Get in touch</p>
-        <h1 className="h-display mt-2 text-4xl">We'd love to hear from you</h1>
-        <p className="mt-3 text-muted">Custom cakes, catering, wholesale or just a question about your order — send us a message and we'll reply within one business day.</p>
+        <h1 className="h-display text-display-s">We’d love to hear from you</h1>
+        <p className="mt-3 text-muted">Custom cakes, catering, wholesale or just a question about your order? Send us a message and we'll reply within one business day.</p>
       </div>
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_360px]">
         <div className="card p-6 sm:p-8">
@@ -53,7 +52,7 @@ export default function Contact() {
           {info.map(({ icon: Icon, label, value, href }) => (
             <div key={label} className="flex gap-4 rounded-2xl bg-cream/60 p-5">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white"><Icon className="size-5 text-gold" /></span>
-              <div><p className="text-xs font-semibold uppercase tracking-wider text-muted">{label}</p>{href ? <a href={href} className="font-medium hover:text-gold">{value}</a> : <p className="font-medium">{value || "—"}</p>}</div>
+              <div><p className="text-sm text-muted">{label}</p>{href ? <a href={href} className="font-medium hover:text-gold">{value}</a> : <p className="font-medium">{value || "Not set"}</p>}</div>
             </div>
           ))}
         </aside>

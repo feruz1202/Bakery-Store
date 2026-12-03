@@ -39,14 +39,11 @@ export function Tabs({ value, onChange, options }) {
   )
 }
 
-export function StatCard({ label, value, change, icon: Icon, hint }) {
+export function StatCard({ label, value, change, hint }) {
   const up = change > 0
   return (
     <div className="card p-5">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-muted">{label}</p>
-        {Icon && <span className="grid size-9 place-items-center rounded-lg bg-honey/20"><Icon className="size-4.5 text-cocoa" /></span>}
-      </div>
+      <p className="text-sm text-muted">{label}</p>
       <p className="mt-3 font-display text-2xl tabular-nums sm:text-3xl">{value}</p>
       {change != null ? (
         <p className={cn("mt-1 flex items-center gap-1 text-xs font-medium", change === 0 ? "text-muted" : up ? "text-emerald-700" : "text-red-600")}>
@@ -67,7 +64,7 @@ export function Table({ children, className }) {
     </div>
   )
 }
-export const Th = ({ children, className }) => <th className={cn("whitespace-nowrap border-b border-line bg-cream/40 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted", className)}>{children}</th>
+export const Th = ({ children, className }) => <th className={cn("whitespace-nowrap border-b border-line bg-cream/40 px-4 py-3 text-sm font-medium text-muted", className)}>{children}</th>
 export const Td = ({ children, className, ...p }) => <td className={cn("border-b border-line px-4 py-3 align-middle", className)} {...p}>{children}</td>
 
 export function TableSkeleton({ rows = 6, cols = 5 }) {
@@ -117,7 +114,7 @@ export function ImageUploader({ value, onChange, label = "Image", compact }) {
           <>
             <img src={imageUrl(value)} alt="" className="size-full object-cover" />
             <div className="absolute inset-x-2 bottom-2 flex gap-2">
-              <button type="button" onClick={() => input.current?.click()} className="flex-1 rounded-lg bg-white/90 px-2 py-1.5 text-xs font-semibold shadow backdrop-blur hover:bg-white">{compact ? <Upload className="mx-auto size-3.5" /> : "Replace"}</button>
+              <button type="button" onClick={() => input.current?.click()} className="flex-1 rounded-lg bg-white px-2 py-1.5 text-xs font-semibold shadow hover:bg-white">{compact ? <Upload className="mx-auto size-3.5" /> : "Replace"}</button>
               <button type="button" onClick={() => onChange("")} aria-label="Remove image" className="rounded-lg bg-white/90 px-2 py-1.5 text-red-600 shadow hover:bg-white"><X className="size-3.5" /></button>
             </div>
           </>
@@ -234,6 +231,6 @@ export const Check = ({ checked, onChange, label, indeterminate }) => (
     ref={(el) => el && (el.indeterminate = Boolean(indeterminate))}
     onChange={(e) => onChange(e.target.checked)}
     onClick={(e) => e.stopPropagation()}
-    className="size-4 cursor-pointer accent-[#c8913a]"
+    className="size-4 cursor-pointer accent-honey"
   />
 )

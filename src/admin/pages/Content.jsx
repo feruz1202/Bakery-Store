@@ -41,7 +41,7 @@ function ListEditor({ items, onChange, blank, max = 20, addLabel = "Add", render
       {items.map((item, i) => (
         <div key={i} className="rounded-xl border border-line bg-cream/30 p-4">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wide text-muted">#{i + 1}</span>
+            <span className="text-sm font-medium text-muted">#{i + 1}</span>
             <div className="flex gap-0.5">
               <button type="button" disabled={i === 0} onClick={() => move(i, -1)} className="grid size-7 place-items-center rounded-md hover:bg-cream disabled:opacity-30" aria-label="Move up"><ArrowUp className="size-3.5" /></button>
               <button type="button" disabled={i === items.length - 1} onClick={() => move(i, 1)} className="grid size-7 place-items-center rounded-md hover:bg-cream disabled:opacity-30" aria-label="Move down"><ArrowDown className="size-3.5" /></button>
@@ -66,7 +66,7 @@ const IconSelect = ({ value, onChange }) => (
   </Select>
 )
 
-const PLACEHOLDER_HINT = "You can use {deliveryFee}, {freeDeliveryThreshold}, {cutoff}, {maxDaysAhead} and {phone} — they're filled in from Settings automatically."
+const PLACEHOLDER_HINT = "You can use {deliveryFee}, {freeDeliveryThreshold}, {cutoff}, {maxDaysAhead} and {phone}. They’re filled in from Settings automatically."
 
 function ContentEditor({ initial, defaults }) {
   const { isAdmin } = useAuth()
@@ -86,7 +86,7 @@ function ContentEditor({ initial, defaults }) {
   const save = useMutation({
     mutationFn: () => api("/admin/content", { method: "PUT", body: c }),
     onSuccess: () => {
-      toast.success("Website updated — changes are live")
+      toast.success("Website updated. Changes are live")
       qc.invalidateQueries({ queryKey: ["admin", "content"] })
       qc.invalidateQueries({ queryKey: ["settings"] })
     },
@@ -96,7 +96,7 @@ function ContentEditor({ initial, defaults }) {
   const resetSection = (key) => {
     setC((prev) => ({ ...prev, [key]: structuredClone(defaults[key]) }))
     setResetting(null)
-    toast.success("Restored the original text — press Publish to make it live")
+    toast.success("Restored the original text. Press Publish to make it live")
   }
 
   return (
@@ -144,9 +144,9 @@ function ContentEditor({ initial, defaults }) {
             <Card title="Homepage sections" description="Headings for the category and featured-product sections. Featured products are chosen with the ★ on the Products page." preview="/">
               <div className="grid gap-4 sm:grid-cols-2">
                 {field("home", "categoriesTitle", { label: "Categories heading" })}
-                {field("home", "featuredEyebrow", { label: "Featured — small label" })}
-                {field("home", "featuredTitle", { label: "Featured — heading" })}
-                {field("home", "featuredSubtitle", { label: "Featured — subtitle" })}
+                {field("home", "featuredEyebrow", { label: "Featured: small label (not shown in the new design)" })}
+                {field("home", "featuredTitle", { label: "Featured: heading" })}
+                {field("home", "featuredSubtitle", { label: "Featured: subtitle" })}
               </div>
             </Card>
 

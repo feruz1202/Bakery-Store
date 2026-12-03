@@ -54,7 +54,7 @@ export default function Messages() {
                     <span className="truncate text-xs text-muted">{m.email}</span>
                     {m.status === "archived" && <Badge tone="gray">Archived</Badge>}
                   </div>
-                  <p className="truncate text-sm"><span className="font-medium">{m.subject || "(no subject)"}</span> <span className="text-muted">— {m.message}</span></p>
+                  <p className="truncate text-sm"><span className="font-medium">{m.subject || "(no subject)"}</span> <span className="text-muted">{m.message}</span></p>
                 </div>
                 <span className="shrink-0 text-xs text-muted">{relTime(m.createdAt)}</span>
               </button>
