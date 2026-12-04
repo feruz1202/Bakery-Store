@@ -26,8 +26,8 @@ function Section({ n, title, children, aside }) {
   return (
     <section className="card p-5 sm:p-6">
       <div className="mb-5 flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-3 font-display text-xl">
-          <span className="grid size-7 place-items-center rounded-full bg-cocoa text-sm font-sans font-semibold text-white">{n}</span>
+        <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold tracking-[-0.02em]">
+          <span className="m-burst !size-11 !p-0 !text-base">{n}</span>
           {title}
         </h2>
         {aside}
@@ -39,7 +39,7 @@ function Section({ n, title, children, aside }) {
 
 function Choice({ active, onClick, icon: Icon, title, sub, disabled }) {
   return (
-    <button type="button" disabled={disabled} onClick={onClick} aria-pressed={active} className={cn("flex items-center gap-3 rounded-xl border-2 p-4 text-left transition disabled:opacity-40", active ? "border-gold bg-honey/10" : "border-line hover:border-cream-dark")}>
+    <button type="button" disabled={disabled} onClick={onClick} aria-pressed={active} className={cn("flex items-center gap-3 rounded-xl border-2 p-4 text-left transition disabled:opacity-40", active ? "border-cocoa bg-cyan-pale" : "border-cocoa/20 hover:border-cocoa")}>
       <span className={cn("grid size-10 shrink-0 place-items-center rounded-lg", active ? "bg-gold text-white" : "bg-cream")}><Icon className="size-5" /></span>
       <span><span className="block text-sm font-semibold">{title}</span><span className="block text-xs text-muted">{sub}</span></span>
     </button>
@@ -177,7 +177,7 @@ function CheckoutForm() {
 
   return (
     <div className="container-page py-10">
-      <h1 className="h-display text-4xl">Checkout</h1>
+      <h1 className="h-display text-display-s">Checkout</h1>
       {!user && (
         <p className="mt-2 text-sm text-muted">
           Have an account? <Link to="/login?next=/checkout" className="link">Log in</Link> for faster checkout and order history, or continue as a guest.
@@ -210,7 +210,7 @@ function CheckoutForm() {
                 {user?.addresses?.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {user.addresses.map((a) => (
-                      <button type="button" key={a._id} onClick={() => setForm((f) => ({ ...f, address: a.address, city: a.city, district: a.district || "", phone: f.phone || a.phone || "" }))} className={cn("flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium", form.address === a.address ? "border-gold bg-honey/10" : "border-line hover:bg-cream")}>
+                      <button type="button" key={a._id} onClick={() => setForm((f) => ({ ...f, address: a.address, city: a.city, district: a.district || "", phone: f.phone || a.phone || "" }))} className={cn("flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium", form.address === a.address ? "border-cocoa bg-cyan-pale" : "border-line hover:bg-cream")}>
                         <MapPin className="size-3.5" />{a.label || "Saved"}: {a.address}
                       </button>
                     ))}
@@ -232,7 +232,7 @@ function CheckoutForm() {
               <p className="label">{pickup ? "Pickup" : "Delivery"} date</p>
               <div className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
                 {s.availableDates.map((d) => (
-                  <button type="button" key={d} onClick={() => set("date")(d)} aria-pressed={date === d} className={cn("flex w-20 shrink-0 flex-col items-center rounded-xl border-2 py-2.5 text-sm transition", date === d ? "border-gold bg-honey/10" : "border-line hover:border-cream-dark")}>
+                  <button type="button" key={d} onClick={() => set("date")(d)} aria-pressed={date === d} className={cn("flex w-20 shrink-0 flex-col items-center rounded-xl border-2 py-2.5 text-sm transition", date === d ? "border-cocoa bg-cyan-pale" : "border-cocoa/20 hover:border-cocoa")}>
                     <span className="text-xs text-muted">{d === s.storeToday ? "Today" : d === tomorrow ? "Tomorrow" : slotDate(d).split(",")[0]}</span>
                     <span className="font-semibold">{slotDate(d).split(", ")[1]}</span>
                   </button>
@@ -244,7 +244,7 @@ function CheckoutForm() {
               <p className="label">Time window</p>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {slots.map((t) => (
-                  <button type="button" key={t.value} disabled={t.disabled} onClick={() => set("time")(t.value)} aria-pressed={time === t.value} className={cn("rounded-xl border-2 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-35 disabled:line-through", time === t.value ? "border-gold bg-honey/10" : "border-line hover:border-cream-dark")}>
+                  <button type="button" key={t.value} disabled={t.disabled} onClick={() => set("time")(t.value)} aria-pressed={time === t.value} className={cn("rounded-xl border-2 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-35 disabled:line-through", time === t.value ? "border-cocoa bg-cyan-pale" : "border-cocoa/20 hover:border-cocoa")}>
                     {slotLabel(t.value)}
                   </button>
                 ))}

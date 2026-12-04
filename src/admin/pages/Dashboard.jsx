@@ -44,7 +44,7 @@ export default function Dashboard() {
       ) : (
         <div className="space-y-6">
           {data.counts.pendingOrders > 0 && (
-            <Link to="/admin/orders?status=pending" className="flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-amber-900 transition hover:bg-amber-100">
+            <Link to="/admin/orders?status=pending" className="flex items-center justify-between gap-3 rounded-full bg-orange px-5 py-3.5 font-display font-bold text-cocoa transition-transform hover:-rotate-[0.5deg]">
               <span className="flex items-center gap-3"><Clock className="size-5" /><span><strong>{data.counts.pendingOrders}</strong> order{data.counts.pendingOrders > 1 ? "s" : ""} waiting for confirmation</span></span>
               <ArrowRight className="size-4" />
             </Link>

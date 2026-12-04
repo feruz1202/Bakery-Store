@@ -2,10 +2,10 @@ import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { api } from "../lib/api"
 import { useToast } from "../context/ToastContext"
-import { cn } from "../lib/format"
 import { Button } from "./ui"
 
-export default function NewsletterForm({ dark }) {
+/** The template footer's email row: a white-edged field and the orange label+lid button. */
+export default function NewsletterForm({ label }) {
   const [email, setEmail] = useState("")
   const toast = useToast()
   const m = useMutation({
@@ -17,17 +17,12 @@ export default function NewsletterForm({ dark }) {
     onError: (e) => toast.error(e.message),
   })
   return (
-    <form onSubmit={(e) => { e.preventDefault(); m.mutate() }} className="flex gap-2">
-      <input
-        type="email"
-        required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="your@email.com"
-        aria-label="Email address"
-        className={cn("input flex-1", dark && "border-white/15 bg-white/10 text-white placeholder:text-white/40 focus:bg-white/15")}
-      />
-      <Button type="submit" variant={dark ? "gold" : "primary"} loading={m.isPending}>Subscribe</Button>
+    <form onSubmit={(e) => { e.preventDefault(); m.mutate() }} className="ft__news">
+      {label && <label className="m-text-5" htmlFor="ft-email">{label}</label>}
+      <div className="ft__row">
+        <input id="ft-email" className="m-field" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" aria-label={label ? undefined : "Email address"} />
+        <Button type="submit" variant="gold" lid loading={m.isPending}>Subscribe</Button>
+      </div>
     </form>
   )
 }

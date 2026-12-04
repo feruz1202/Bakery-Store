@@ -9,9 +9,9 @@ import { Badge, Price, Skeleton, Stars } from "./ui"
 
 export function ProductCardSkeleton() {
   return (
-    <div className="card overflow-hidden">
-      <Skeleton className="aspect-[4/3] rounded-none" />
-      <div className="space-y-2 p-3 sm:p-4"><Skeleton className="h-4 w-2/3" /><Skeleton className="h-3 w-full" /><Skeleton className="h-9 w-full" /></div>
+    <div className="p-card !bg-paper-2">
+      <Skeleton className="aspect-square rounded-[10px] sm:aspect-[4/5]" />
+      <div className="space-y-2 px-1"><Skeleton className="h-5 w-2/3" /><Skeleton className="h-9 w-full" /></div>
     </div>
   )
 }
@@ -31,45 +31,46 @@ export default function ProductCard({ product }) {
     toast.success(`${product.name} added to cart`, { action: { label: "View cart", onClick: cart.openDrawer } })
   }
 
+  // the template's coloured card: photo, pill badges, heavy name, price, round add button
   return (
-    <article className="group card flex flex-col overflow-hidden transition-[box-shadow,border-color] duration-300 hover:border-cream-dark hover:shadow-lift">
+    <article className="p-card">
       <div className="relative">
-        <Link to={href} className="m-1.5 mb-0 block aspect-square overflow-hidden rounded-xl bg-cream sm:m-2 sm:mb-0 sm:aspect-[4/3]" tabIndex={-1} aria-hidden="true">
-          <img src={imageUrl(product.image)} alt={product.name} loading="lazy" className={cn("size-full object-cover", soldOut && "opacity-60 grayscale-[40%]")} />
+        <Link to={href} className="p-card__photo block" tabIndex={-1} aria-hidden="true">
+          <img src={imageUrl(product.image)} alt={product.name} loading="lazy" className={cn(soldOut && "opacity-60 grayscale-[40%]")} />
         </Link>
-        <div className="absolute left-3 top-3 flex flex-col items-start gap-1 sm:left-4 sm:top-4">
-          {soldOut ? <Badge tone="gray">Sold out</Badge> : product.badge && <Badge tone="gold" className="bg-white">{product.badge}</Badge>}
-          {product.dietary?.vegan && <Badge tone="green" className="bg-white">Vegan</Badge>}
+        <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
+          {soldOut ? <Badge tone="dark">Sold out</Badge> : product.badge && <Badge tone="dark">{product.badge}</Badge>}
+          {product.dietary?.vegan && <Badge tone="blue">Vegan</Badge>}
         </div>
         <button
           onClick={() => wish.toggle(product._id)}
           aria-label={wish.has(product._id) ? "Remove from wishlist" : "Save to wishlist"}
           aria-pressed={wish.has(product._id)}
-          className="absolute right-3 top-3 grid size-9 place-items-center rounded-full bg-white shadow-sm transition-colors hover:bg-cream sm:right-4 sm:top-4"
+          className="absolute right-2 top-2 grid size-9 place-items-center rounded-full border-2 border-cocoa bg-white transition-colors hover:bg-pink-pale"
         >
-          <Heart className={cn("size-4", wish.has(product._id) ? "fill-gold text-gold" : "text-cocoa")} strokeWidth={1.75} />
+          <Heart className={cn("size-4", wish.has(product._id) ? "fill-magenta text-magenta" : "text-cocoa")} strokeWidth={2} />
         </button>
       </div>
       {/* Phones show two cards a row: name, price and add only; category and description from sm up */}
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <p className="hidden text-sm capitalize text-muted sm:block">{product.category}</p>
-        <Link to={href} className="line-clamp-2 font-display text-base font-medium leading-snug transition-colors hover:text-gold sm:mt-0.5 sm:text-xl">{product.name}</Link>
+      <div className="flex flex-1 flex-col px-1">
+        <p className="hidden font-hand text-sm capitalize text-violet sm:block">{product.category}</p>
+        <Link to={href} className="line-clamp-2 font-display text-[17px] font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-[22px]">{product.name}</Link>
         {product.ratingCount > 0 && (
-          <div className="mt-1 flex items-center gap-1.5 text-xs text-muted"><Stars value={product.ratingAvg} size="size-3.5" />({product.ratingCount})</div>
+          <div className="mt-1 flex items-center gap-1.5 text-xs"><Stars value={product.ratingAvg} size="size-3.5" />({product.ratingCount})</div>
         )}
-        <p className="mt-1.5 hidden line-clamp-2 text-sm text-muted sm:block">{product.description}</p>
-        <div className="mt-auto flex items-end justify-between gap-2 pt-3 sm:pt-4">
+        <p className="mt-1.5 hidden line-clamp-2 text-sm text-ink-2 sm:block">{product.description}</p>
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div className="min-w-0">
-            <Price value={product.price} compareAt={product.compareAtPrice} className="flex-wrap gap-x-2 gap-y-0 text-sm sm:text-base" />
-            {low && <p className="text-xs font-medium text-amber-700">Only {product.stock} left</p>}
+            <Price value={product.price} compareAt={product.compareAtPrice} className="flex-wrap gap-x-2 gap-y-0 text-[15px] sm:text-lg" />
+            {low && <p className="font-display text-xs font-bold text-wine">Only {product.stock} left</p>}
           </div>
           <button
             onClick={add}
             disabled={soldOut}
             aria-label={`Add ${product.name} to cart`}
             className={cn(
-              "flex size-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-sm font-semibold sm:h-11 sm:w-auto sm:px-4 transition-[background-color,transform] active:scale-95 disabled:opacity-40",
-              inCart ? "bg-honey text-cocoa hover:bg-crumb" : "bg-cocoa text-white hover:bg-cocoa-700"
+              "flex size-10 shrink-0 items-center justify-center gap-1.5 rounded-full font-display text-sm font-bold sm:h-11 sm:w-auto sm:px-4 transition-[background-color,transform] active:scale-95 disabled:opacity-40",
+              inCart ? "bg-white text-cocoa ring-2 ring-cocoa" : "bg-cocoa text-white hover:bg-magenta"
             )}
           >
             {inCart ? <><Check className="hidden size-4 sm:block" />{inCart}</> : <><Plus className="size-4" /><span className="hidden sm:inline">Add</span></>}

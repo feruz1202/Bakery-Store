@@ -14,19 +14,19 @@ import { safeNext } from "../lib/orderFlow"
 
 export function AuthShell({ title, subtitle, children, footer }) {
   return (
-    <div className="grid min-h-[calc(100dvh-4rem)] lg:grid-cols-2">
-      <div className="relative hidden lg:block">
-        <img src="/about-photo.jpg" alt="" className="absolute inset-0 size-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-cocoa/90 via-cocoa/30 to-transparent" />
-        <div className="absolute inset-x-10 bottom-10 text-white">
-          <p className="font-display text-3xl leading-snug">“Good bread is the most fundamentally satisfying of all foods.”</p>
-          <p className="mt-3 text-sm text-white/70">James Beard</p>
-        </div>
+    <div className="grid gap-6 px-3 lg:min-h-[calc(100dvh-7rem)] lg:grid-cols-2">
+      {/* the template's pink panel with a tilted photo card and a handwritten line */}
+      <div className="relative hidden overflow-hidden rounded-[var(--radius-1)] bg-pink lg:grid lg:place-items-center">
+        <figure className="w-[min(380px,70%)] rotate-[-4deg] rounded-[18px] bg-honey p-2.5 pb-5 shadow-[var(--shadow-lift)]">
+          <img src="/about-photo.jpg" alt="" className="aspect-[4/5] w-full rounded-[10px] object-cover" />
+          <blockquote className="mt-4 px-2 font-display text-2xl font-extrabold leading-[1.05] tracking-[-0.02em]">“Good bread is the most fundamentally satisfying of all foods.”</blockquote>
+          <figcaption className="note mt-2 px-2">James Beard</figcaption>
+        </figure>
       </div>
       <div className="flex items-center justify-center px-4 py-12">
         <div className="w-full max-w-sm animate-fade-in">
           <div className="mb-8 lg:hidden"><Logo /></div>
-          <h1 className="h-display text-3xl">{title}</h1>
+          <h1 className="h-display text-[clamp(2.2rem,4vw,3.2rem)]">{title}</h1>
           {subtitle && <p className="mt-2 text-sm text-muted">{subtitle}</p>}
           <div className="mt-8">{children}</div>
           {footer && <div className="mt-8 text-center text-sm text-muted">{footer}</div>}

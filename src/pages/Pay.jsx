@@ -116,7 +116,7 @@ export default function Pay() {
       <div className="card p-5 sm:p-7 lg:col-span-7">
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="Payment method">
           {choices.map(({ id, label, icon: Icon }) => (
-            <button key={id} type="button" role="tab" aria-selected={current === id} onClick={() => choose(id)} className={cn("flex flex-col items-center gap-1.5 rounded-xl border-2 px-2 py-3 text-sm font-medium transition-colors", current === id ? "border-gold bg-honey/10" : "border-line hover:border-cream-dark")}>
+            <button key={id} type="button" role="tab" aria-selected={current === id} onClick={() => choose(id)} className={cn("flex flex-col items-center gap-1.5 rounded-xl border-2 px-2 py-3 text-sm font-medium transition-colors", current === id ? "border-cocoa bg-cyan-pale" : "border-cocoa/20 hover:border-cocoa")}>
               <Icon className="size-5" aria-hidden="true" />{label}
             </button>
           ))}

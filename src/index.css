@@ -1,30 +1,27 @@
-/* Hallmark · shape: Photographic (/), kept (other routes, app screens) · genre: playful · theme: brand · redesign: full
- * paper: oklch(98.2% 0.011 85) · accent: oklch(85% 0.115 86) · display: Gambetta · body: Figtree · hero: Ledge (/) · nav: edge-aligned · footer: statement · signature: the order ticket, a paper bakery ticket carrying the real cut-off and delivery terms
- * job: buy · axes: light/roman-serif/warm · posture: soft · contrast: pass · fold: pass · draw: efedbb · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V4 · weakest: E, the stats and quotes are the owner's demo copy, kept as found and listed for the owner to verify */
-/* Hallmark · dropped /product/berry-celebration-cake from the home offer, the home newsletter band · the offer shows full rows only (F20), and the sign-up moved to the footer where a buy page keeps it (85) */
-/* Hallmark · reworded "View all" to "See the whole shop" · same link to /shop */
-/* Hallmark · waive 80 · the user asked for a Hairline figure; it is an isometric drawing of the bakery's own loaves on a cooling rack, not decoration */
+/* Design: the 8B "Bakery website template" (MIT, see styles/template.css), carried across the
+   whole app. Bright colour panels on a white page, heavy grotesque heads, handwritten notes,
+   tilted cards, label+lid buttons. Old class names (cocoa, gold, honey, cream) point at it. */
 @import "tailwindcss";
 @import "./styles/tokens.css";
 @import "./styles/base.css" layer(base);
+@import "./styles/template.css";
 
 /* The brand's names (cocoa, gold, honey, cream) now point at the soft palette, so every
    screen, the admin included, takes the new system without renaming a class. */
 @theme {
   --font-sans: var(--font-body);
 
-  --color-white: oklch(99.4% 0.005 85);
+  --color-white: #ffffff;
   --color-cocoa: var(--color-ink);
   --color-cocoa-700: var(--color-ink-2);
-  --color-cocoa-500: oklch(47% 0.07 55);
-  --color-gold: var(--color-crust);
+  --color-cocoa-500: #4a4458;
+  --color-gold: var(--color-magenta);
   --color-honey: var(--color-accent);
-  --color-cream: var(--color-paper-2);
-  --color-cream-dark: var(--color-paper-3);
-  --color-blush: var(--color-paper-2);
+  --color-cream: #fff8d6;
+  --color-cream-dark: var(--color-yellow-pale);
+  --color-blush: var(--color-pink-pale);
   --color-line: var(--color-rule);
-  --color-desk: oklch(96.4% 0.016 84);
+  --color-desk: var(--color-paper-2);
 
   --animate-fade-in: fade-in 0.25s var(--ease-out);
   --animate-slide-in: slide-in 0.3s var(--ease-out);
@@ -47,34 +44,40 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { @apply bg-paper text-cocoa font-sans antialiased; }
-  ::selection { background: color-mix(in oklab, var(--color-accent) 45%, transparent); }
+  body { @apply bg-paper text-cocoa font-sans antialiased; font-size: 16px; }
+  ::selection { background: var(--color-cyan); color: var(--color-ink); }
   button { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
-  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; transition: none; }
   input[type="checkbox"], input[type="radio"] { accent-color: var(--color-ink); }
 }
 
 @layer components {
   .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
   /* a quiet label: the body face, a step smaller, sentence case, untracked */
-  .eyebrow { @apply text-sm font-medium text-muted; }
-  .h-display { @apply font-display font-medium text-cocoa; letter-spacing: var(--tracking-display); line-height: 1.06; }
-  .card { @apply rounded-2xl border border-line bg-white; box-shadow: var(--shadow-card); }
+  /* a handwritten note beside a heading, in the template's violet */
+  .eyebrow { font-family: var(--font-hand); font-weight: 500; font-size: 1.05rem; line-height: 1.2; color: var(--color-violet); }
+  .note { font-family: var(--font-hand); font-weight: 500; color: var(--color-violet); display: inline-block; transform: rotate(-3deg); }
+  .h-display { font-family: var(--font-display); font-weight: 800; color: var(--color-ink); letter-spacing: var(--tracking-display); line-height: .95; }
+  .card { @apply rounded-[18px] border-2 border-cocoa bg-white; }
   .input {
-    @apply w-full rounded-xl border border-field bg-white px-3.5 py-2.5 text-sm text-cocoa placeholder:text-muted/70
-      transition-[border-color,box-shadow] focus:border-gold focus:outline-none focus:ring-4 focus:ring-gold/15 disabled:bg-cream/50;
+    @apply w-full rounded-[10px] border-2 border-cocoa bg-white px-3.5 py-2.5 text-[15px] text-cocoa placeholder:text-muted/80
+      transition-[box-shadow] focus:outline-none focus:ring-4 focus:ring-cyan disabled:bg-paper-2;
   }
-  .label { @apply mb-1.5 block text-sm font-medium text-cocoa; }
-  .link { @apply font-medium text-gold underline decoration-gold/30 underline-offset-4 transition-colors hover:decoration-gold; }
+  .label { @apply mb-1.5 block text-sm font-bold text-cocoa; font-family: var(--font-display); }
+  /* the template's link: a cyan underline bar that fills on hover */
+  .link { @apply font-bold text-cocoa; font-family: var(--font-display); text-decoration: none; background-image: linear-gradient(var(--color-cyan), var(--color-cyan)); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% .22em; padding: 0 .1em; transition: background-size .45s cubic-bezier(.3, 1.3, .5, 1); }
+  @media (hover: hover) { .link:hover { background-size: 100% 100%; } }
+  /* coloured card grounds cycled through lists, as in the template's trays */
+  .ground-0 { background-color: var(--color-accent); }
+  .ground-1 { background-color: var(--color-cyan); }
+  .ground-2 { background-color: var(--color-lavender); }
+  .ground-3 { background-color: var(--color-yellow-pale); }
+  .ground-4 { background-color: var(--color-pink-pale); }
+  .ground-5 { background-color: var(--color-orange); }
 
   /* Paper objects (the order ticket, quote cards): cotton stock, lit from the left, its cast falling right */
-  .stock {
-    background-color: var(--color-cotton);
-    background-image: linear-gradient(100deg, var(--color-cotton), transparent 55%);
-    color: var(--color-ink);
-    box-shadow: var(--shadow-stock);
-  }
+  .stock { background-color: #fff; color: var(--color-ink); border: 2px solid var(--color-ink); box-shadow: var(--shadow-stock); }
   .perforation { background-image: radial-gradient(circle at 4px 50%, var(--color-ink) 1.1px, transparent 1.6px); background-size: 9px 4px; background-repeat: repeat-x; opacity: 0.25; height: 4px; }
 }
 
@@ -83,12 +86,6 @@
   &::-webkit-scrollbar { display: none; }
 }
 
-/* The Hairline figure takes the bakery's ink and paper instead of its own greys */
-.hairline-rack {
-  --hairline-plate: var(--color-paper-2);
-  --hairline-hi: var(--color-ink);
-  --hairline-edge: var(--color-hl-edge);
-  --hairline-mid: var(--color-hl-mid);
-  --hairline-lo: var(--color-hl-lo);
-  --hairline-stroke: 1.1;
-}
+/* The storefront's main sheet sits on the violet footer with rounded bottom corners, as in the template */
+.store-main { position: relative; z-index: 1; background: var(--color-paper); border-radius: 0 0 var(--radius-1) var(--radius-1); }
+[data-8b-live] .store-main { overflow-x: clip; }

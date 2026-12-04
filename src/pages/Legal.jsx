@@ -4,7 +4,7 @@ function Doc({ title, updated, sections }) {
   useDocumentTitle(title)
   return (
     <div className="container-page max-w-3xl py-14">
-      <h1 className="h-display text-4xl">{title}</h1>
+      <h1 className="h-display text-display-s">{title}</h1>
       <p className="mt-2 text-sm text-muted">Last updated {updated}</p>
       <div className="mt-10 space-y-8">
         {sections.map(([h, body]) => (

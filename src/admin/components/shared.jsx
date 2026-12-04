@@ -8,8 +8,8 @@ export function PageHeader({ title, subtitle, actions }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="font-display text-2xl text-cocoa sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+        <h1 className="h-display text-[clamp(2rem,3vw+0.5rem,3.25rem)]">{title}</h1>
+        {subtitle && <p className="note mt-2 text-[15px]">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
@@ -28,11 +28,11 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
 
 export function Tabs({ value, onChange, options }) {
   return (
-    <div className="scrollbar-none flex gap-1 overflow-x-auto rounded-xl bg-cream/70 p-1">
+    <div className="scrollbar-none flex gap-1.5 overflow-x-auto p-0.5">
       {options.map((o) => (
-        <button key={o.value} onClick={() => onChange(o.value)} className={cn("flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition", value === o.value ? "bg-white text-cocoa shadow-sm" : "text-muted hover:text-cocoa")}>
+        <button key={o.value} onClick={() => onChange(o.value)} className={cn("flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-display text-sm font-bold transition-colors", value === o.value ? "bg-cyan text-cocoa" : "bg-cream-dark text-cocoa hover:bg-honey")}>
           {o.label}
-          {o.count > 0 && <span className="rounded-full bg-gold px-1.5 text-[11px] font-bold text-white">{o.count}</span>}
+          {o.count > 0 && <span className="rounded-full bg-cocoa px-1.5 text-[11px] font-bold text-white">{o.count}</span>}
         </button>
       ))}
     </div>
@@ -42,13 +42,13 @@ export function Tabs({ value, onChange, options }) {
 export function StatCard({ label, value, change, hint }) {
   const up = change > 0
   return (
-    <div className="card p-5">
-      <p className="text-sm text-muted">{label}</p>
-      <p className="mt-3 font-display text-2xl tabular-nums sm:text-3xl">{value}</p>
+    <div className="stat-card rounded-[18px] p-5 shadow-[var(--shadow-card)]">
+      <p className="font-hand text-[15px] font-medium text-violet">{label}</p>
+      <p className="mt-2 font-display text-[clamp(1.45rem,1.3vw+0.8rem,2rem)] font-extrabold leading-none tracking-[-0.03em] tabular-nums">{value}</p>
       {change != null ? (
-        <p className={cn("mt-1 flex items-center gap-1 text-xs font-medium", change === 0 ? "text-muted" : up ? "text-emerald-700" : "text-red-600")}>
+        <p className={cn("mt-1 flex items-center gap-1 text-xs font-medium", change === 0 ? "text-ink-2" : up ? "text-[#0b5a3a]" : "text-[#9b1219]")}>
           {change !== 0 && (up ? <TrendingUp className="size-3.5" /> : <TrendingDown className="size-3.5" />)}
-          {change > 0 && "+"}{change}% <span className="font-normal text-muted">vs previous period</span>
+          {change > 0 && "+"}{change}% <span className="font-normal text-ink-2">vs previous period</span>
         </p>
       ) : hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
     </div>
@@ -64,7 +64,7 @@ export function Table({ children, className }) {
     </div>
   )
 }
-export const Th = ({ children, className }) => <th className={cn("whitespace-nowrap border-b border-line bg-cream/40 px-4 py-3 text-sm font-medium text-muted", className)}>{children}</th>
+export const Th = ({ children, className }) => <th className={cn("whitespace-nowrap border-b-2 border-cocoa bg-honey px-4 py-3 font-display text-sm font-bold text-cocoa", className)}>{children}</th>
 export const Td = ({ children, className, ...p }) => <td className={cn("border-b border-line px-4 py-3 align-middle", className)} {...p}>{children}</td>
 
 export function TableSkeleton({ rows = 6, cols = 5 }) {
@@ -108,7 +108,7 @@ export function ImageUploader({ value, onChange, label = "Image", compact }) {
         onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
         onDragLeave={() => setDrag(false)}
         onDrop={(e) => { e.preventDefault(); setDrag(false); upload(e.dataTransfer.files[0]) }}
-        className={cn("relative overflow-hidden rounded-2xl border-2 border-dashed transition", drag ? "border-gold bg-honey/10" : "border-line", compact ? "size-24" : "aspect-[4/3]")}
+        className={cn("relative overflow-hidden rounded-2xl border-2 border-dashed transition", drag ? "border-cocoa bg-cyan-pale" : "border-line", compact ? "size-24" : "aspect-[4/3]")}
       >
         {value ? (
           <>

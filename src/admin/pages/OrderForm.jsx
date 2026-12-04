@@ -263,7 +263,7 @@ function OrderEditor({ order, settings }) {
             <h2 className="font-semibold">Delivery</h2>
             <div className="grid grid-cols-2 gap-2">
               {[["delivery", "Delivery", Truck], ["pickup", "Pickup in store", Store]].map(([v, label, Icon]) => (
-                <button type="button" key={v} onClick={() => setMethod(v)} className={cn("flex items-center justify-center gap-2 rounded-xl border-2 p-3 text-sm font-semibold transition", method === v ? "border-gold bg-honey/10" : "border-line hover:border-cream-dark")}>
+                <button type="button" key={v} onClick={() => setMethod(v)} className={cn("flex items-center justify-center gap-2 rounded-xl border-2 p-3 text-sm font-semibold transition", method === v ? "border-cocoa bg-cyan-pale" : "border-cocoa/20 hover:border-cocoa")}>
                   <Icon className="size-4" />{label}
                 </button>
               ))}

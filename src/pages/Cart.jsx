@@ -29,7 +29,7 @@ export default function Cart() {
 
   return (
     <div className="container-page py-10">
-      <h1 className="h-display text-4xl">Your cart</h1>
+      <h1 className="h-display text-display-s">Your cart</h1>
       <p className="mt-1 text-muted">{cart.count} item{cart.count === 1 ? "" : "s"}</p>
 
       {cart.hasProblems && (

@@ -5,9 +5,9 @@ const ToastCtx = createContext(null)
 
 const ICONS = { success: CheckCircle2, error: AlertCircle, info: Info }
 const TONES = {
-  success: "border-green-200 bg-green-50 text-green-900",
-  error: "border-red-200 bg-red-50 text-red-900",
-  info: "border-line bg-white text-cocoa",
+  success: "border-cocoa bg-cyan text-cocoa",
+  error: "border-cocoa bg-[#ffd3d6] text-[#5c0b10]",
+  info: "border-cocoa bg-honey text-cocoa",
 }
 
 export function ToastProvider({ children }) {
@@ -41,7 +41,7 @@ export function ToastProvider({ children }) {
         {toasts.map((t) => {
           const Icon = ICONS[t.type]
           return (
-            <div key={t.id} role={t.type === "error" ? "alert" : "status"} className={`pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-xl border px-4 py-3 text-sm shadow-lg animate-fade-in ${TONES[t.type]}`}>
+            <div key={t.id} role={t.type === "error" ? "alert" : "status"} className={`pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-[18px] border-2 px-4 py-3 font-display text-[15px] font-bold shadow-[var(--shadow-lift)] animate-fade-in ${TONES[t.type]}`}>
               <Icon className="mt-0.5 size-4 shrink-0" />
               <p className="flex-1">{t.message}</p>
               {t.action && (

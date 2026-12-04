@@ -95,7 +95,7 @@ export function CardPicker({ cfg, value, onChange }) {
       {list.length > 0 && (
         <div className="grid gap-2" role="radiogroup" aria-label="Saved cards">
           {list.map((c) => (
-            <button key={c._id} type="button" role="radio" aria-checked={value === c._id} onClick={() => onChange(c._id)} className={cn("flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors", value === c._id ? "border-gold bg-honey/10" : "border-line hover:border-cream-dark")}>
+            <button key={c._id} type="button" role="radio" aria-checked={value === c._id} onClick={() => onChange(c._id)} className={cn("flex items-center gap-3 rounded-xl border-2 px-4 py-3 text-left transition-colors", value === c._id ? "border-cocoa bg-cyan-pale" : "border-cocoa/20 hover:border-cocoa")}>
               <CreditCard className="size-5 text-muted" aria-hidden="true" />
               <span className="font-medium tabular-nums">{cardLabel(c)}</span>
               {c.expire && <span className="ml-auto text-sm text-muted tabular-nums">{c.expire}</span>}
