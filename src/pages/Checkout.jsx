@@ -54,7 +54,7 @@ export default function Checkout() {
 }
 
 function CheckoutForm() {
-  const { user } = useAuth()
+  const { user, setUser } = useAuth()
   const cart = useCart()
   const toast = useToast()
   const qc = useQueryClient()
@@ -84,6 +84,10 @@ function CheckoutForm() {
     }
   })
   const [errors, setErrors] = useState({})
+  // signed-in customers: offer to keep a new address (and a first phone number) in the profile
+  const [saveAddress, setSaveAddress] = useState(true)
+  const same = (x, y) => String(x || "").trim().toLowerCase() === String(y || "").trim().toLowerCase()
+  const addressIsNew = Boolean(user) && form.deliveryMethod !== "pickup" && form.address.trim().length >= 3 && !user.addresses?.some((a) => same(a.address, form.address) && same(a.city, form.city))
   const set = (k) => (e) => {
     setForm((f) => ({ ...f, [k]: e?.target ? e.target.value : e }))
     setErrors((er) => ({ ...er, [k]: undefined }))
@@ -114,6 +118,8 @@ function CheckoutForm() {
       cart.clear()
       qc.invalidateQueries({ queryKey: ["orders"] })
       qc.invalidateQueries({ queryKey: ["products"] })
+      // the order may have saved a phone/address to the profile
+      if (user) api("/auth/me").then((d) => setUser(d.user), () => {})
       if (ONLINE_METHODS.includes(order.paymentMethod) && order.paymentStatus !== "paid") {
         // Payme / Click / QR are paid on the next screen; a declined card can be retried there
         navigate(`/pay/${order.orderNumber}`, { replace: true, state: { order, error: paymentError, start: order.paymentMethod !== "card" } })
@@ -169,6 +175,7 @@ function CheckoutForm() {
       paymentMethod: method,
       cardId: method === "card" ? form.cardId : undefined,
       notes: form.notes.trim() || undefined,
+      saveAddress: user && (addressIsNew || !user.phone) ? saveAddress : undefined,
     })
   }
 
@@ -225,6 +232,12 @@ function CheckoutForm() {
                     <datalist id="districts">{DISTRICTS.map((d) => <option key={d} value={d} />)}</datalist>
                   </div>
                 </div>
+                {addressIsNew && (
+                  <label className="flex cursor-pointer items-center gap-2.5 rounded-[12px] bg-cyan-pale px-3.5 py-3 text-[15px]">
+                    <input type="checkbox" className="size-4 accent-[var(--color-magenta)]" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} />
+                    <span><span className="font-display font-bold">Save this address to my profile</span> so next time it’s filled in for you</span>
+                  </label>
+                )}
               </div>
             )}
 

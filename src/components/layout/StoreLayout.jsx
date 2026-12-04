@@ -7,6 +7,8 @@ import { useSettings } from "../../hooks/queries"
 import { cn } from "../../lib/format"
 import CartDrawer from "./CartDrawer"
 import NewsletterForm from "../NewsletterForm"
+import SignupPrompt from "../nudges/SignupPrompt"
+import { ProfileBanner, ProfileDot } from "../nudges/ProfileProgress"
 
 // Header, phone menu and footer follow the 8B bakery template (styles/template.css, MIT):
 // a floating bar with the logo on a yellow tab and pill links that hides on scroll down,
@@ -89,8 +91,9 @@ function UserMenu() {
   const item = "flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2 font-display text-[15px] font-bold hover:bg-cyan"
   return (
     <div ref={ref} className="relative">
-      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="m-link-2">
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="m-link-2 relative">
         <span className="grid size-6 place-items-center rounded-full bg-cocoa text-xs text-white">{user.firstName?.[0]}</span>{user.firstName}
+        <ProfileDot />
       </button>
       {open && (
         <div className="absolute right-0 top-[calc(100%+10px)] w-60 rounded-[18px] border-2 border-cocoa bg-white p-2 shadow-[var(--shadow-lift)] animate-fade-in" onClick={() => setOpen(false)}>
@@ -152,7 +155,7 @@ function Navbar() {
         <button className="m-link-2 max-[899.98px]:!hidden" onClick={() => setSearch((v) => !v)} aria-expanded={search} aria-label="Search"><Search className="size-4" aria-hidden="true" /></button>
         <span className="max-[899.98px]:hidden"><UserMenu /></span>
         <CartButton />
-        <button ref={toggleRef} className="m-link-2 nav__toggle" type="button" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(true)}>Menu</button>
+        <button ref={toggleRef} className="m-link-2 nav__toggle relative" type="button" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(true)}>Menu{user && <ProfileDot />}</button>
       </div>
       {search && (
         <div className="absolute right-0 top-[calc(100%+10px)] w-[min(420px,calc(100vw-28px))] animate-fade-in">
@@ -256,10 +259,12 @@ export default function StoreLayout() {
       {/* the homepage's first panel runs up under the floating bar; every other page starts below it */}
       <main id="main" className={cn("store-main flex-1 pb-10", !home && "pt-[84px]")}>
         {!home && <Announcement className="pb-2 pt-1" />}
+        {!home && <ProfileBanner />}
         <Outlet />
       </main>
       <Footer />
       <CartDrawer />
+      <SignupPrompt />
       <ScrollRestoration />
     </div>
   )

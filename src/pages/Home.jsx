@@ -9,6 +9,7 @@ import { fillText } from "../lib/contentIcons"
 import { useTemplateMotion } from "../lib/templateMotion"
 import Pop from "../components/Pop"
 import { Announcement } from "../components/layout/StoreLayout"
+import { ProfileBanner } from "../components/nudges/ProfileProgress"
 import { Button, ErrorState, Skeleton } from "../components/ui"
 
 // Homepage laid out like the 8B bakery template (styles/template.css, MIT): a cyan opening panel
@@ -299,6 +300,7 @@ export default function Home() {
   return (
     <div ref={root}>
       <Opening hero={hero} items={tray} loading={featured.isLoading} />
+      <div className="pt-3"><ProfileBanner /></div>
       {featured.isError && <ErrorState error={featured.error} onRetry={featured.refetch} />}
       <Oven title={home.featuredTitle || "Fresh from the oven"} note={home.featuredSubtitle} names={ovenNames} />
       <Steps s={s} />

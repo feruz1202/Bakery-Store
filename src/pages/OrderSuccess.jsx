@@ -7,6 +7,7 @@ import { imageUrl } from "../lib/api"
 import { PAYMENT_METHODS, slotDate, slotLabel, som } from "../lib/format"
 import { Button } from "../components/ui"
 import OrderTicket from "../components/OrderTicket"
+import SaveDetailsCard from "../components/nudges/SaveDetailsCard"
 
 export default function OrderSuccess() {
   useDocumentTitle("Order placed")
@@ -42,7 +43,7 @@ export default function OrderSuccess() {
           {user ? <Button to="/account/orders">View my orders</Button> : <Button to={`/track?order=${orderNumber}`}>Track this order</Button>}
           <Button variant="outline" to="/shop">Continue shopping</Button>
         </div>
-        {!user && (
+        {order ? <SaveDetailsCard order={order} /> : !user && (
           <p className="mt-6 text-sm text-muted">
             <Link to="/register" className="link">Create an account</Link> to see your order history and check out faster next time.
           </p>
