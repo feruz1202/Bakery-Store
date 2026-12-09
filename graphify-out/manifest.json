@@ -1,0 +1,974 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1795953280.6124449,
+    "seen": 1796477130.360113,
+    "ast_hash": "4e0c561aae4af13df1870f7b1a37c7d5",
+    "semantic_hash": "4e0c561aae4af13df1870f7b1a37c7d5"
+  },
+  "eslint.config.js": {
+    "mtime": 1795951275.2873914,
+    "seen": 1796477130.3601213,
+    "ast_hash": "90e22c55dd3c57ded5a3fd6bdea2fdaa",
+    "semantic_hash": "90e22c55dd3c57ded5a3fd6bdea2fdaa"
+  },
+  "hairline/rack.js": {
+    "mtime": 1796271508.02179,
+    "seen": 1796477130.360125,
+    "ast_hash": "7e6739b69941f60ec215dcc075e2aa64",
+    "semantic_hash": "7e6739b69941f60ec215dcc075e2aa64"
+  },
+  "package.json": {
+    "mtime": 1796274254.4448647,
+    "seen": 1796477130.360127,
+    "ast_hash": "259b873480a90857b427c4ae15d2b654",
+    "semantic_hash": "259b873480a90857b427c4ae15d2b654"
+  },
+  "public/hairline/kernel.js": {
+    "mtime": 1796271644.1004496,
+    "seen": 1796477130.3601284,
+    "ast_hash": "534c7fdd7a9be70dd4249e1406c148c8",
+    "semantic_hash": "534c7fdd7a9be70dd4249e1406c148c8"
+  },
+  "public/hairline/rack.js": {
+    "mtime": 1796271644.1020787,
+    "seen": 1796477130.36013,
+    "ast_hash": "7e6739b69941f60ec215dcc075e2aa64",
+    "semantic_hash": "7e6739b69941f60ec215dcc075e2aa64"
+  },
+  "src/admin/AdminLayout.jsx": {
+    "mtime": 1796356451.4490838,
+    "seen": 1796477130.3601313,
+    "ast_hash": "766a26a77b06b8d3d4f4c38b36477c71",
+    "semantic_hash": "766a26a77b06b8d3d4f4c38b36477c71"
+  },
+  "src/admin/components/shared.jsx": {
+    "mtime": 1796356564.4416232,
+    "seen": 1796477130.3601327,
+    "ast_hash": "51f98379774cc93c2107838711505ecf",
+    "semantic_hash": "51f98379774cc93c2107838711505ecf"
+  },
+  "src/admin/pages/AdminLogin.jsx": {
+    "mtime": 1795951238.048386,
+    "seen": 1796477130.360134,
+    "ast_hash": "6de5c357fdf687eebf7dd86593aec563",
+    "semantic_hash": "6de5c357fdf687eebf7dd86593aec563"
+  },
+  "src/admin/pages/Categories.jsx": {
+    "mtime": 1795951175.3588598,
+    "seen": 1796477130.360135,
+    "ast_hash": "cfcca2c0f09a71b8b222181fe3969ce0",
+    "semantic_hash": "cfcca2c0f09a71b8b222181fe3969ce0"
+  },
+  "src/admin/pages/Content.jsx": {
+    "mtime": 1796272461.8267374,
+    "seen": 1796477130.3601365,
+    "ast_hash": "d5a0c6de0a8b4a66c79e165134633273",
+    "semantic_hash": "d5a0c6de0a8b4a66c79e165134633273"
+  },
+  "src/admin/pages/Coupons.jsx": {
+    "mtime": 1795951175.5178607,
+    "seen": 1796477130.360138,
+    "ast_hash": "5598596f1902cd4c468e45ddf70b463b",
+    "semantic_hash": "5598596f1902cd4c468e45ddf70b463b"
+  },
+  "src/admin/pages/CustomerDetail.jsx": {
+    "mtime": 1795954524.680475,
+    "seen": 1796477130.3601394,
+    "ast_hash": "5842f3a265730505e7cf59021080a4f1",
+    "semantic_hash": "5842f3a265730505e7cf59021080a4f1"
+  },
+  "src/admin/pages/Customers.jsx": {
+    "mtime": 1795951175.6778617,
+    "seen": 1796477130.3601406,
+    "ast_hash": "f6aa3b95979a48d183055ea12743c32d",
+    "semantic_hash": "f6aa3b95979a48d183055ea12743c32d"
+  },
+  "src/admin/pages/Dashboard.jsx": {
+    "mtime": 1796356469.9849973,
+    "seen": 1796477130.3601418,
+    "ast_hash": "964bc7d49edddbe2e05c1a3889219bb1",
+    "semantic_hash": "964bc7d49edddbe2e05c1a3889219bb1"
+  },
+  "src/admin/pages/Messages.jsx": {
+    "mtime": 1796271876.2621958,
+    "seen": 1796477130.360143,
+    "ast_hash": "733e06147af195cfd66f30afe3496042",
+    "semantic_hash": "733e06147af195cfd66f30afe3496042"
+  },
+  "src/admin/pages/OrderDetail.jsx": {
+    "mtime": 1796274385.5206916,
+    "seen": 1796477130.3601441,
+    "ast_hash": "b3d58e7f4ac26296d5c9f0f1fdc873c2",
+    "semantic_hash": "b3d58e7f4ac26296d5c9f0f1fdc873c2"
+  },
+  "src/admin/pages/OrderForm.jsx": {
+    "mtime": 1796356564.4393084,
+    "seen": 1796477130.360145,
+    "ast_hash": "055f32690b36f9c0b1974ce7169dbd16",
+    "semantic_hash": "055f32690b36f9c0b1974ce7169dbd16"
+  },
+  "src/admin/pages/Orders.jsx": {
+    "mtime": 1796271876.2650626,
+    "seen": 1796477130.3601465,
+    "ast_hash": "d35fb88c25e6122a9d0e5f42f2ca6752",
+    "semantic_hash": "d35fb88c25e6122a9d0e5f42f2ca6752"
+  },
+  "src/admin/pages/ProductForm.jsx": {
+    "mtime": 1795951275.2482483,
+    "seen": 1796477130.3601475,
+    "ast_hash": "7d73ec39161a6dcd29dc733bce84a96c",
+    "semantic_hash": "7d73ec39161a6dcd29dc733bce84a96c"
+  },
+  "src/admin/pages/Products.jsx": {
+    "mtime": 1795954594.7946963,
+    "seen": 1796477130.3601487,
+    "ast_hash": "e72be1f336f95a86035cdb62e3f736f5",
+    "semantic_hash": "e72be1f336f95a86035cdb62e3f736f5"
+  },
+  "src/admin/pages/Reports.jsx": {
+    "mtime": 1796272461.826015,
+    "seen": 1796477130.36015,
+    "ast_hash": "f060bbf59dda50ce74f9f655eb16dbf5",
+    "semantic_hash": "f060bbf59dda50ce74f9f655eb16dbf5"
+  },
+  "src/admin/pages/Reviews.jsx": {
+    "mtime": 1795951175.9758635,
+    "seen": 1796477130.3601513,
+    "ast_hash": "2eb1ab4c533d57bc5d34d23c970eab60",
+    "semantic_hash": "2eb1ab4c533d57bc5d34d23c970eab60"
+  },
+  "src/admin/pages/Settings.jsx": {
+    "mtime": 1795951275.2445493,
+    "seen": 1796477130.3601525,
+    "ast_hash": "266ac05e51bdc7493fd97cf117a4e2d5",
+    "semantic_hash": "266ac05e51bdc7493fd97cf117a4e2d5"
+  },
+  "src/admin/pages/Staff.jsx": {
+    "mtime": 1795954509.4133615,
+    "seen": 1796477130.3601537,
+    "ast_hash": "fbf7ea8f9b0dc448bc6e67c7192bb7f4",
+    "semantic_hash": "fbf7ea8f9b0dc448bc6e67c7192bb7f4"
+  },
+  "src/components/Guards.jsx": {
+    "mtime": 1795950392.4007561,
+    "seen": 1796477130.3601549,
+    "ast_hash": "865a8d560a80b977998f7a0f592771b9",
+    "semantic_hash": "865a8d560a80b977998f7a0f592771b9"
+  },
+  "src/components/HairlineRack.jsx": {
+    "mtime": 1796271644.1090012,
+    "seen": 1796477130.360156,
+    "ast_hash": "a82cc79d3c4895827c21b6dc2965059e",
+    "semantic_hash": "a82cc79d3c4895827c21b6dc2965059e"
+  },
+  "src/components/HowItsMade.jsx": {
+    "mtime": 1796271685.4204988,
+    "seen": 1796477130.3601573,
+    "ast_hash": "2b523179b7cc24f4f8f96c2d29fcbacf",
+    "semantic_hash": "2b523179b7cc24f4f8f96c2d29fcbacf"
+  },
+  "src/components/NewsletterForm.jsx": {
+    "mtime": 1796356010.8515725,
+    "seen": 1796477130.3601584,
+    "ast_hash": "44bad862ba1a600c1f20627907b5b802",
+    "semantic_hash": "44bad862ba1a600c1f20627907b5b802"
+  },
+  "src/components/OrderSummary.jsx": {
+    "mtime": 1796271876.2637994,
+    "seen": 1796477130.36016,
+    "ast_hash": "22999bbb223e40b9159a6679ef4a95e7",
+    "semantic_hash": "22999bbb223e40b9159a6679ef4a95e7"
+  },
+  "src/components/OrderTicket.jsx": {
+    "mtime": 1796271633.3599372,
+    "seen": 1796477130.360161,
+    "ast_hash": "dee4a0d570dc60abb5aa5847e05f8c3c",
+    "semantic_hash": "dee4a0d570dc60abb5aa5847e05f8c3c"
+  },
+  "src/components/OrderTimeline.jsx": {
+    "mtime": 1795950674.158029,
+    "seen": 1796477130.360162,
+    "ast_hash": "eaef640473f4c9b86190443fbb5b4e73",
+    "semantic_hash": "eaef640473f4c9b86190443fbb5b4e73"
+  },
+  "src/components/Pop.jsx": {
+    "mtime": 1796356183.9054208,
+    "seen": 1796477130.3601632,
+    "ast_hash": "22078cd0347e6eeb034e5577d32285e2",
+    "semantic_hash": "22078cd0347e6eeb034e5577d32285e2"
+  },
+  "src/components/ProductCard.jsx": {
+    "mtime": 1796356165.3641932,
+    "seen": 1796477130.3601646,
+    "ast_hash": "761b256d00e1440e5bbc7559a6cf06d2",
+    "semantic_hash": "761b256d00e1440e5bbc7559a6cf06d2"
+  },
+  "src/components/layout/CartDrawer.jsx": {
+    "mtime": 1796271876.2640207,
+    "seen": 1796477130.3601656,
+    "ast_hash": "4dccfdb773c228dbe7d6f81276fa5571",
+    "semantic_hash": "4dccfdb773c228dbe7d6f81276fa5571"
+  },
+  "src/components/layout/StoreLayout.jsx": {
+    "mtime": 1796360100.9478476,
+    "seen": 1796477130.360167,
+    "ast_hash": "a8308fa79e97abea649291b22d33054f",
+    "semantic_hash": "a8308fa79e97abea649291b22d33054f"
+  },
+  "src/components/nudges/ProfileProgress.jsx": {
+    "mtime": 1796360087.336956,
+    "seen": 1796477130.360168,
+    "ast_hash": "a6716028e3a81c8cd3a2a33c5e8d5df6",
+    "semantic_hash": "a6716028e3a81c8cd3a2a33c5e8d5df6"
+  },
+  "src/components/nudges/SaveDetailsCard.jsx": {
+    "mtime": 1796360122.9564345,
+    "seen": 1796477130.3601692,
+    "ast_hash": "4a91670bfd965fd9cc605b766de14661",
+    "semantic_hash": "4a91670bfd965fd9cc605b766de14661"
+  },
+  "src/components/nudges/SignupPrompt.jsx": {
+    "mtime": 1796360189.5808437,
+    "seen": 1796477130.3601701,
+    "ast_hash": "40d7803c776f18cbef2e904d80eca941",
+    "semantic_hash": "40d7803c776f18cbef2e904d80eca941"
+  },
+  "src/components/payments/CardPicker.jsx": {
+    "mtime": 1796356564.4491115,
+    "seen": 1796477130.3601716,
+    "ast_hash": "cd0515e9ed0bff0d291476d1fb17ec01",
+    "semantic_hash": "cd0515e9ed0bff0d291476d1fb17ec01"
+  },
+  "src/components/ui/index.jsx": {
+    "mtime": 1796355953.621323,
+    "seen": 1796477130.3601727,
+    "ast_hash": "f9578b1a69ea07fac7397172a393a257",
+    "semantic_hash": "f9578b1a69ea07fac7397172a393a257"
+  },
+  "src/context/AuthContext.jsx": {
+    "mtime": 1795950265.1363122,
+    "seen": 1796477130.3601742,
+    "ast_hash": "f90bd0958ed00d9619628a1c7b56cf76",
+    "semantic_hash": "f90bd0958ed00d9619628a1c7b56cf76"
+  },
+  "src/context/CartContext.jsx": {
+    "mtime": 1795950265.2793126,
+    "seen": 1796477130.3601751,
+    "ast_hash": "87ca863e88bf6f37a1e06772407b7c98",
+    "semantic_hash": "87ca863e88bf6f37a1e06772407b7c98"
+  },
+  "src/context/ToastContext.jsx": {
+    "mtime": 1796356564.466901,
+    "seen": 1796477130.3601768,
+    "ast_hash": "a4f572ac22d52917bb0a6d2e6e1a3628",
+    "semantic_hash": "a4f572ac22d52917bb0a6d2e6e1a3628"
+  },
+  "src/hooks/queries.js": {
+    "mtime": 1795951041.409058,
+    "seen": 1796477130.3601782,
+    "ast_hash": "5d541a0ab2615e7ccef47df1f108a1c8",
+    "semantic_hash": "5d541a0ab2615e7ccef47df1f108a1c8"
+  },
+  "src/hooks/useQuote.js": {
+    "mtime": 1795950574.8855436,
+    "seen": 1796477130.3601792,
+    "ast_hash": "ff5e9463d60a56b388ce2598b7badfcc",
+    "semantic_hash": "ff5e9463d60a56b388ce2598b7badfcc"
+  },
+  "src/hooks/useSelection.js": {
+    "mtime": 1795954594.794435,
+    "seen": 1796477130.3601804,
+    "ast_hash": "33401101c9bdf0436c2f579d2fd97cdc",
+    "semantic_hash": "33401101c9bdf0436c2f579d2fd97cdc"
+  },
+  "src/index.css": {
+    "mtime": 1796355916.0274215,
+    "seen": 1796477130.3601818,
+    "ast_hash": "670b30618615cf7229e547c4f0d257bb",
+    "semantic_hash": "670b30618615cf7229e547c4f0d257bb"
+  },
+  "src/lib/api.js": {
+    "mtime": 1795952773.6719503,
+    "seen": 1796477130.360183,
+    "ast_hash": "9eb88bbccf8cec17c92d9303e1405951",
+    "semantic_hash": "9eb88bbccf8cec17c92d9303e1405951"
+  },
+  "src/lib/contentIcons.js": {
+    "mtime": 1795954427.6324422,
+    "seen": 1796477130.360184,
+    "ast_hash": "ba71d5f3af1641db0a1a4a01bd814d2a",
+    "semantic_hash": "ba71d5f3af1641db0a1a4a01bd814d2a"
+  },
+  "src/lib/format.js": {
+    "mtime": 1796274263.586765,
+    "seen": 1796477130.3601851,
+    "ast_hash": "8429677facc0f15b99407609b330d9bf",
+    "semantic_hash": "8429677facc0f15b99407609b330d9bf"
+  },
+  "src/lib/orderFlow.js": {
+    "mtime": 1795951238.0292425,
+    "seen": 1796477130.3601863,
+    "ast_hash": "548dfb67b478346275d1b5245587d717",
+    "semantic_hash": "548dfb67b478346275d1b5245587d717"
+  },
+  "src/lib/payments.js": {
+    "mtime": 1796274395.809688,
+    "seen": 1796477130.3601875,
+    "ast_hash": "bf530bdb85263dc6c24a3691c160d7b6",
+    "semantic_hash": "bf530bdb85263dc6c24a3691c160d7b6"
+  },
+  "src/lib/profileNudges.js": {
+    "mtime": 1796360087.334956,
+    "seen": 1796477130.3601887,
+    "ast_hash": "fdaea4d697cec75995d5a726b1b3d5d0",
+    "semantic_hash": "fdaea4d697cec75995d5a726b1b3d5d0"
+  },
+  "src/lib/templateMotion.js": {
+    "mtime": 1796356183.9055312,
+    "seen": 1796477130.36019,
+    "ast_hash": "e1ebf7726b35bb03c843c47d18f48829",
+    "semantic_hash": "e1ebf7726b35bb03c843c47d18f48829"
+  },
+  "src/lib/tokens.js": {
+    "mtime": 1796272009.470611,
+    "seen": 1796477130.3601913,
+    "ast_hash": "ed19f8d3fd8e17de96d5d24c304f0033",
+    "semantic_hash": "ed19f8d3fd8e17de96d5d24c304f0033"
+  },
+  "src/main.jsx": {
+    "mtime": 1795950411.4888308,
+    "seen": 1796477130.3601923,
+    "ast_hash": "5e587dee9d8e831176a4074e6f65e77d",
+    "semantic_hash": "5e587dee9d8e831176a4074e6f65e77d"
+  },
+  "src/pages/About.jsx": {
+    "mtime": 1796271953.7055705,
+    "seen": 1796477130.3601935,
+    "ast_hash": "540834d15bfa9c662876d00815c08f3e",
+    "semantic_hash": "540834d15bfa9c662876d00815c08f3e"
+  },
+  "src/pages/AuthPages.jsx": {
+    "mtime": 1796356205.5199256,
+    "seen": 1796477130.360195,
+    "ast_hash": "53ba883c467fb95daade77ae790ad798",
+    "semantic_hash": "53ba883c467fb95daade77ae790ad798"
+  },
+  "src/pages/Cart.jsx": {
+    "mtime": 1796356576.4881396,
+    "seen": 1796477130.3601959,
+    "ast_hash": "273af44a993e445acd6418d73b20323f",
+    "semantic_hash": "273af44a993e445acd6418d73b20323f"
+  },
+  "src/pages/Checkout.jsx": {
+    "mtime": 1796360136.910762,
+    "seen": 1796477130.360197,
+    "ast_hash": "1529be1cee14ac335cf5175dffb0e689",
+    "semantic_hash": "1529be1cee14ac335cf5175dffb0e689"
+  },
+  "src/pages/Contact.jsx": {
+    "mtime": 1796271917.7289252,
+    "seen": 1796477130.3601983,
+    "ast_hash": "af4cba887574086778bb7ce95a051cfc",
+    "semantic_hash": "af4cba887574086778bb7ce95a051cfc"
+  },
+  "src/pages/DemoCheckout.jsx": {
+    "mtime": 1796274374.0221372,
+    "seen": 1796477130.3601995,
+    "ast_hash": "9896f6f99a0f9ee018a3b5894829cc11",
+    "semantic_hash": "9896f6f99a0f9ee018a3b5894829cc11"
+  },
+  "src/pages/Faq.jsx": {
+    "mtime": 1796271917.7291355,
+    "seen": 1796477130.3602006,
+    "ast_hash": "c46f99dc3cfac9bec32af590814b3ebf",
+    "semantic_hash": "c46f99dc3cfac9bec32af590814b3ebf"
+  },
+  "src/pages/ForgotPassword.jsx": {
+    "mtime": 1795950712.571226,
+    "seen": 1796477130.3602018,
+    "ast_hash": "77fbf8f40877f40517a7310466061f27",
+    "semantic_hash": "77fbf8f40877f40517a7310466061f27"
+  },
+  "src/pages/Home.jsx": {
+    "mtime": 1796360100.9479878,
+    "seen": 1796477130.360203,
+    "ast_hash": "fa0078ad5f0e5cff1e4bb238c8385d6c",
+    "semantic_hash": "fa0078ad5f0e5cff1e4bb238c8385d6c"
+  },
+  "src/pages/Legal.jsx": {
+    "mtime": 1796356576.4879272,
+    "seen": 1796477130.3602042,
+    "ast_hash": "032718ef12a590b7893ae45706aa1fa3",
+    "semantic_hash": "032718ef12a590b7893ae45706aa1fa3"
+  },
+  "src/pages/Login.jsx": {
+    "mtime": 1795950712.571226,
+    "seen": 1796477130.3602057,
+    "ast_hash": "8055102d0f16eb123283250bcfc9d8fd",
+    "semantic_hash": "8055102d0f16eb123283250bcfc9d8fd"
+  },
+  "src/pages/NotFound.jsx": {
+    "mtime": 1795950833.8098736,
+    "seen": 1796477130.3602068,
+    "ast_hash": "11d4688c01f264f9ee901ecc528a3ebc",
+    "semantic_hash": "11d4688c01f264f9ee901ecc528a3ebc"
+  },
+  "src/pages/OrderSuccess.jsx": {
+    "mtime": 1796360122.95634,
+    "seen": 1796477130.3602078,
+    "ast_hash": "73521347eb5954f2390ef4bf8f5a590d",
+    "semantic_hash": "73521347eb5954f2390ef4bf8f5a590d"
+  },
+  "src/pages/Pay.jsx": {
+    "mtime": 1796356564.44402,
+    "seen": 1796477130.3602092,
+    "ast_hash": "61196900d39c509da953f3c20ccff54c",
+    "semantic_hash": "61196900d39c509da953f3c20ccff54c"
+  },
+  "src/pages/ProductDetail.jsx": {
+    "mtime": 1796274866.2753534,
+    "seen": 1796477130.3602102,
+    "ast_hash": "99fa16f5a59b51c62bf1bf0404c4477d",
+    "semantic_hash": "99fa16f5a59b51c62bf1bf0404c4477d"
+  },
+  "src/pages/Register.jsx": {
+    "mtime": 1795950712.571226,
+    "seen": 1796477130.3602114,
+    "ast_hash": "c470fa0c793dc7ec534a61df7c1f254c",
+    "semantic_hash": "c470fa0c793dc7ec534a61df7c1f254c"
+  },
+  "src/pages/ResetPassword.jsx": {
+    "mtime": 1795950712.571226,
+    "seen": 1796477130.3602128,
+    "ast_hash": "004b245f4f0c7a76f8a7af5509042b67",
+    "semantic_hash": "004b245f4f0c7a76f8a7af5509042b67"
+  },
+  "src/pages/Shop.jsx": {
+    "mtime": 1796274876.2721412,
+    "seen": 1796477130.360214,
+    "ast_hash": "a69d894a14add453a74e4997baf89cad",
+    "semantic_hash": "a69d894a14add453a74e4997baf89cad"
+  },
+  "src/pages/Track.jsx": {
+    "mtime": 1795950674.4700308,
+    "seen": 1796477130.360215,
+    "ast_hash": "16289ddbf4d739eaaa77914b2762a383",
+    "semantic_hash": "16289ddbf4d739eaaa77914b2762a383"
+  },
+  "src/pages/account/AccountLayout.jsx": {
+    "mtime": 1796360100.9480758,
+    "seen": 1796477130.3602164,
+    "ast_hash": "9c1d197e3fb9edd4fb4287bb1e8156b9",
+    "semantic_hash": "9c1d197e3fb9edd4fb4287bb1e8156b9"
+  },
+  "src/pages/account/Addresses.jsx": {
+    "mtime": 1796271876.2651696,
+    "seen": 1796477130.3602176,
+    "ast_hash": "e37c2b3819e2c86fabde35e54bf6a4a2",
+    "semantic_hash": "e37c2b3819e2c86fabde35e54bf6a4a2"
+  },
+  "src/pages/account/Cards.jsx": {
+    "mtime": 1796274374.022956,
+    "seen": 1796477130.3602188,
+    "ast_hash": "cf7015e8880505a9a016fc6caa40aae7",
+    "semantic_hash": "cf7015e8880505a9a016fc6caa40aae7"
+  },
+  "src/pages/account/OrderDetail.jsx": {
+    "mtime": 1796274380.8661633,
+    "seen": 1796477130.3602204,
+    "ast_hash": "e413b0dc7aee982967b2160395d125a8",
+    "semantic_hash": "e413b0dc7aee982967b2160395d125a8"
+  },
+  "src/pages/account/Orders.jsx": {
+    "mtime": 1795950788.715078,
+    "seen": 1796477130.3602216,
+    "ast_hash": "7feca5e79eb295f29c5be4381fad508f",
+    "semantic_hash": "7feca5e79eb295f29c5be4381fad508f"
+  },
+  "src/pages/account/Profile.jsx": {
+    "mtime": 1795950778.2225718,
+    "seen": 1796477130.360223,
+    "ast_hash": "989de84fa30aad681e0c1af14eb55b53",
+    "semantic_hash": "989de84fa30aad681e0c1af14eb55b53"
+  },
+  "src/pages/account/Wishlist.jsx": {
+    "mtime": 1796274866.2755458,
+    "seen": 1796477130.360224,
+    "ast_hash": "2b44c308fcb7f9273bd9949405f5e40d",
+    "semantic_hash": "2b44c308fcb7f9273bd9949405f5e40d"
+  },
+  "src/router.jsx": {
+    "mtime": 1796274374.0299547,
+    "seen": 1796477130.3602252,
+    "ast_hash": "8b8ba5ac3ef47ea8d38297e6bbe8adea",
+    "semantic_hash": "8b8ba5ac3ef47ea8d38297e6bbe8adea"
+  },
+  "src/styles/base.css": {
+    "mtime": 1796271570.8073437,
+    "seen": 1796477130.3602264,
+    "ast_hash": "752e94e5406014a096838f683574cfbe",
+    "semantic_hash": "752e94e5406014a096838f683574cfbe"
+  },
+  "src/styles/template.css": {
+    "mtime": 1796356476.3186297,
+    "seen": 1796477130.3602276,
+    "ast_hash": "97c8b305e8a11a9cc5104e6b38682ba3",
+    "semantic_hash": "97c8b305e8a11a9cc5104e6b38682ba3"
+  },
+  "src/styles/tokens.css": {
+    "mtime": 1796355875.663713,
+    "seen": 1796477130.3602297,
+    "ast_hash": "796348d8f9667e8c8a35b62cf1f9803e",
+    "semantic_hash": "796348d8f9667e8c8a35b62cf1f9803e"
+  },
+  "vercel.json": {
+    "mtime": 1795950205.7001383,
+    "seen": 1796477130.360231,
+    "ast_hash": "2948a19d645504f495d89045eaf0ab2a",
+    "semantic_hash": "2948a19d645504f495d89045eaf0ab2a"
+  },
+  "vite.config.js": {
+    "mtime": 1795953302.6320243,
+    "seen": 1796477130.360232,
+    "ast_hash": "a1fcf438994d8339ca8dff5d7084853e",
+    "semantic_hash": "a1fcf438994d8339ca8dff5d7084853e"
+  },
+  "bakery-backend/.github/workflows/ci.yml": {
+    "mtime": 1795953280.6134028,
+    "seen": 1796477130.3602335,
+    "ast_hash": "37bee69d1bec1184b7f7a86f985c3370",
+    "semantic_hash": "37bee69d1bec1184b7f7a86f985c3370"
+  },
+  "bakery-backend/package.json": {
+    "mtime": 1796275255.3806653,
+    "seen": 1796477130.3602345,
+    "ast_hash": "a546cf30bc64cbfd71a5de266bf2bb43",
+    "semantic_hash": "a546cf30bc64cbfd71a5de266bf2bb43"
+  },
+  "bakery-backend/scripts/createAdmin.js": {
+    "mtime": 1795950027.3728156,
+    "seen": 1796477130.3602357,
+    "ast_hash": "f2f9b2ed9b66c0680e658e53faac3cda",
+    "semantic_hash": "f2f9b2ed9b66c0680e658e53faac3cda"
+  },
+  "bakery-backend/scripts/demo.js": {
+    "mtime": 1796274118.4209132,
+    "seen": 1796477130.3602371,
+    "ast_hash": "90d135f716633560416ad0bb2c58ceb9",
+    "semantic_hash": "90d135f716633560416ad0bb2c58ceb9"
+  },
+  "bakery-backend/scripts/seed.js": {
+    "mtime": 1795951317.603065,
+    "seen": 1796477130.360238,
+    "ast_hash": "42991620bbb353a2094f28bca82e5ed7",
+    "semantic_hash": "42991620bbb353a2094f28bca82e5ed7"
+  },
+  "bakery-backend/scripts/seedData.js": {
+    "mtime": 1795951317.6029866,
+    "seen": 1796477130.3602393,
+    "ast_hash": "f3771198212a253549a9d3575f3e65ee",
+    "semantic_hash": "f3771198212a253549a9d3575f3e65ee"
+  },
+  "bakery-backend/scripts/testEmail.js": {
+    "mtime": 1796275255.3798678,
+    "seen": 1796477130.3602407,
+    "ast_hash": "58ca33746094b57db7c5f40632af2e47",
+    "semantic_hash": "58ca33746094b57db7c5f40632af2e47"
+  },
+  "bakery-backend/server.js": {
+    "mtime": 1796275255.375131,
+    "seen": 1796477130.3602417,
+    "ast_hash": "45656d9024812e1e50d78831dfc5a926",
+    "semantic_hash": "45656d9024812e1e50d78831dfc5a926"
+  },
+  "bakery-backend/src/app.js": {
+    "mtime": 1796274141.9315898,
+    "seen": 1796477130.3602428,
+    "ast_hash": "57477c471b3f864c5e8bfffea4197ea4",
+    "semantic_hash": "57477c471b3f864c5e8bfffea4197ea4"
+  },
+  "bakery-backend/src/bootstrap.js": {
+    "mtime": 1796280740.9967806,
+    "seen": 1796477130.3602443,
+    "ast_hash": "f736590b2d4a3af90a520adda5519e2a",
+    "semantic_hash": "f736590b2d4a3af90a520adda5519e2a"
+  },
+  "bakery-backend/src/config/db.js": {
+    "mtime": 1796280661.4769735,
+    "seen": 1796477130.3602452,
+    "ast_hash": "d103ecfd25c82924750da5139c61904b",
+    "semantic_hash": "d103ecfd25c82924750da5139c61904b"
+  },
+  "bakery-backend/src/config/env.js": {
+    "mtime": 1796280661.4353573,
+    "seen": 1796477130.3602464,
+    "ast_hash": "9b935455b401da4f215e61f70b466fdb",
+    "semantic_hash": "9b935455b401da4f215e61f70b466fdb"
+  },
+  "bakery-backend/src/middleware/auth.js": {
+    "mtime": 1795949716.830034,
+    "seen": 1796477130.3602479,
+    "ast_hash": "a4a8111ce83c10315761a2265a37e4a1",
+    "semantic_hash": "a4a8111ce83c10315761a2265a37e4a1"
+  },
+  "bakery-backend/src/middleware/error.js": {
+    "mtime": 1795949717.270038,
+    "seen": 1796477130.360249,
+    "ast_hash": "9460fa41dd411b7096414b7aff8e43ac",
+    "semantic_hash": "9460fa41dd411b7096414b7aff8e43ac"
+  },
+  "bakery-backend/src/middleware/rateLimits.js": {
+    "mtime": 1795952780.4960072,
+    "seen": 1796477130.3602505,
+    "ast_hash": "9565d008da2146d0d86c9061a2631905",
+    "semantic_hash": "9565d008da2146d0d86c9061a2631905"
+  },
+  "bakery-backend/src/middleware/sanitize.js": {
+    "mtime": 1795949717.1290367,
+    "seen": 1796477130.3602514,
+    "ast_hash": "9eeb2e0fe8d34618576bba15747321d3",
+    "semantic_hash": "9eeb2e0fe8d34618576bba15747321d3"
+  },
+  "bakery-backend/src/middleware/upload.js": {
+    "mtime": 1795949717.5630405,
+    "seen": 1796477130.3602526,
+    "ast_hash": "1e98e73117bc9c9286f5882e63cc2b9f",
+    "semantic_hash": "1e98e73117bc9c9286f5882e63cc2b9f"
+  },
+  "bakery-backend/src/middleware/validate.js": {
+    "mtime": 1795949716.9870353,
+    "seen": 1796477130.3602538,
+    "ast_hash": "1adfceb0ea1a87f14ed91ce3a0cb51e6",
+    "semantic_hash": "1adfceb0ea1a87f14ed91ce3a0cb51e6"
+  },
+  "bakery-backend/src/models/category.js": {
+    "mtime": 1795949684.9927564,
+    "seen": 1796477130.360255,
+    "ast_hash": "cbc4a07fe6d30bbee5f619f0f4947d71",
+    "semantic_hash": "cbc4a07fe6d30bbee5f619f0f4947d71"
+  },
+  "bakery-backend/src/models/coupon.js": {
+    "mtime": 1795949685.292759,
+    "seen": 1796477130.360256,
+    "ast_hash": "bacdbec80b9d61b0608ec6c1d321c122",
+    "semantic_hash": "bacdbec80b9d61b0608ec6c1d321c122"
+  },
+  "bakery-backend/src/models/misc.js": {
+    "mtime": 1795953806.7614706,
+    "seen": 1796477130.3602574,
+    "ast_hash": "1b011e97588547a49df908129bbaeaa9",
+    "semantic_hash": "1b011e97588547a49df908129bbaeaa9"
+  },
+  "bakery-backend/src/models/order.js": {
+    "mtime": 1796273956.5373192,
+    "seen": 1796477130.3602586,
+    "ast_hash": "faa1c13337a817352ef28665cddb22ca",
+    "semantic_hash": "faa1c13337a817352ef28665cddb22ca"
+  },
+  "bakery-backend/src/models/paymentCard.js": {
+    "mtime": 1796273956.5412521,
+    "seen": 1796477130.3602598,
+    "ast_hash": "da63d18d2c7b861f42626d6f5112a66e",
+    "semantic_hash": "da63d18d2c7b861f42626d6f5112a66e"
+  },
+  "bakery-backend/src/models/product.js": {
+    "mtime": 1795949691.8418162,
+    "seen": 1796477130.360261,
+    "ast_hash": "c412c244ae09442572eae98a60da4f63",
+    "semantic_hash": "c412c244ae09442572eae98a60da4f63"
+  },
+  "bakery-backend/src/models/review.js": {
+    "mtime": 1795949685.43176,
+    "seen": 1796477130.360262,
+    "ast_hash": "dd22608e0f84a75920f586192de9e398",
+    "semantic_hash": "dd22608e0f84a75920f586192de9e398"
+  },
+  "bakery-backend/src/models/user.js": {
+    "mtime": 1795949684.7017539,
+    "seen": 1796477130.360263,
+    "ast_hash": "9412d820b7d8561a490119f3a0bf4aed",
+    "semantic_hash": "9412d820b7d8561a490119f3a0bf4aed"
+  },
+  "bakery-backend/src/routes/admin.js": {
+    "mtime": 1795954121.2293372,
+    "seen": 1796477130.3602643,
+    "ast_hash": "ad800754377fb9b5a25e25b2e5d0d204",
+    "semantic_hash": "ad800754377fb9b5a25e25b2e5d0d204"
+  },
+  "bakery-backend/src/routes/auth.js": {
+    "mtime": 1796359997.6579878,
+    "seen": 1796477130.3602653,
+    "ast_hash": "1e177139f44808dcef4db89fd8928895",
+    "semantic_hash": "1e177139f44808dcef4db89fd8928895"
+  },
+  "bakery-backend/src/routes/catalog.js": {
+    "mtime": 1796274141.9317255,
+    "seen": 1796477130.3602664,
+    "ast_hash": "eaeeedb949bee551c71266d4f8ab311d",
+    "semantic_hash": "eaeeedb949bee551c71266d4f8ab311d"
+  },
+  "bakery-backend/src/routes/orders.js": {
+    "mtime": 1796359997.6580746,
+    "seen": 1796477130.3602679,
+    "ast_hash": "c724e8da425fc549aad5edae5848e8bd",
+    "semantic_hash": "c724e8da425fc549aad5edae5848e8bd"
+  },
+  "bakery-backend/src/routes/payments.js": {
+    "mtime": 1796274141.9196334,
+    "seen": 1796477130.360269,
+    "ast_hash": "99f8e695d19f5b979c590f363797c23d",
+    "semantic_hash": "99f8e695d19f5b979c590f363797c23d"
+  },
+  "bakery-backend/src/routes/public.js": {
+    "mtime": 1795949891.8035378,
+    "seen": 1796477130.3602703,
+    "ast_hash": "27ee279590de6c7cffdc94eca0e9f421",
+    "semantic_hash": "27ee279590de6c7cffdc94eca0e9f421"
+  },
+  "bakery-backend/src/services/content.js": {
+    "mtime": 1796271672.7021115,
+    "seen": 1796477130.3602715,
+    "ast_hash": "b266c02653aca5a2c7d899470679b171",
+    "semantic_hash": "b266c02653aca5a2c7d899470679b171"
+  },
+  "bakery-backend/src/services/coupons.js": {
+    "mtime": 1795949766.3604634,
+    "seen": 1796477130.3602726,
+    "ast_hash": "dae5c722123e54ebaf1895f33238f6d2",
+    "semantic_hash": "dae5c722123e54ebaf1895f33238f6d2"
+  },
+  "bakery-backend/src/services/email.js": {
+    "mtime": 1796275255.3750308,
+    "seen": 1796477130.3602736,
+    "ast_hash": "04bf41737ac329347813c0dee6a28538",
+    "semantic_hash": "04bf41737ac329347813c0dee6a28538"
+  },
+  "bakery-backend/src/services/orders.js": {
+    "mtime": 1796274141.8769834,
+    "seen": 1796477130.360275,
+    "ast_hash": "9f96ffd20b9d5d8733ef3b8cead88ad1",
+    "semantic_hash": "9f96ffd20b9d5d8733ef3b8cead88ad1"
+  },
+  "bakery-backend/src/services/payments.js": {
+    "mtime": 1796274149.8190827,
+    "seen": 1796477130.3602762,
+    "ast_hash": "a9d412510ce20ea2e031aacc7e692a3b",
+    "semantic_hash": "a9d412510ce20ea2e031aacc7e692a3b"
+  },
+  "bakery-backend/src/services/profile.js": {
+    "mtime": 1796359997.6445866,
+    "seen": 1796477130.3602772,
+    "ast_hash": "dff48eabd236242bc4cf3b4301dbb53f",
+    "semantic_hash": "dff48eabd236242bc4cf3b4301dbb53f"
+  },
+  "bakery-backend/src/services/reports.js": {
+    "mtime": 1796274243.0037522,
+    "seen": 1796477130.3602786,
+    "ast_hash": "59c380d6b20fdee14730a8569ee84d83",
+    "semantic_hash": "59c380d6b20fdee14730a8569ee84d83"
+  },
+  "bakery-backend/src/services/settings.js": {
+    "mtime": 1795953806.7615833,
+    "seen": 1796477130.3602796,
+    "ast_hash": "82fa2a4d82db889ac870c129439e29ad",
+    "semantic_hash": "82fa2a4d82db889ac870c129439e29ad"
+  },
+  "bakery-backend/src/services/storage.js": {
+    "mtime": 1795949766.669466,
+    "seen": 1796477130.3602808,
+    "ast_hash": "21c8a2b2e0de0ca0c94820cee9dba3d1",
+    "semantic_hash": "21c8a2b2e0de0ca0c94820cee9dba3d1"
+  },
+  "bakery-backend/src/services/time.js": {
+    "mtime": 1795949766.210462,
+    "seen": 1796477130.360282,
+    "ast_hash": "dfc37544283beb8f98db7cfdc855b7d3",
+    "semantic_hash": "dfc37544283beb8f98db7cfdc855b7d3"
+  },
+  "bakery-backend/src/utils/AppError.js": {
+    "mtime": 1795949630.6972792,
+    "seen": 1796477130.3602831,
+    "ast_hash": "be65036c37a4722d0a0dd7226285150c",
+    "semantic_hash": "be65036c37a4722d0a0dd7226285150c"
+  },
+  "bakery-backend/src/utils/helpers.js": {
+    "mtime": 1795949630.8382804,
+    "seen": 1796477130.360284,
+    "ast_hash": "0ac393084cfa5744d835c9067b2880c0",
+    "semantic_hash": "0ac393084cfa5744d835c9067b2880c0"
+  },
+  "bakery-backend/src/validation/schemas.js": {
+    "mtime": 1796359997.6578565,
+    "seen": 1796477130.3602855,
+    "ast_hash": "6f1197ee84d6a55f0659eaaa7673153e",
+    "semantic_hash": "6f1197ee84d6a55f0659eaaa7673153e"
+  },
+  "bakery-backend/tests/admin-control.test.js": {
+    "mtime": 1795954065.8559248,
+    "seen": 1796477130.3602865,
+    "ast_hash": "006ba145cdca8ae87c11457ef6203a7e",
+    "semantic_hash": "006ba145cdca8ae87c11457ef6203a7e"
+  },
+  "bakery-backend/tests/api.test.js": {
+    "mtime": 1795954065.8550634,
+    "seen": 1796477130.3602877,
+    "ast_hash": "d67bb654c1131f67e26dc57812e78818",
+    "semantic_hash": "d67bb654c1131f67e26dc57812e78818"
+  },
+  "bakery-backend/tests/bootstrap.test.js": {
+    "mtime": 1796280740.9996817,
+    "seen": 1796477130.3602889,
+    "ast_hash": "153aabca617fffc8807f8fb6e9e7c9c8",
+    "semantic_hash": "153aabca617fffc8807f8fb6e9e7c9c8"
+  },
+  "bakery-backend/tests/email.test.js": {
+    "mtime": 1796275266.9337387,
+    "seen": 1796477130.36029,
+    "ast_hash": "5e12f0c4faf0b72f4e6c4c8ebb0f6db7",
+    "semantic_hash": "5e12f0c4faf0b72f4e6c4c8ebb0f6db7"
+  },
+  "bakery-backend/tests/payments.test.js": {
+    "mtime": 1796274215.9216218,
+    "seen": 1796477130.360291,
+    "ast_hash": "94cf34a1e4e02cae27221e5731ade94f",
+    "semantic_hash": "94cf34a1e4e02cae27221e5731ade94f"
+  },
+  "bakery-backend/tests/profile.test.js": {
+    "mtime": 1796360015.8353527,
+    "seen": 1796477130.3602924,
+    "ast_hash": "3f8cf8fcea23b4ab898b14c0392df677",
+    "semantic_hash": "3f8cf8fcea23b4ab898b14c0392df677"
+  },
+  "bakery-backend/tests/setup.js": {
+    "mtime": 1795950122.3243315,
+    "seen": 1796477130.3602934,
+    "ast_hash": "09544ec643cdf0ce14b5a16512708b54",
+    "semantic_hash": "09544ec643cdf0ce14b5a16512708b54"
+  },
+  "README.md": {
+    "mtime": 1795956993.2191467,
+    "seen": 1796477130.3602943,
+    "ast_hash": "2f3bf1cfe194e1a725841c401bf300e0",
+    "semantic_hash": "2f3bf1cfe194e1a725841c401bf300e0"
+  },
+  "hairline/hairline-rack.html": {
+    "mtime": 1796271508.0842142,
+    "seen": 1796477130.3602958,
+    "ast_hash": "c01dd97d8f8364d4ea2c15872f67f1cb",
+    "semantic_hash": "c01dd97d8f8364d4ea2c15872f67f1cb"
+  },
+  "index.html": {
+    "mtime": 1796355875.664159,
+    "seen": 1796477130.360297,
+    "ast_hash": "f4d167d5b8e41459dabdfe03e3aa155a",
+    "semantic_hash": "f4d167d5b8e41459dabdfe03e3aa155a"
+  },
+  "public/robots.txt": {
+    "mtime": 1795950205.6981425,
+    "seen": 1796477130.3602982,
+    "ast_hash": "6a0e84690c03cd058a4ca23b259a180a",
+    "semantic_hash": "6a0e84690c03cd058a4ca23b259a180a"
+  },
+  "bakery-backend/assets/fonts/README.txt": {
+    "mtime": 1795953778.0853746,
+    "seen": 1796477130.3602996,
+    "ast_hash": "22489b483b49951a5285f7a16c648b04",
+    "semantic_hash": "22489b483b49951a5285f7a16c648b04"
+  },
+  "public/about-photo.jpg": {
+    "mtime": 1780816653.0,
+    "seen": 1796477130.3603008,
+    "ast_hash": "cea11724a89dc98df8874d9d27d31dda",
+    "semantic_hash": "cea11724a89dc98df8874d9d27d31dda"
+  },
+  "public/berry-cake.jpg": {
+    "mtime": 1782104685.0,
+    "seen": 1796477130.3603017,
+    "ast_hash": "1dd1ad658db975496a4f49c5141d56c2",
+    "semantic_hash": "1dd1ad658db975496a4f49c5141d56c2"
+  },
+  "public/bread.jpg": {
+    "mtime": 1782105107.0,
+    "seen": 1796477130.3603032,
+    "ast_hash": "a3469b1ece4502e25ade8336a318075a",
+    "semantic_hash": "a3469b1ece4502e25ade8336a318075a"
+  },
+  "public/crossaint.jpg": {
+    "mtime": 1780050991.0,
+    "seen": 1796477130.360304,
+    "ast_hash": "b3e7965d17a6cf5de9716ea47e788905",
+    "semantic_hash": "b3e7965d17a6cf5de9716ea47e788905"
+  },
+  "public/cupcake.jpg": {
+    "mtime": 1780051064.0,
+    "seen": 1796477130.3603053,
+    "ast_hash": "65cc4a0fa0aa1e81dcf7293742a35910",
+    "semantic_hash": "65cc4a0fa0aa1e81dcf7293742a35910"
+  },
+  "public/employee.jpg": {
+    "mtime": 1782105480.0,
+    "seen": 1796477130.3603065,
+    "ast_hash": "7fc70880f33a0c0dc5be4b2b5841ec29",
+    "semantic_hash": "7fc70880f33a0c0dc5be4b2b5841ec29"
+  },
+  "public/farhad-ibrahimzade-dll9fcu8NLk-unsplash.jpg": {
+    "mtime": 1780045079.0,
+    "seen": 1796477130.3603077,
+    "ast_hash": "8f737d824f4a10cf8a6df63a945228a5",
+    "semantic_hash": "8f737d824f4a10cf8a6df63a945228a5"
+  },
+  "public/favicon.svg": {
+    "mtime": 1795950205.6971426,
+    "seen": 1796477130.3603086,
+    "ast_hash": "6fe8466c5c14773fa185e6b18012afc5",
+    "semantic_hash": "6fe8466c5c14773fa185e6b18012afc5"
+  },
+  "public/lime-mojito.jpg": {
+    "mtime": 1782104624.0,
+    "seen": 1796477130.36031,
+    "ast_hash": "af5e7bb07b2940dbd38619d521ca03e0",
+    "semantic_hash": "af5e7bb07b2940dbd38619d521ca03e0"
+  },
+  "public/pie.jpg": {
+    "mtime": 1781354034.0,
+    "seen": 1796477130.3603113,
+    "ast_hash": "b394c52b421ceae743c43458db2508bc",
+    "semantic_hash": "b394c52b421ceae743c43458db2508bc"
+  },
+  "public/pishiriq.jpg": {
+    "mtime": 1781353680.0,
+    "seen": 1796477130.3603122,
+    "ast_hash": "8dac369520f6c11f583c3075c92cd9d2",
+    "semantic_hash": "8dac369520f6c11f583c3075c92cd9d2"
+  },
+  "public/round-bread.jpg": {
+    "mtime": 1781353986.0,
+    "seen": 1796477130.3603134,
+    "ast_hash": "4d1ea290e99ef1c9cd1080864a784f2b",
+    "semantic_hash": "4d1ea290e99ef1c9cd1080864a784f2b"
+  },
+  "public/somsa.jpg": {
+    "mtime": 1782105006.0,
+    "seen": 1796477130.3603146,
+    "ast_hash": "60588f12fee9a091cfde09dbbf1f0f1d",
+    "semantic_hash": "60588f12fee9a091cfde09dbbf1f0f1d"
+  },
+  "public/sourdough.jpg": {
+    "mtime": 1780050858.0,
+    "seen": 1796477130.3603156,
+    "ast_hash": "5007005823182aa52833ce5131959cba",
+    "semantic_hash": "5007005823182aa52833ce5131959cba"
+  },
+  "public/tropical-cocktail.jpg": {
+    "mtime": 1781353926.0,
+    "seen": 1796477130.360317,
+    "ast_hash": "27de887436788764f0baca3d2c5df85e",
+    "semantic_hash": "27de887436788764f0baca3d2c5df85e"
+  },
+  "public/yeh-xintong-go3DT3PpIw4-unsplash.jpg": {
+    "mtime": 1780044845.0,
+    "seen": 1796477130.3603182,
+    "ast_hash": "5e585593b36cabf1664ad55fc4121d71",
+    "semantic_hash": "5e585593b36cabf1664ad55fc4121d71"
+  }
+}

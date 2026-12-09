@@ -1,6 +1,7 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { ArrowDown, ArrowUp, ExternalLink, Plus, RotateCcw, Trash2 } from "lucide-react"
+import { ArrowDown, ArrowUp, ExternalLink, GripVertical, Plus, RotateCcw, Trash2 } from "lucide-react"
+import { useFlip } from "../../lib/motion"
 import { api } from "../../lib/api"
 import { useAuth } from "../../context/AuthContext"
 import { useToast } from "../../context/ToastContext"
@@ -29,28 +30,65 @@ function Card({ title, description, children, preview }) {
   )
 }
 
-/** Generic editor for a list of items (add / remove / reorder) */
+/** Generic editor for a list of items (add / remove / reorder by dragging or with the arrows) */
 function ListEditor({ items, onChange, blank, max = 20, addLabel = "Add", render }) {
-  const move = (i, d) => {
-    const next = [...items]
-    ;[next[i], next[i + d]] = [next[i + d], next[i]]
+  // stable keys that travel with each item, so reordering animates instead of swapping contents
+  const [keyList, setKeys] = useState(() => items.map((_, i) => i))
+  let keys = keyList
+  if (keys.length !== items.length) {
+    // items added or the list was reset: grow or trim the keys to match
+    const top = Math.max(-1, ...keys)
+    keys = items.length > keys.length ? [...keys, ...Array.from({ length: items.length - keys.length }, (_, j) => top + 1 + j)] : keys.slice(0, items.length)
+    setKeys(keys)
+  }
+  const list = useRef(null)
+  useFlip(list)
+  const [dragging, setDragging] = useState(null)
+  const [over, setOver] = useState(null)
+
+  const reorder = (from, to) => {
+    if (from === to) return
+    const next = [...items], k = [...keys]
+    next.splice(to, 0, ...next.splice(from, 1))
+    k.splice(to, 0, ...k.splice(from, 1))
+    setKeys(k)
     onChange(next)
+  }
+  const removeAt = (i) => {
+    setKeys(keys.filter((_, j) => j !== i))
+    onChange(items.filter((_, j) => j !== i))
   }
   return (
     <div className="space-y-3">
-      {items.map((item, i) => (
-        <div key={i} className="rounded-xl border border-line bg-cream/30 p-4">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="text-sm font-medium text-muted">#{i + 1}</span>
-            <div className="flex gap-0.5">
-              <button type="button" disabled={i === 0} onClick={() => move(i, -1)} className="grid size-7 place-items-center rounded-md hover:bg-cream disabled:opacity-30" aria-label="Move up"><ArrowUp className="size-3.5" /></button>
-              <button type="button" disabled={i === items.length - 1} onClick={() => move(i, 1)} className="grid size-7 place-items-center rounded-md hover:bg-cream disabled:opacity-30" aria-label="Move down"><ArrowDown className="size-3.5" /></button>
-              <button type="button" onClick={() => onChange(items.filter((_, j) => j !== i))} className="grid size-7 place-items-center rounded-md text-muted hover:bg-red-50 hover:text-red-600" aria-label="Remove"><Trash2 className="size-3.5" /></button>
+      <div ref={list} className="space-y-3">
+        {items.map((item, i) => (
+          <div
+            key={keys[i]}
+            data-flip={keys[i]}
+            onDragOver={(e) => { if (dragging == null) return; e.preventDefault(); setOver(i) }}
+            onDrop={(e) => { e.preventDefault(); if (dragging != null) reorder(dragging, i); setDragging(null); setOver(null) }}
+            className={cn("rounded-[14px] border-2 bg-cream/40 p-4 transition-[border-color,opacity,scale]", dragging === i ? "scale-[0.98] opacity-50" : "", over === i && dragging !== i ? "border-cocoa border-dashed" : "border-transparent")}
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <span
+                draggable
+                onDragStart={(e) => { setDragging(i); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setDragImage(e.currentTarget.closest("[data-flip]"), 24, 24) }}
+                onDragEnd={() => { setDragging(null); setOver(null) }}
+                className="flex cursor-grab items-center gap-1.5 text-sm font-medium text-muted active:cursor-grabbing"
+                title="Drag to reorder"
+              >
+                <GripVertical className="size-4" aria-hidden="true" />#{i + 1}
+              </span>
+              <div className="flex gap-0.5">
+                <button type="button" disabled={i === 0} onClick={() => reorder(i, i - 1)} className="grid size-7 place-items-center rounded-md hover:bg-cream disabled:opacity-30" aria-label="Move up"><ArrowUp className="size-3.5" /></button>
+                <button type="button" disabled={i === items.length - 1} onClick={() => reorder(i, i + 1)} className="grid size-7 place-items-center rounded-md hover:bg-cream disabled:opacity-30" aria-label="Move down"><ArrowDown className="size-3.5" /></button>
+                <button type="button" onClick={() => removeAt(i)} className="grid size-7 place-items-center rounded-md text-muted hover:bg-red-50 hover:text-red-600" aria-label="Remove"><Trash2 className="size-3.5" /></button>
+              </div>
             </div>
+            {render(item, (patch) => onChange(items.map((x, j) => (j === i ? { ...x, ...patch } : x))))}
           </div>
-          {render(item, (patch) => onChange(items.map((x, j) => (j === i ? { ...x, ...patch } : x))))}
-        </div>
-      ))}
+        ))}
+      </div>
       {items.length < max && <Button type="button" variant="soft" size="sm" onClick={() => onChange([...items, { ...blank }])}><Plus className="size-4" />{addLabel}</Button>}
     </div>
   )

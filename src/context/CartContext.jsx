@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { api } from "../lib/api"
+import { useToast } from "./ToastContext"
 
 const CartCtx = createContext(null)
 const KEY = "fc_cart_v2"
@@ -32,6 +33,7 @@ const pickSnapshot = (p) => ({
 })
 
 export function CartProvider({ children }) {
+  const toast = useToast()
   const [items, setItems] = useState(load)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [couponCode, setCouponCode] = useState(() => {
@@ -93,6 +95,8 @@ export function CartProvider({ children }) {
   }, [])
 
   const remove = useCallback((productId) => setItems((prev) => prev.filter((i) => i.productId !== productId)), [])
+  /** Put a removed line back where it was (undo). */
+  const restore = useCallback((item, index) => setItems((prev) => (prev.some((i) => i.productId === item.productId) ? prev : [...prev.slice(0, index), item, ...prev.slice(index)])), [])
   const clear = useCallback(() => {
     setItems([])
     setCouponCode("")
@@ -112,6 +116,15 @@ export function CartProvider({ children }) {
       add,
       setQty,
       remove,
+      // animated undo: the line goes, a toast offers to put it back where it was
+      removeWithUndo: (productId) => {
+        const index = items.findIndex((i) => i.productId === productId)
+        if (index < 0) return
+        const item = items[index]
+        const name = lines.find((l) => l.productId === productId)?.product?.name || "Item"
+        remove(productId)
+        toast.info(`${name} removed`, { action: { label: "Undo", onClick: () => restore(item, index) }, duration: 6000 })
+      },
       clear,
       couponCode,
       setCouponCode,
@@ -130,7 +143,7 @@ export function CartProvider({ children }) {
             .filter(Boolean)
         ),
     }
-  }, [items, lines, live.isFetching, add, setQty, remove, clear, couponCode, drawerOpen])
+  }, [items, lines, live.isFetching, add, setQty, remove, restore, toast, clear, couponCode, drawerOpen])
 
   return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>
 }

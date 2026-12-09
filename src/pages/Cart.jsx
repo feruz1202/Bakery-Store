@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { AlertTriangle, ArrowRight, ShoppingBag, Trash2, Lock } from "lucide-react"
+import { collapse } from "../lib/motion"
 import { useCart } from "../context/CartContext"
 import { useDocumentTitle, useSettings } from "../hooks/queries"
 import { useQuote } from "../hooks/useQuote"
@@ -59,7 +60,7 @@ export default function Cart() {
                   ) : (
                     <QtyStepper value={l.quantity} max={l.maxQty} onChange={(q) => cart.setQty(l.productId, q)} />
                   )}
-                  <button onClick={() => cart.remove(l.productId)} className="flex items-center gap-1 text-sm text-muted hover:text-red-600"><Trash2 className="size-4" /><span className="hidden sm:inline">Remove</span></button>
+                  <button onClick={(e) => collapse(e.currentTarget.closest("li"), () => cart.removeWithUndo(l.productId))} className="flex items-center gap-1 text-sm text-muted hover:text-red-600"><Trash2 className="size-4" /><span className="hidden sm:inline">Remove</span></button>
                 </div>
                 {l.overStock && <p className="mt-2 text-xs text-amber-700">Only {l.maxQty} available</p>}
               </div>

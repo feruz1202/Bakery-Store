@@ -33,7 +33,7 @@ export default function ProductCard({ product }) {
 
   // the template's coloured card: photo, pill badges, heavy name, price, round add button
   return (
-    <article className="p-card">
+    <article className="p-card" data-flip={product._id}>
       <div className="relative">
         <Link to={href} className="p-card__photo block" tabIndex={-1} aria-hidden="true">
           <img src={imageUrl(product.image)} alt={product.name} loading="lazy" className={cn(soldOut && "opacity-60 grayscale-[40%]")} />
@@ -48,7 +48,7 @@ export default function ProductCard({ product }) {
           aria-pressed={wish.has(product._id)}
           className="absolute right-2 top-2 grid size-9 place-items-center rounded-full border-2 border-cocoa bg-white transition-colors hover:bg-pink-pale"
         >
-          <Heart className={cn("size-4", wish.has(product._id) ? "fill-magenta text-magenta" : "text-cocoa")} strokeWidth={2} />
+          <Heart key={wish.has(product._id) ? "on" : "off"} className={cn("size-4", wish.has(product._id) ? "fill-magenta text-magenta animate-pop" : "text-cocoa")} strokeWidth={2} />
         </button>
       </div>
       {/* Phones show two cards a row: name, price and add only; category and description from sm up */}
@@ -73,7 +73,12 @@ export default function ProductCard({ product }) {
               inCart ? "bg-white text-cocoa ring-2 ring-cocoa" : "bg-cocoa text-white hover:bg-magenta"
             )}
           >
-            {inCart ? <><Check className="hidden size-4 sm:block" />{inCart}</> : <><Plus className="size-4" /><span className="hidden sm:inline">Add</span></>}
+            {/* icon morph: the plus turns into a tick once it's in the cart */}
+            <span className={cn("relative size-4", inCart && "max-sm:hidden")} aria-hidden="true">
+              <Plus className={cn("absolute inset-0 size-4 transition-[rotate,scale,opacity] duration-300 ease-[var(--ease-spring)]", inCart && "rotate-90 scale-50 opacity-0")} />
+              <Check className={cn("absolute inset-0 size-4 transition-[rotate,scale,opacity] duration-300 ease-[var(--ease-spring)]", !inCart && "-rotate-90 scale-50 opacity-0")} />
+            </span>
+            {inCart ? <span className="tabular-nums">{inCart}</span> : <span className="hidden sm:inline">Add</span>}
           </button>
         </div>
       </div>

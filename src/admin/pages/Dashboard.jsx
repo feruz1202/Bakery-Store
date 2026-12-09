@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, ArcElement, BarElement, Filler, Tooltip, Legend } from "chart.js"
 import { Line, Doughnut } from "react-chartjs-2"
 import { Banknote, ShoppingCart, Receipt, UserPlus, AlertTriangle, ArrowRight, Clock } from "lucide-react"
@@ -22,6 +22,7 @@ export default function Dashboard() {
   const { user } = useAuth()
   const [range, setRange] = useState("30")
   const { data, isLoading, isError, error, refetch } = useQuery({
+    placeholderData: keepPreviousData, // keep the cards on screen so the figures count to the new range
     queryKey: ["admin", "dashboard", range],
     queryFn: () => api("/admin/dashboard", { params: { range } }),
     refetchInterval: 60_000,

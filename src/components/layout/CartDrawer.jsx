@@ -4,7 +4,8 @@ import { ShoppingBag, Trash2, X, AlertCircle } from "lucide-react"
 import { useCart } from "../../context/CartContext"
 import { useSettings } from "../../hooks/queries"
 import { imageUrl } from "../../lib/api"
-import { som } from "../../lib/format"
+import { cn, som } from "../../lib/format"
+import { collapse } from "../../lib/motion"
 import { Button, EmptyState, QtyStepper } from "../ui"
 
 export default function CartDrawer() {
@@ -25,15 +26,15 @@ export default function CartDrawer() {
     }
   }, [drawerOpen, closeDrawer])
 
-  if (!drawerOpen) return null
   const threshold = s?.freeDeliveryThreshold || 0
   const remaining = Math.max(0, threshold - cart.estimatedSubtotal)
   const pct = threshold ? Math.min(100, (cart.estimatedSubtotal / threshold) * 100) : 100
 
   return (
-    <div className="fixed inset-0 z-[80]">
-      <div className="absolute inset-0 bg-cocoa/40 animate-fade-in" onClick={closeDrawer} />
-      <aside role="dialog" aria-modal="true" aria-label="Shopping cart" className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-paper shadow-2xl animate-slide-in">
+    // Always mounted: opening and closing are transitions, so a quick close mid-slide simply reverses
+    <div className={cn("fixed inset-0 z-[80]", !drawerOpen && "pointer-events-none")} inert={!drawerOpen}>
+      <div className={cn("absolute inset-0 bg-midnight/50 transition-opacity duration-300", drawerOpen ? "opacity-100" : "opacity-0")} onClick={closeDrawer} />
+      <aside role="dialog" aria-modal="true" aria-label="Shopping cart" className={cn("absolute inset-y-2 right-2 flex w-[calc(100%-1rem)] max-w-md flex-col overflow-hidden rounded-[var(--radius-1)] bg-paper shadow-[var(--shadow-lift)] transition-[translate,visibility] duration-[420ms] ease-[var(--ease-out)]", drawerOpen ? "visible translate-x-0" : "invisible translate-x-[calc(100%+1rem)]")}>
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 className="h-display text-xl">Your cart <span className="text-base text-muted">({cart.count})</span></h2>
           <button onClick={closeDrawer} aria-label="Close cart" className="grid size-10 place-items-center rounded-lg hover:bg-cream"><X className="size-5" /></button>
@@ -60,7 +61,7 @@ export default function CartDrawer() {
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex justify-between gap-2">
                       <Link to={`/product/${l.product.slug || l.productId}`} className="truncate font-medium hover:text-gold">{l.product.name}</Link>
-                      <button onClick={() => cart.remove(l.productId)} aria-label={`Remove ${l.product.name}`} className="text-muted hover:text-red-600"><Trash2 className="size-4" /></button>
+                      <button onClick={(e) => collapse(e.currentTarget.closest("li"), () => cart.removeWithUndo(l.productId))} aria-label={`Remove ${l.product.name}`} className="text-muted hover:text-red-600"><Trash2 className="size-4" /></button>
                     </div>
                     <p className="text-sm text-muted">{som(l.product.price)}</p>
                     {l.unavailable ? (

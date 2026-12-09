@@ -3,6 +3,9 @@ import { createRoot } from "react-dom/client"
 import { RouterProvider } from "react-router-dom"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import "./index.css"
+import { initMagnetic } from "./lib/motion"
+
+initMagnetic()
 import { router } from "./router"
 import { AuthProvider } from "./context/AuthContext"
 import { CartProvider } from "./context/CartContext"

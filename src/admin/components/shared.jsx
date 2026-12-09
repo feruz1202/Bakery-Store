@@ -1,4 +1,5 @@
-import { useRef, useState } from "react"
+import { useLayoutEffect, useRef, useState } from "react"
+import { useCountUp } from "../../lib/motion"
 import { Search, Upload, X, Loader2, TrendingUp, TrendingDown, ImagePlus, FileSpreadsheet, FileText, FileDown, ChevronDown } from "lucide-react"
 import { api, download, imageUrl } from "../../lib/api"
 import { useToast } from "../../context/ToastContext"
@@ -26,11 +27,19 @@ export function SearchInput({ value, onChange, placeholder = "Search…", classN
   )
 }
 
+// Tabs with a cyan pill that slides to the chosen option
 export function Tabs({ value, onChange, options }) {
+  const wrap = useRef(null)
+  const [pill, setPill] = useState(null)
+  useLayoutEffect(() => {
+    const el = wrap.current?.querySelector('[aria-pressed="true"]')
+    setPill(el ? { left: el.offsetLeft, width: el.offsetWidth } : null)
+  }, [value, options.length])
   return (
-    <div className="scrollbar-none flex gap-1.5 overflow-x-auto p-0.5">
+    <div ref={wrap} className="scrollbar-none relative flex gap-1 overflow-x-auto rounded-full bg-cream-dark p-1">
+      {pill && <span aria-hidden="true" className="absolute inset-y-1 rounded-full bg-cyan transition-[left,width] duration-400 ease-[var(--ease-spring)]" style={pill} />}
       {options.map((o) => (
-        <button key={o.value} onClick={() => onChange(o.value)} className={cn("flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-display text-sm font-bold transition-colors", value === o.value ? "bg-cyan text-cocoa" : "bg-cream-dark text-cocoa hover:bg-honey")}>
+        <button key={o.value} onClick={() => onChange(o.value)} aria-pressed={value === o.value} className="relative flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-display text-sm font-bold text-cocoa transition-[scale] active:scale-95">
           {o.label}
           {o.count > 0 && <span className="rounded-full bg-cocoa px-1.5 text-[11px] font-bold text-white">{o.count}</span>}
         </button>
@@ -39,12 +48,21 @@ export function Tabs({ value, onChange, options }) {
   )
 }
 
+/** "6 260 000 so'm" counts up from the previous figure; non-numeric values show as they are. */
+function CountUp({ value }) {
+  const m = String(value ?? "").match(/^(\D*)(\d[\d\s,]*)(.*)$/)
+  const n = m ? Number(m[2].replace(/\D/g, "")) : 0
+  const shown = useCountUp(n)
+  if (!m) return value
+  return <>{m[1]}{shown.toLocaleString("en-US").replace(/,/g, " ")}{m[2].match(/\s$/) ? " " : ""}{m[3]}</>
+}
+
 export function StatCard({ label, value, change, hint }) {
   const up = change > 0
   return (
     <div className="stat-card rounded-[18px] p-5 shadow-[var(--shadow-card)]">
       <p className="font-hand text-[15px] font-medium text-violet">{label}</p>
-      <p className="mt-2 font-display text-[clamp(1.45rem,1.3vw+0.8rem,2rem)] font-extrabold leading-none tracking-[-0.03em] tabular-nums">{value}</p>
+      <p className="mt-2 font-display text-[clamp(1.45rem,1.3vw+0.8rem,2rem)] font-extrabold leading-none tracking-[-0.03em] tabular-nums"><CountUp value={value} /></p>
       {change != null ? (
         <p className={cn("mt-1 flex items-center gap-1 text-xs font-medium", change === 0 ? "text-ink-2" : up ? "text-[#0b5a3a]" : "text-[#9b1219]")}>
           {change !== 0 && (up ? <TrendingUp className="size-3.5" /> : <TrendingDown className="size-3.5" />)}

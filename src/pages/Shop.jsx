@@ -5,6 +5,7 @@ import { Search, SlidersHorizontal, X, PackageSearch } from "lucide-react"
 import { api } from "../lib/api"
 import { useCategories, useDebounced, useDocumentTitle } from "../hooks/queries"
 import { cn } from "../lib/format"
+import { useFlip } from "../lib/motion"
 import ProductCard, { ProductCardSkeleton } from "../components/ProductCard"
 import { Button, EmptyState, ErrorState, Pagination } from "../components/ui"
 
@@ -27,6 +28,9 @@ export default function Shop() {
   const [params, setParams] = useSearchParams()
   const category = params.get("category") || "all"
   const sort = params.get("sort") || ""
+  // animated sorting: cards glide to their new places when the order changes
+  const grid = useRef(null)
+  useFlip(grid)
   const page = Number(params.get("page")) || 1
   const dietary = (params.get("dietary") || "").split(",").filter(Boolean)
   const inStock = params.get("inStock") === "true"
@@ -167,7 +171,7 @@ export default function Shop() {
             </EmptyState>
           ) : (
             <>
-              <div className={cn("grid grid-cols-2 gap-3 transition-opacity sm:gap-5 md:grid-cols-3", isPlaceholderData && "opacity-60")}>
+              <div ref={grid} className={cn("grid grid-cols-2 gap-3 transition-opacity sm:gap-5 md:grid-cols-3", isPlaceholderData && "opacity-60")}>
                 {data.items.map((p) => <ProductCard key={p._id} product={p} />)}
               </div>
               <div className="mt-10">
